@@ -1,8 +1,8 @@
 // FULLCHARGE design system v2 (design sheet, 24 Nov 2026). Dark only, by design.
 // One colour, one meaning:
-//   red fill  = primary action (camera ID, take photo, isolation zones) — white text only
+//   red fill  = THE primary action — one per screen (see CLAUDE.md → Design Guidelines) — white text only
 //   redText   = danger / recall / document-type labels on dark
-//   hazmat    = ERG 147, warnings, the one recommended action
+//   hazmat    = secondary buttons, hazard banners, cut-loop marker, zone alerts
 //   green     = verified, works offline, signal good
 // Contrast (on #0B0B0B / #161616): text 19:1, text2 ≥ 11:1, redText 6.6:1, line 3.7:1 (control edges).
 export const C = {

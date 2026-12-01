@@ -182,8 +182,10 @@ export const More = ({ title = 'More', children }: { title?: string; children: R
 type Tone = 'red' | 'hazmat' | 'neutral' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'xl';
 /** Sentence case, bold Archivo, icon on the left. Disabled = dashed edge + reason underneath. */
-export function Btn({ label, onPress, tone = 'neutral', size = 'md', big, sub, icon, disabled, reason, style }: {
-  label: string; onPress?: () => void; tone?: Tone; size?: Size; big?: boolean; sub?: string; icon?: IconName;
+/** Button levels (CLAUDE.md → Design Guidelines): red = primary (one per screen), hazmat = secondary,
+ *  neutral + accent = secondary alternative (black with a red/yellow icon), neutral/outline = tertiary, danger = destructive. */
+export function Btn({ label, onPress, tone = 'neutral', size = 'md', big, sub, icon, accent, disabled, reason, style }: {
+  label: string; onPress?: () => void; tone?: Tone; size?: Size; big?: boolean; sub?: string; icon?: IconName; accent?: 'red' | 'yellow';
   disabled?: boolean; reason?: string; style?: ViewStyle;
 }) {
   const sz: Size = big ? 'xl' : size;
@@ -204,7 +206,7 @@ export function Btn({ label, onPress, tone = 'neutral', size = 'md', big, sub, i
         }]}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-          {icon && <Icon name={icon} size={sz === 'xl' ? 30 : 22} color={fg} />}
+          {icon && <Icon name={icon} size={sz === 'xl' ? 30 : 22} color={!disabled && accent ? (accent === 'red' ? C.redText : C.hazmat) : fg} />}
           <Text style={[st.btnText, { color: fg, fontSize: fs }]}>{label}</Text>
         </View>
         {sub ? <Text style={[st.muted, { color: t === 'hazmat' ? '#222' : t === 'red' ? '#FFF' : C.muted, marginTop: 2, textAlign: 'center' }]}>{sub}</Text> : null}
