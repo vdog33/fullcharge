@@ -59,7 +59,10 @@
           "recordAudioAndroid": false
         }
       ],
-      "expo-notifications",
+      [
+        "expo-notifications",
+        { "sounds": ["./assets/sounds/fc_scene.wav", "./assets/sounds/fc_update.wav", "./assets/sounds/fc_ready.wav"] }
+      ],
       [
         "expo-speech-recognition",
         {
