@@ -24,6 +24,8 @@ jobs:
         continue-on-error: true
       - name: Build Storybook
         run: npm run build-storybook
+      - uses: actions/upload-artifact@v4
+        with: { name: storybook-static, path: storybook-static, retention-days: 7 }
       - name: Chromatic (pixel snapshots, phone + iPad)
         if: ${{ env.CHROMATIC_PROJECT_TOKEN != '' }}
         uses: chromaui/action@v13
