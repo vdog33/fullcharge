@@ -18,6 +18,9 @@ export type SetupState = {
   readyAt?: number;                 // last airplane-mode test that passed
   setupDoneAt?: number;             // pressed Finish
   checks?: Record<string, boolean>; // sheets / vin / maps
+  termsVersion?: string;            // Responder Acknowledgment version agreed to (see terms.ts)
+  termsAt?: number;
+  guideSeenAt?: number;             // finished the quick guide once
 };
 const KEY = 'fullcharge.setup.v1';
 const STALE_MS = 30 * 24 * 3600_000;

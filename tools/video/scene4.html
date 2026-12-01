@@ -1,0 +1,426 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05060a;font-family:Inter,system-ui,sans-serif;color:#fff}
+  .abs{position:absolute}
+  #cap{z-index:30;left:0;right:0;top:120px;text-align:center;font-weight:900;font-size:68px;letter-spacing:-1px;text-shadow:0 4px 30px #000}
+  #cap small{display:block;font-weight:600;font-size:34px;color:#C8C8C8;letter-spacing:0;margin-top:10px}
+  #dispatch{z-index:29;left:50px;right:50px;top:60px;height:100px;border-radius:18px;background:rgba(208,0,0,.94);display:flex;align-items:center;padding:0 28px;font-weight:800;font-size:33px;letter-spacing:.5px;box-shadow:0 10px 40px rgba(208,0,0,.4)}
+  /* iPad, landscape */
+  #ipad{z-index:20;left:40px;top:300px;width:1000px;height:720px;border-radius:52px;background:#111;border:16px solid #2a2a2a;box-shadow:0 40px 120px rgba(0,0,0,.85),0 0 0 3px #444;overflow:hidden}
+  #scr{position:absolute;inset:0;background:#0B0B0B;overflow:hidden}
+  .s{position:absolute;inset:0;padding:26px 30px;box-sizing:border-box}
+  .tile{border-radius:22px;border:4px solid #6B6B6B;background:#161616;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:40px;position:relative;overflow:hidden}
+  .tile.red{background:#D00000;border-color:#D00000}
+  .tile .sub{font-weight:600;font-size:20px;color:#C8C8C8}.tile.red .sub{color:#fff}
+  .ripple{position:absolute;width:120px;height:120px;border-radius:60px;background:#fff;pointer-events:none;left:calc(50% - 60px);top:calc(50% - 60px);opacity:0}
+  .hdr{font-weight:800;font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .hdr .b{color:#C8C8C8;font-weight:600;font-size:22px}
+  .tab{padding:8px 14px;border-radius:10px;border:3px solid #6B6B6B;font-weight:800;font-size:20px}
+  .tab.on{background:#fff;color:#0B0B0B;border-color:#fff}
+  .pill{border-radius:14px;background:#161616;border:2px solid #6B6B6B;padding:8px 12px}
+  .pill .k{color:#C8C8C8;font-size:15px;font-weight:700;letter-spacing:.5px}.pill .v{font-weight:900;font-size:24px}
+  #end{z-index:40;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#0B0B0B}
+  .tag{font-weight:900;font-size:64px;letter-spacing:4px}
+  #ai{z-index:41;right:34px;bottom:30px;font-size:22px;color:#8a8a8a;font-weight:600}
+</style></head>
+<body>
+<svg id="world" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060d"/><stop offset=".55" stop-color="#121a2e"/><stop offset="1" stop-color="#1b1b22"/></linearGradient>
+    <radialGradient id="glowR"><stop offset="0" stop-color="#ff2a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fireG"><stop offset="0" stop-color="#fff2a8"/><stop offset=".35" stop-color="#ffb020"/><stop offset=".8" stop-color="#ff4a10" stop-opacity=".7"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/></radialGradient>
+    <radialGradient id="smokeG"><stop offset="0" stop-color="#7c7f88" stop-opacity=".75"/><stop offset="1" stop-color="#7c7f88" stop-opacity="0"/></radialGradient>
+    <radialGradient id="whiteS"><stop offset="0" stop-color="#d9dde5" stop-opacity=".8"/><stop offset="1" stop-color="#d9dde5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g id="cam">
+  <rect x="-40" y="-40" width="1160" height="2000" fill="url(#sky)"/>
+  <g fill="#0a0d16"><rect x="-40" y="760" width="220" height="420"/><rect x="170" y="700" width="140" height="480"/><rect x="330" y="820" width="200" height="360"/><rect x="600" y="740" width="160" height="440"/><rect x="760" y="680" width="140" height="500"/><rect x="900" y="780" width="220" height="400"/></g>
+  <g id="wins" fill="#f5c76b" opacity=".3"></g>
+  <rect x="-40" y="1180" width="1160" height="780" fill="#17181d"/>
+  <rect x="-40" y="1180" width="1160" height="8" fill="#2b2d36"/>
+  <g fill="#d9c25a" opacity=".45" id="lanes"></g>
+  <ellipse id="gR" cx="250" cy="1500" rx="560" ry="260" fill="url(#glowR)" opacity=".3"/>
+  <ellipse id="fGround" cx="850" cy="1520" rx="400" ry="160" fill="url(#fireG)" opacity="0"/>
+  <!-- engine -->
+  <g id="engine" transform="translate(-120 920)">
+    <rect x="0" y="40" width="560" height="430" rx="18" fill="#c4161c"/>
+    <rect x="560" y="0" width="230" height="400" rx="22" fill="#c4161c"/>
+    <rect x="590" y="30" width="170" height="140" rx="10" fill="#9fb4d6" opacity=".6"/>
+    <rect x="0" y="330" width="790" height="26" fill="#eee" opacity=".9"/>
+    <text x="40" y="300" font-weight="900" font-size="60" fill="#fff" font-family="Inter">E123</text>
+    <rect x="150" y="80" width="340" height="190" rx="8" fill="#1b1d24"/>
+    <g fill="#5d6470"><rect x="180" y="180" width="280" height="10"/><rect x="180" y="120" width="280" height="10"/></g>
+    <g id="tool1"><rect x="200" y="132" width="110" height="34" rx="8" fill="#f5c400"/><path d="M310 138 l40 -10 l0 18 z M310 160 l40 10 l0 -18 z" fill="#999"/></g>
+    <g id="tool2"><rect x="330" y="196" width="120" height="44" rx="8" fill="#f5c400"/><path d="M450 202 l60 -14 l0 16 z M450 232 l60 14 l0 -16 z" fill="#999"/></g>
+    <rect id="roll" x="150" y="80" width="340" height="190" rx="8" fill="#d8d8d8"/>
+    <g id="rollL" stroke="#b5b5b5" stroke-width="4"></g>
+    <rect x="600" y="190" width="160" height="200" fill="#a31015"/>
+    <rect id="door" x="600" y="190" width="160" height="200" rx="6" fill="#c4161c" stroke="#8a0d12" stroke-width="4"/>
+    <rect id="lb1" x="580" y="-26" width="90" height="26" rx="8" fill="#ff2a1a"/><rect id="lb2" x="680" y="-26" width="90" height="26" rx="8" fill="#2a6bff"/>
+    <circle cx="140" cy="480" r="70" fill="#0b0c10"/><circle cx="140" cy="480" r="28" fill="#777"/>
+    <circle cx="680" cy="480" r="70" fill="#0b0c10"/><circle cx="680" cy="480" r="28" fill="#777"/>
+  </g>
+  <g id="truck" transform="translate(1200 1010) scale(.78)">
+    <rect x="0" y="60" width="620" height="230" rx="16" fill="#c4161c"/>
+    <rect x="-150" y="20" width="170" height="270" rx="20" fill="#c4161c"/>
+    <rect x="-130" y="40" width="120" height="100" rx="10" fill="#9fb4d6" opacity=".6"/>
+    <rect x="-150" y="230" width="780" height="20" fill="#eee" opacity=".9"/>
+    <g stroke="#d6d6d6" stroke-width="10"><line x1="20" y1="30" x2="640" y2="-40"/><line x1="20" y1="58" x2="640" y2="-12"/></g>
+    <text x="200" y="190" font-weight="900" font-size="64" fill="#fff" font-family="Inter">T126</text>
+    <rect id="tl1" x="-140" y="-4" width="70" height="24" rx="8" fill="#ff2a1a"/><rect id="tl2" x="-60" y="-4" width="70" height="24" rx="8" fill="#2a6bff"/>
+    <circle cx="-40" cy="300" r="56" fill="#0b0c10"/><circle cx="480" cy="300" r="56" fill="#0b0c10"/>
+  </g>
+  <!-- crashed EV -->
+  <g transform="translate(620 1250) scale(.92)">
+    <path d="M10 170 L20 110 Q40 70 110 62 L170 18 Q190 6 230 6 L360 8 Q400 10 420 40 L455 85 Q470 100 470 130 L468 170 Z" fill="#3b4252" stroke="#11141b" stroke-width="5"/>
+    <path d="M10 170 L20 110 L44 96 L30 128 L52 140 L26 150 Z" fill="#2a2f3a"/>
+    <path d="M180 26 L230 14 L300 14 L300 62 L160 66 Z" fill="#9fb4d6" opacity=".5"/>
+    <path d="M310 14 L360 16 Q385 18 400 40 L420 66 L310 64 Z" fill="#9fb4d6" opacity=".5"/>
+    <g id="occ"><circle cx="250" cy="44" r="18" fill="#d9a57c"/><rect x="232" y="58" width="36" height="20" rx="6" fill="#4a6fa5"/></g>
+    <g id="cdoor"><path d="M175 68 L305 66 L305 150 L170 150 Z" fill="#454d5f" stroke="#11141b" stroke-width="4"/><rect x="270" y="96" width="24" height="6" fill="#222"/></g>
+    <path d="M170 30 L140 64" stroke="#e8f0ff" stroke-width="3" opacity=".5"/>
+    <circle cx="110" cy="172" r="40" fill="#0b0c10"/><circle cx="110" cy="172" r="18" fill="#555b66"/>
+    <circle cx="380" cy="172" r="40" fill="#0b0c10"/><circle cx="380" cy="172" r="18" fill="#555b66"/>
+    <rect id="batt" x="140" y="150" width="200" height="16" rx="6" fill="#ff7a1a" opacity="0"/>
+  </g>
+  <g id="smoke"></g><g id="flames"></g><g id="sparks"></g>
+  <path id="point" d="" stroke="#FFD60A" stroke-width="6" stroke-dasharray="18 12" fill="none"/>
+  <g id="target" transform="translate(680 1320)" opacity="0"><circle r="40" fill="none" stroke="#FFD60A" stroke-width="7"/><circle id="tR" r="40" fill="none" stroke="#FFD60A" stroke-width="5"/>
+    <rect id="tRect" x="-10" y="-138" width="200" height="52" rx="10" fill="#FFD60A"/><text id="tTxt" x="6" y="-100" font-family="Inter" font-weight="900" font-size="34" fill="#0B0B0B">CUT LOOP</text></g>
+  <g id="hose"></g><g id="hose2"></g><g id="board"></g><g id="water"></g><g id="water2"></g><g id="people"></g><g id="carried"></g>
+  <g id="bubbles"></g>
+  </g>
+</svg>
+<div id="dim" class="abs" style="inset:0;background:#000;opacity:0;z-index:10"></div>
+<div id="dispatch" class="abs"><span id="dtext"></span><span id="caret" style="display:inline-block;width:4px;height:40px;background:#fff;margin-left:6px"></span></div>
+<div id="cap" class="abs"></div>
+
+<svg id="route" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" style="opacity:0;z-index:12">
+  <rect width="1080" height="1920" fill="#070910"/>
+  <g transform="translate(0 -300)">
+  <path d="M0 1000 L540 760 L1080 1000 L1080 1500 L0 1500 Z" fill="#14161c"/>
+  <g id="rStreet"></g>
+  <path d="M-20 980 Q540 880 1100 980 L1100 1920 L-20 1920 Z" fill="#0d0e12"/>
+  <rect id="dashGlow" x="0" y="1000" width="1080" height="920" fill="#ff2a1a" opacity="0"/>
+  <path d="M-20 980 Q540 880 1100 980" stroke="#22252e" stroke-width="18" fill="none"/>
+  <circle cx="200" cy="1640" r="230" fill="none" stroke="#1c1e25" stroke-width="44"/>
+  <text x="640" y="1180" font-family="Inter" font-weight="900" font-size="54" fill="#2a2d36">T126</text>
+  </g>
+</svg>
+<div id="banner" class="abs" style="z-index:21;left:80px;right:80px;top:760px;border-radius:24px;background:#FFD60A;color:#0B0B0B;padding:18px 24px;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0">
+  <div style="font-weight:900;font-size:24px;letter-spacing:1px">🚒 ZONE ALERT · NORTH ZONE</div>
+  <div style="font-weight:900;font-size:34px">E123 shared a scene</div>
+  <div style="font-weight:700;font-size:24px">EV crossover · TC w/ entrapment · 1420 Main St</div>
+</div>
+<!-- ================= iPad ================= -->
+<div id="ipad" class="abs"><div id="scr">
+  <div id="iHome" class="s">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px"><img src="wordmark.png" style="height:64px;flex:1;object-fit:contain;object-position:left"><div class="pill" style="font-weight:700;font-size:22px">Menu</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;height:520px">
+      <div class="tile red" id="tStart"><div style="font-size:70px">＋</div>START NEW<div class="ripple" id="rStart"></div></div>
+      <div class="tile"><div style="font-size:60px">🔥</div>ACTIVE</div>
+      <div class="tile"><div style="font-size:60px">🕘</div>PAST</div>
+    </div>
+  </div>
+  <div id="iStart" class="s">
+    <div class="hdr">‹ <span class="b">Back</span>&nbsp; Start new</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;height:560px">
+      <div class="tile red"><div style="font-size:64px">📷</div>Camera<div class="sub">Photograph the non-damaged side</div><div class="ripple" id="rCam"></div></div>
+      <div class="tile"><div style="font-size:56px">🪪</div>VIN<div class="sub">Scan the barcode or type it</div></div>
+      <div class="tile"><div style="font-size:56px">🎙️</div>Voice<div class="sub">Say the make and model</div></div>
+      <div class="tile"><div style="font-size:56px">🔎</div>Manual<div class="sub">Pick the brand, then the model</div></div>
+    </div>
+  </div>
+  <div id="iCam" class="s" style="padding:0;background:#10141e">
+    <svg width="968" height="688" viewBox="0 0 968 688" style="position:absolute;inset:0">
+      <rect y="440" width="968" height="248" fill="#15161b"/>
+      <g transform="translate(70 200) scale(1.05)">
+        <path d="M10 170 L20 110 Q40 70 110 62 L170 18 Q190 6 230 6 L360 8 Q400 10 420 40 L455 85 Q470 100 470 130 L468 170 Z" fill="#3b4252" stroke="#11141b" stroke-width="5"/>
+        <path d="M10 170 L20 110 L44 96 L30 128 L52 140 L26 150 Z" fill="#2a2f3a"/>
+        <path d="M180 26 L230 14 L300 14 L300 62 L160 66 Z" fill="#9fb4d6" opacity=".55"/><path d="M310 14 L360 16 Q385 18 400 40 L420 66 L310 64 Z" fill="#9fb4d6" opacity=".55"/>
+        <circle cx="110" cy="172" r="40" fill="#0b0c10"/><circle cx="380" cy="172" r="40" fill="#0b0c10"/>
+      </g>
+      <rect id="scan" x="0" y="0" width="6" height="688" fill="#7EE2A0" opacity=".9"/>
+      <rect id="box" x="66" y="190" width="510" height="260" fill="none" stroke="#FFD60A" stroke-width="6" stroke-dasharray="1600" stroke-dashoffset="1600" rx="10"/>
+    </svg>
+    <div class="abs" id="camLbl" style="left:30px;top:22px;font-weight:800;font-size:28px">Identifying…</div>
+    <div id="result" class="abs" style="right:26px;top:150px;width:330px;border-radius:22px;background:#161616;border:3px solid #FFD60A;padding:20px 22px">
+      <div style="color:#C8C8C8;font-weight:700;font-size:18px;letter-spacing:1px">BEST MATCH</div>
+      <div style="font-weight:900;font-size:38px">EV crossover</div>
+      <div style="font-weight:900;font-size:56px;color:#7EE2A0">94%</div>
+      <div style="color:#C8C8C8;font-size:20px">2023–2025 · Lithium-ion<br>ERG Guide 147</div>
+      <div id="yes" style="margin-top:16px;height:70px;border-radius:16px;background:#D00000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;position:relative;overflow:hidden">✓ Yes — open it<div class="ripple" id="rYes"></div></div>
+    </div>
+  </div>
+  <!-- vehicle page → command view split -->
+  <div id="iVeh" class="s" style="padding:18px 20px">
+    <div id="wx" style="display:flex;gap:10px;height:0;overflow:hidden">
+      <div class="pill" style="flex:1"><div class="k">TEMP</div><div class="v">61°F</div></div>
+      <div class="pill" style="flex:1"><div class="k">WIND</div><div class="v" id="wTxt">S 9 mph</div></div>
+      <div class="pill" style="flex:1"><div class="k">GUSTS</div><div class="v">16 mph</div></div>
+      <div class="pill" style="flex:1;border-color:#E53935"><div class="k">SCENE CLOCK</div><div class="v" id="clk">4:12</div></div>
+    </div>
+    <div style="display:flex;gap:14px;height:100%;padding-top:0" id="split">
+      <div id="mapP" style="width:0;border-radius:18px;overflow:hidden;position:relative;background:#1a1f2a;flex:none">
+        <svg width="470" height="560" viewBox="0 0 470 560" style="position:absolute;left:0;top:0">
+          <g stroke="#2b3342" stroke-width="30"><line x1="0" y1="300" x2="470" y2="300"/><line x1="230" y1="0" x2="230" y2="560"/></g>
+          <g stroke="#232a37" stroke-width="14"><line x1="0" y1="470" x2="470" y2="440"/><line x1="80" y1="0" x2="100" y2="560"/><line x1="390" y1="0" x2="380" y2="560"/></g>
+          <g fill="#20262f"><rect x="120" y="140" width="80" height="110"/><rect x="270" y="150" width="80" height="100"/><rect x="270" y="340" width="90" height="120"/><rect x="120" y="350" width="80" height="100"/></g>
+          <g transform="translate(230 300)">
+            <g id="plume"><path d="M0 0 L-120 -330 L120 -330 Z" fill="#9B1C1C" opacity=".38"/></g>
+            <circle id="rC" r="230" fill="none" stroke="#4FC3F7" stroke-width="4" stroke-dasharray="16 11"/>
+            <circle id="rW" r="150" fill="#F5C518" fill-opacity=".12" stroke="#F5C518" stroke-width="4"/>
+            <circle id="rH" r="70" fill="#E53935" fill-opacity=".28" stroke="#E53935" stroke-width="5"/>
+            <circle id="wv1" r="40" fill="none" stroke="#FFD60A" stroke-width="5"/><circle id="wv2" r="40" fill="none" stroke="#FFD60A" stroke-width="5"/>
+            <circle r="24" fill="#E53935"/><text x="-13" y="10" font-size="26">🔥</text>
+          </g>
+        </svg>
+        <div id="zoneBar" class="abs" style="left:12px;right:12px;bottom:12px;background:#161616;border:3px solid #FFD60A;border-radius:14px;padding:10px 14px">
+          <div style="font-weight:900;font-size:22px;color:#FFD60A">● SHARED TO NORTH ZONE</div>
+          <div style="font-weight:800;font-size:18px;color:#7EE2A0" id="chk">APP CHECK-IN 0</div>
+        </div>
+      </div>
+      <div id="sheetP" style="flex:1;display:flex;flex-direction:column;min-width:0">
+        <div class="hdr" style="margin-bottom:10px;white-space:nowrap">‹ <span class="b" id="bkT">Back</span>&nbsp;<span id="vName">EV crossover</span> <span id="cmdBtn" style="white-space:nowrap;margin-left:auto;background:#FFD60A;color:#0B0B0B;border-radius:12px;padding:8px 14px;font-weight:900;font-size:22px;position:relative;overflow:hidden">⇪ COMMAND VIEW<span class="ripple" id="rCmd" style="width:80px;height:80px;left:calc(50% - 40px);top:calc(50% - 40px)"></span></span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px" id="tabs">
+          <div class="tab" id="tbD">Disable</div><div class="tab" id="tbC">Cut</div><div class="tab" id="tbF">Fire</div><div class="tab">Water</div><div class="tab">Contacts</div><div class="tab">Battery</div><div class="tab">Tow</div>
+        </div>
+        <div style="flex:1;border-radius:18px;background:#f3f1ea;position:relative;overflow:hidden" id="sheetBox">
+          <svg id="sheetSvg" width="100%" height="100%" viewBox="0 0 600 470" preserveAspectRatio="xMidYMid meet">
+            <!-- top view, rotated landscape: front at left -->
+            <g transform="translate(300 235) rotate(-90) scale(.6)">
+              <rect x="-150" y="-330" width="300" height="660" rx="110" fill="#fff" stroke="#1a1a1a" stroke-width="7"/>
+              <path d="M-120 -150 Q0 -190 120 -150 L110 -60 L-110 -60 Z" fill="#cfe0f5" stroke="#1a1a1a" stroke-width="4"/>
+              <rect x="-110" y="-40" width="220" height="250" fill="#f08a24" opacity=".85" stroke="#b55a00" stroke-width="4"/>
+              <path d="M-30 -40 L-30 -210 L-60 -250 M30 -40 L30 -210 L60 -250" stroke="#f08a24" stroke-width="14" fill="none"/>
+              <rect x="-70" y="-290" width="140" height="50" rx="10" fill="#9aa3b0" stroke="#1a1a1a" stroke-width="4"/>
+              <rect x="-142" y="-140" width="16" height="320" fill="#f5d200"/><rect x="126" y="-140" width="16" height="320" fill="#f5d200"/>
+              <rect x="60" y="-222" width="54" height="34" fill="#3a7bd5" stroke="#1a1a1a" stroke-width="3"/>
+              <path d="M-115 -225 q-26 12 0 26 q26 12 0 26" stroke="#111" stroke-width="8" fill="none"/>
+            </g>
+            <rect id="loopBox" x="140" y="300" width="70" height="70" rx="8" fill="none" stroke="#FFD60A" stroke-width="7"/>
+            <g id="lTag"><rect x="40" y="380" width="200" height="44" rx="10" fill="#FFD60A"/><text x="54" y="411" font-family="Inter" font-weight="900" font-size="26" fill="#0B0B0B">① CUT LOOP</text></g>
+            <g id="vTag"><rect x="190" y="60" width="210" height="40" rx="10" fill="#D00000"/><text x="202" y="88" font-family="Inter" font-weight="900" font-size="22" fill="#fff">② 12V — disconnect</text></g>
+            <g id="fTag"><rect x="300" y="404" width="290" height="50" rx="10" fill="#0B0B0B"/><text x="312" y="438" font-family="Inter" font-weight="900" font-size="24" fill="#FF6B5E">🔥 ERG 147 · lots of water</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tap" class="abs" style="width:84px;height:84px;border-radius:42px;background:rgba(255,255,255,.35);border:4px solid #fff;opacity:0;z-index:20"></div>
+</div></div>
+<div id="units" class="abs" style="inset:0;pointer-events:none;z-index:25"></div>
+
+<div id="end" class="abs" style="opacity:0">
+  <div style="position:relative;width:420px;height:420px;display:flex;align-items:center;justify-content:center">
+    <div id="er1" class="abs" style="width:340px;height:340px;border-radius:200px;border:6px solid #D00000"></div>
+    <div id="er2" class="abs" style="width:340px;height:340px;border-radius:200px;border:6px solid #D00000"></div>
+    <img id="eShield" src="bolt-shield.png" style="width:280px;height:280px">
+  </div>
+  <img id="eWord" src="wordmark.png" style="width:820px">
+  <div class="tag" id="eTag"><span>ERG</span> <span style="color:#D00000">·</span> <span>EV</span> <span style="color:#D00000">·</span> <span>BESS</span></div>
+  <div id="eLine" style="font-weight:800;font-size:44px;text-align:center;line-height:1.3">Two crews. One picture.<br>Ready before it went bad.</div>
+  <div id="eFine" style="font-size:26px;color:#9a9a9a;text-align:center;max-width:900px;line-height:1.4">A responder guide — never a substitute for peel-and-peek,<br>your training or your department's policies.</div>
+</div>
+<div id="ai" class="abs">AI-generated animation</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,p)=>a+(b-a)*p;
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+(function(){let w='';for(let i=0;i<60;i++){const x=Math.floor(rnd(i)*1080),y=720+Math.floor(rnd(i+99)*420);if(rnd(i+7)>.5)w+=`<rect x="${x}" y="${y}" width="14" height="20"/>`}$('wins').innerHTML=w;
+  let l='';for(let i=0;i<12;i++)l+=`<rect x="${i*110-20}" y="1760" width="60" height="10"/>`;$('lanes').innerHTML=l;})();
+
+function person(x,y,o){
+  const sw=o.swing||0, aF=o.armF??10, aB=o.armB??-10;
+  let g=`<g transform="translate(${x} ${y})${o.flip?' scale(-1 1)':''}">`;
+  g+=`<ellipse cx="0" cy="4" rx="60" ry="12" fill="#000" opacity=".35"/>`;
+  g+=`<g transform="rotate(${sw} 0 -110)"><rect x="-26" y="-110" width="30" height="112" rx="10" fill="#2b2117"/><rect x="-30" y="-8" width="40" height="14" rx="5" fill="#111"/></g>`;
+  g+=`<g transform="rotate(${-sw} 0 -110)"><rect x="-4" y="-110" width="30" height="112" rx="10" fill="#3a2d1f"/><rect x="-6" y="-8" width="40" height="14" rx="5" fill="#111"/></g>`;
+  g+=`<g transform="rotate(${aB} 0 -215)"><rect x="-14" y="-215" width="28" height="104" rx="12" fill="#9b7a2a"/>${o.itemB?`<g transform="translate(0 -104)">${o.itemB}</g>`:''}</g>`;
+  g+=`<rect x="-46" y="-232" width="92" height="132" rx="18" fill="#b58a2a"/>`;
+  g+=`<rect x="-46" y="-146" width="92" height="10" fill="#d9ff3a"/><rect x="-46" y="-120" width="92" height="10" fill="#d9ff3a"/>`;
+  g+=`<rect x="-58" y="-226" width="26" height="80" rx="8" fill="#555"/>`;
+  g+=`<circle cx="6" cy="-256" r="24" fill="#d9a57c"/>`;
+  g+=`<path d="M-30 -258 Q-28 -296 8 -298 Q42 -296 40 -262 L58 -256 Q60 -248 40 -250 L-34 -250 Z" fill="${o.helmet}"/>`;
+  if(o.label) g+=`<rect x="-8" y="-292" width="${o.label.length>4?46:34}" height="20" rx="4" fill="#fff"/><text x="-5" y="-277" font-family="Inter" font-weight="900" font-size="14" fill="#111">${o.label}</text>`;
+  g+=`<g transform="rotate(${aF} 0 -215)"><rect x="-14" y="-215" width="28" height="108" rx="12" fill="#c49a3a"/>${o.item?`<g transform="translate(0 -104)">${o.item}</g>`:''}</g>`;
+  return g+'</g>';
+}
+const IPAD=`<g transform="rotate(-80)"><rect x="-6" y="-44" width="96" height="70" rx="8" fill="#111" stroke="#444" stroke-width="3"/><rect x="2" y="-36" width="80" height="54" fill="#1a1f2a"/><circle cx="42" cy="-9" r="14" fill="#E53935" opacity=".6"/></g>`;
+const CUTTER=`<g transform="rotate(-90)"><rect x="-10" y="-14" width="96" height="28" rx="7" fill="#f5c400"/><path d="M86 -12 l38 -8 l0 14 z M86 12 l38 8 l0 -14 z" fill="#999"/><rect x="-30" y="-6" width="22" height="12" fill="#333"/></g>`;
+const SPREAD=`<g transform="rotate(-90)"><rect x="-10" y="-17" width="104" height="34" rx="8" fill="#f5c400"/><path d="M94 -14 l56 -14 l0 12 z M94 14 l56 14 l0 -12 z" fill="#999"/><rect x="-32" y="-7" width="24" height="14" fill="#333"/></g>`;
+const NOZ=`<g transform="rotate(-90)"><rect x="-4" y="-9" width="70" height="18" rx="5" fill="#333"/><rect x="60" y="-12" width="22" height="24" rx="4" fill="#c0c0c0"/></g>`;
+
+const CAPS=[[2.2,5.0,'Rescue. Patient trapped.','And it\'s an EV.'],
+  [5.6,8.6,'Everyone out. Size-up first.','Then the iPad comes up'],
+  [9.4,14.6,'ID the car in seconds.','Camera, VIN, voice or manual — works offline'],
+  [15.0,17.2,'Share it. One tap.','Zone map + cut sheet, split screen — to every rig in the zone'],
+  [17.9,22.2,'T126, en route.','Already looking at the car and the cut loop'],
+  [23.0,26.8,'Two crews. One plan.','E123 cuts the loop · T126 pops the door'],
+  [27.0,29.4,'Patient out.','HV disabled first — they were ready'],
+  [30.4,33.0,'Seconds later, it lets go.','Everyone already clear'],
+  [33.6,38.2,'The zone updates live.','Fire, isolation zone and wind on every iPad'],
+  [39.2,44.4,'Knocked down. Patient safe.','Two crews, one picture']];
+
+function render(T){
+  // ================= world =================
+  const eng=eo(seg(T,0.3,2.4)); $('engine').setAttribute('transform',`translate(${-820+eng*700} 920)`);
+  const fl=Math.floor(T*6)%2; $('lb1').setAttribute('opacity',fl?1:.25); $('lb2').setAttribute('opacity',fl?.25:1); $('gR').setAttribute('opacity',(fl?.4:.15)*eng); $('gR').setAttribute('cx',-820+eng*700+370);
+  const trk=eo(seg(T,22.6,24.4)); $('truck').setAttribute('transform',`translate(${1300-trk*520} 1010) scale(.78)`);
+  $('tl1').setAttribute('opacity',fl?.25:1); $('tl2').setAttribute('opacity',fl?1:.25);
+  // battery: vent 29.4 → fire 30.4 → knocked down 39.6-43.4
+  const vent=seg(T,29.4,30.2), knock=eo(seg(T,39.6,43.2)); const fire=eo(seg(T,30.4,31.2))*(1-knock);
+  $('batt').setAttribute('opacity',fire>0?(.6+.4*Math.sin(T*7))*fire:vent*.5);
+  $('fGround').setAttribute('opacity',fire*(.35+.1*Math.sin(T*9)));
+  let f='';if(fire>0.01)for(let i=0;i<11;i++){const ph=T*3.4+i*1.7,h=(90+60*Math.sin(ph)+50*rnd(i))*fire,x=770+i*28+8*Math.sin(ph*1.3);
+    f+=`<ellipse cx="${x}" cy="${1410-h/2}" rx="${(24+6*Math.sin(ph*2))*fire}" ry="${h/2}" fill="url(#fireG)" opacity="${.75+.25*Math.sin(ph)}"/>`}
+  $('flames').innerHTML=f;
+  const steam=knock*(1-seg(T,43.4,44.8)); const sAmt=Math.max(vent*.7,fire,steam);
+  let sm='';if(sAmt>0.01)for(let i=0;i<18;i++){const life=((T*0.4+rnd(i))%1),x=900+(rnd(i+3)-.5)*180+life*(-160+rnd(i+5)*80),y=1390-life*820,r=(40+life*200)*(.5+.5*sAmt);
+    sm+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${fire>0.3?'smokeG':'whiteS'})" opacity="${(1-life)*.8*sAmt}"/>`}
+  $('smoke').innerHTML=sm;
+  let sp='';if(vent>0&&T<32.6)for(let i=0;i<16;i++){const life=((T*1.6+rnd(i+20))%1),x=760+rnd(i+30)*200+(rnd(i+40)-.5)*life*220,y=1420-life*220+life*life*260;
+    sp+=`<circle cx="${x}" cy="${y}" r="${4*(1-life)+1.5}" fill="#ffd27a" opacity="${(1-life)}"/>`}
+  $('sparks').innerHTML=sp;
+  const shk=T>30.4&&T<31.6?(1-seg(T,30.4,31.6))*14:0; $('cam').setAttribute('transform',`translate(${shk*Math.sin(T*90)} ${shk*Math.cos(T*77)})`);
+  const door=eo(seg(T,5.4,5.9)); $('door').setAttribute('transform',`translate(${600+door*150} 0) scale(${1-door*.8} 1) translate(-600 0)`);
+  const roll=eio(seg(T,22.8,23.4)); $('roll').setAttribute('height',190*(1-roll)+2);
+  let rl='';for(let k=1;k<7;k++){const yy=80+k*28;if(yy<80+190*(1-roll))rl+=`<line x1="150" y1="${yy}" x2="490" y2="${yy}"/>`}$('rollL').innerHTML=rl;
+  $('tool1').setAttribute('opacity',T>23.5?0:1); $('tool2').setAttribute('opacity',1);
+
+  // ================= people =================
+  const up=T>30.5&&T<32.8; const rec=eo(seg(T,30.5,31.0));
+  const walkSw=(on,ph=0)=>on?20*Math.sin(T*11+ph):0;
+  // CAPT E123
+  const cOut=eo(seg(T,5.5,6.4)), cWalk=eio(seg(T,6.6,7.6));
+  const cx=560-cWalk*110-rec*60, cy=1300-(1-cOut)*120;
+  const point=(T>24.6&&T<29.6)?eo(seg(T,24.6,25.0)):0;
+  const ipadUp=(T>8.4&&T<17.6)||(T>33.2&&T<38.8);
+  const cArm=up?-150:point>0?10-point*105:(ipadUp?-60:10);
+  const P=[];
+  if(cOut>0)P.push(person(cx,cy,{helmet:'#f2f2f2',swing:walkSw((T>6.6&&T<7.6)||(T>30.5&&T<31)),armF:cArm,armB:up?150:-30,item:point>.5||up?'':IPAD,itemB:point>.5?IPAD:'',label:'CAPT'}));
+  // E1 (cutters → nozzle)
+  const e1in=eio(seg(T,6.0,7.8)), e1car=eio(seg(T,23.8,25.6)), e1back=eio(seg(T,26.8,27.4)), atk=eio(seg(T,38.9,39.5));
+  let e1x=-80+e1in*300; e1x=lerp(e1x,640,e1car); e1x=lerp(e1x,520,e1back); e1x-=rec*90; e1x=lerp(e1x,470,atk);
+  const cutting=T>26.0&&T<26.6, hosing=T>39.2&&T<44.6;
+  const e1sw=walkSw((T>6&&T<7.8)||(T>23.8&&T<25.6)||(T>26.8&&T<27.4)||(T>30.5&&T<31)||(T>38.9&&T<39.5));
+  // E2 (hose line)
+  const e2in=eio(seg(T,6.3,8.0)), e2h=eio(seg(T,23.6,24.4));
+  let e2x=-60+e2in*420; e2x=lerp(e2x,400,e2h); e2x-=rec*60; e2x=lerp(e2x,380,atk);
+  const e2sw=walkSw((T>6.3&&T<8)||(T>23.6&&T<24.4)||(T>30.5&&T<31),1);
+  // T126 crew: TA (spreader → 2nd line), TB
+  const ta_in=eio(seg(T,24.0,25.8)), tb_in=eio(seg(T,24.3,26.0)), carry=eio(seg(T,27.4,28.8));
+  let tax=lerp(1180,860,ta_in), tbx=lerp(1240,960,tb_in);
+  tax=lerp(tax,420,carry); tbx=lerp(tbx,300,carry);
+  const atk2=eio(seg(T,38.9,39.6)); tax=lerp(tax-rec*60,640,atk2); tbx=tbx-rec*60;
+  const tasw=walkSw((T>24&&T<25.8)||(T>27.4&&T<28.8)||(T>30.5&&T<31)||(T>38.9&&T<39.6),2), tbsw=walkSw((T>24.3&&T<26)||(T>27.4&&T<28.8)||(T>30.5&&T<31),3);
+  const carrying=T>27.3&&T<28.9;
+  const popping=T>26.6&&T<27.2;
+  // draw back-to-front by y
+  const crew=[
+    [e2x,1560,{helmet:'#111',swing:e2sw,armF:hosing?-60:up?-160:(T>24.4?-45:10),armB:hosing?-40:up?160:20,item:T>24.4&&!hosing?NOZ:''}],
+    [tbx,1590,{helmet:'#f5c400',label:'T126',swing:tbsw,armF:carrying?-80:up?-160:10,armB:carrying?-80:up?160:20}],
+    [e1x,1620,{helmet:'#111',swing:e1sw,armF:hosing?-80:up?-165:(cutting?-90+10*Math.sin(T*20):(T>23.5&&T<26.8?-25:10)),armB:hosing?-70:up?165:20,item:hosing?NOZ:(T>23.5&&T<26.8?CUTTER:'')}],
+    [tax,1650,{helmet:'#f5c400',label:'T126',swing:tasw,armF:hosing?-80:carrying?-100:up?-165:(popping?-95+12*Math.sin(T*22):(T>24&&T<27.3?-25:10)),armB:hosing?-70:carrying?-100:up?165:20,item:hosing?NOZ:(T>24&&T<27.3?SPREAD:'')}],
+  ];
+  if(T>6)for(const [x,y,o] of crew)P.push(person(x,y,o));
+  $('people').innerHTML=P.join('');
+  // car door pops 27.0, patient out 27.4
+  const dp=eo(seg(T,27.0,27.4)); $('cdoor').setAttribute('transform',dp?`translate(${dp*120} ${dp*160}) rotate(${dp*25} 240 110)`:'');
+  $('occ').setAttribute('opacity',T<27.4?1:0);
+  $('carried').innerHTML=carrying?`<g transform="translate(${(tax+tbx)/2} 1440)"><rect x="-90" y="-16" width="160" height="32" rx="14" fill="#4a6fa5"/><circle cx="92" cy="0" r="20" fill="#d9a57c"/><rect x="-150" y="-10" width="70" height="20" rx="8" fill="#2c3e5c"/></g>`:'';
+  $('board').innerHTML=T>=28.8?`<g transform="translate(180 1720)"><rect x="-120" y="-18" width="250" height="36" rx="10" fill="#f08a24"/><rect x="-90" y="-30" width="160" height="30" rx="12" fill="#4a6fa5"/><circle cx="92" cy="-16" r="20" fill="#d9a57c"/><rect x="-150" y="-26" width="64" height="22" rx="8" fill="#2c3e5c"/></g>`:'';
+  // pointer to the cut loop
+  const pl=point>0?eo(seg(T,24.9,25.5)):0; const th=(10-point*105)*Math.PI/180, hx=cx-Math.sin(th)*108, hy=cy-215+Math.cos(th)*108;
+  $('point').setAttribute('d',pl>0?`M${hx} ${hy} L${hx+(680-hx)*pl} ${hy+(1320-hy)*pl}`:'');
+  $('target').setAttribute('opacity',seg(T,25.3,25.6)*(1-seg(T,29.4,29.8))); const rp=((T*1.2)%1); $('tR').setAttribute('r',40+rp*50); $('tR').setAttribute('opacity',1-rp);
+  const dis=T>26.6; $('tTxt').textContent=dis?'HV DISABLED ✓':'CUT LOOP'; $('tRect').setAttribute('width',dis?300:200); $('tRect').setAttribute('fill',dis?'#7EE2A0':'#FFD60A');
+  // bubbles
+  let b='';const bo=1-seg(T,32.6,33.0);
+  if(T>30.7&&T<33.1)for(const [bx,by,txt,k] of [[cx+20,cy-360,'S#!T',0],[e2x+10,1180,'@#$%!',1],[tax+30,1290,'WHOA!',2],[tbx,1230,'MOVE!',3]]){
+    const sc=back(seg(T,30.7+k*.12,31.1+k*.12));
+    b+=`<g transform="translate(${bx} ${by}) scale(${sc})" opacity="${bo}"><path d="M-80 -50 h160 a20 20 0 0 1 20 20 v50 a20 20 0 0 1 -20 20 h-110 l-30 30 l6 -30 h-26 a20 20 0 0 1 -20 -20 v-50 a20 20 0 0 1 20 -20z" fill="#fff"/><text x="0" y="12" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#D00000">${txt}</text></g>`}
+  $('bubbles').innerHTML=b;
+  // hose lines + water
+  const hoseLine=(x,y)=>`<path d="M300 1330 C 300 1760, ${x-160} 1760, ${x-60} 1600 S ${x+40} ${y+40} ${x+70} ${y}" stroke="#e03b2f" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  $('hose').innerHTML=T>24.4?hoseLine(e2x+(hosing?90:0),(hosing?1420:1380)):'';
+  $('hose2').innerHTML=T>39.0?hoseLine(tax,1450):'';
+  const stream=(nx,ny,on,k)=>{let w='';if(on>0)for(let i=0;i<50;i++){const life=((T*2.2+rnd(i+70+k))%1),tx=800+rnd(i+80+k)*150,ty=1350+rnd(i+90+k)*70;
+    const x=nx+(tx-nx)*life,y=ny+(ty-ny)*life-Math.sin(life*Math.PI)*170;w+=`<circle cx="${x}" cy="${y}" r="${5+life*6}" fill="#9fd4ff" opacity="${on*(.9-life*.4)}"/>`}return w};
+  const on=seg(T,39.4,39.7)*(1-seg(T,43.8,44.2));
+  $('water').innerHTML=stream(e1x+70,1420,on,0); $('water2').innerHTML=stream(tax+70,1450,on,500);
+
+  // ================= dispatch + captions =================
+  const D='E123 · TC W/ ENTRAPMENT · EV · 1420 MAIN ST'; $('dtext').textContent=D.slice(0,Math.floor(seg(T,0.2,2.2)*D.length));
+  $('caret').style.opacity=(Math.floor(T*3)%2&&T<2.8)?1:0;
+  const dO=seg(T,4.8,5.3); $('dispatch').style.opacity=1-dO; $('dispatch').style.transform=`translateY(${-dO*60}px)`;
+  let cap='',co=0;for(const [a,e,h,sub] of CAPS){if(T>=a-0.1&&T<=e+0.4){cap=`${h}${sub?`<small>${sub}</small>`:''}`;co=Math.min(eo(seg(T,a,a+0.45)),1-seg(T,e,e+0.4))}}
+  $('cap').innerHTML=cap;$('cap').style.opacity=co;$('cap').style.transform=`translateY(${(1-co)*20}px)`;
+  $('cap').style.top=(T<5.3?230:120)+'px'; $('cap').style.color=(T>30.2&&T<33.4)?'#FF6B5E':'#fff';
+
+  // ================= en route (T126 cab) =================
+  const ro=seg(T,17.4,17.8)*(1-seg(T,22.4,22.8)); $('route').style.opacity=ro;
+  if(ro>0){let st='';for(let i=0;i<6;i++){const p=((T*0.7+i/6)%1), z=p*p; const xs=[540-60-z*900,540+60+z*900];
+      for(const x of xs) st+=`<rect x="${x-4-z*20}" y="${760-z*500}" width="${8+z*40}" height="${20+z*700}" fill="#1f2330"/><circle cx="${x}" cy="${760-z*520}" r="${4+z*60}" fill="#f7d58a" opacity="${.3+.5*z}"/>`;
+      st+=`<rect x="${536-z*6}" y="${770+z*700}" width="${8+z*12}" height="${20+z*120}" fill="#d9c25a" opacity=".6"/>`}
+    $('rStreet').innerHTML=st; $('dashGlow').setAttribute('opacity',fl?.10:.02);}
+  $('banner').style.opacity=seg(T,18.3,18.5)*(1-seg(T,19.9,20.2)); $('banner').style.transform=`translateY(${(1-back(seg(T,18.3,18.7)))*-260}px)`;
+
+  // ================= iPad =================
+  const winUp=(a)=>back(seg(T,a,a+.6)), winDn=(a)=>eio(seg(T,a,a+.5));
+  let ip=0; if(T<17.6) ip=winUp(8.6)*(1-winDn(17.0)); else if(T<23) ip=winUp(18.7)*(1-winDn(22.0)); else ip=winUp(33.2)*(1-winDn(38.3));
+  $('ipad').style.opacity=ip>0.01?1:0; const enr=T>17.4&&T<23; $('ipad').style.transform=`translateY(${(1-ip)*1500+(enr?520:0)}px) rotate(${(1-ip)*5}deg)${enr?' scale(.92)':''}`;
+  $('dim').style.opacity=.5*cl(ip)*(T>17.4&&T<23?0:1);
+  const show=(id,a,b)=>{const el=$(id);const i=eo(seg(T,a-.3,a)),o=seg(T,b,b+.3);if(T<a-.3||T>b+.3){el.style.opacity=0;return}el.style.opacity=Math.min(i,1-o);el.style.transform=`translateX(${(1-i)*60-o*60}px)`};
+  show('iHome',8.6,9.9); show('iStart',9.9,10.7); show('iCam',10.7,13.6); show('iVeh',13.6,99);
+  const rip=(id,at)=>{const p=seg(T,at,at+.55);$(id).style.opacity=p>0&&p<1?(1-p)*.5:0;$(id).style.transform=`scale(${.2+p*6})`};
+  rip('rStart',9.6); rip('rCam',10.4); rip('rYes',13.3); rip('rCmd',15.0);
+  const taps=[[9.6,160,330],[10.4,240,190],[13.3,780,560],[15.0,850,48],[34.0,700,152]];const tp=$('tap');tp.style.opacity=0;
+  for(const [at,x,y] of taps){const p=seg(T,at-.25,at+.25);if(p>0&&p<1){tp.style.left=(x-42)+'px';tp.style.top=(y-42)+'px';tp.style.opacity=Math.sin(p*Math.PI);tp.style.transform=`scale(${1.3-.4*Math.sin(p*Math.PI)})`}}
+  // camera
+  const sc=seg(T,11.0,12.2); $('scan').setAttribute('x',((sc*2)%1)*968); $('scan').setAttribute('opacity',T<12.2?.9:0);
+  $('box').setAttribute('stroke-dashoffset',1600*(1-eo(seg(T,12.0,12.5))));
+  $('camLbl').textContent=T<12.5?'Identifying…':'Is this it?';
+  const rs=back(seg(T,12.5,13.0)); $('result').style.opacity=seg(T,12.5,12.7); $('result').style.transform=`translateX(${(1-rs)*400}px)`;
+  // vehicle page: Disable (loop flashing) → split on share → Fire tab after it lets go
+  const fireTab=T>34.0; $('tbD').className='tab'+(!fireTab?' on':''); $('tbF').className='tab'+(fireTab?' on':'');
+  const blink=(Math.sin(T*10)+1)/2; $('loopBox').setAttribute('opacity',(T>14.0&&!fireTab)?.35+.65*blink:0);
+  $('lTag').setAttribute('opacity',fireTab?0:seg(T,14.2,14.5)); $('vTag').setAttribute('opacity',fireTab?0:seg(T,14.5,14.8)); $('fTag').setAttribute('opacity',fireTab?1:0);
+  const sp2=eio(seg(T,15.3,16.2)); $('mapP').style.width=(sp2*470)+'px'; $('mapP').style.opacity=sp2>0?1:0;
+  const wxH=eo(seg(T,16.0,16.5)); $('wx').style.height=(wxH*70)+'px'; $('wx').style.marginBottom=(wxH*10)+'px'; $('split').style.height=`calc(100% - ${wxH*80}px)`;
+  $('bkT').style.display=sp2>.3?'none':'inline'; $('vName').style.fontSize=sp2>.3?'22px':'28px'; $('cmdBtn').firstChild.textContent=sp2>.3?'● LIVE':'⇪ SHARE · COMMAND';
+  // rings: rescue zone first; bigger when it's a fire
+  const fz=eo(seg(T,34.4,35.2));
+  for(const [id,a] of [['rH',15.8],['rW',16.0],['rC',16.2]]){const p=back(seg(T,a,a+.5));$(id).setAttribute('transform',`scale(${p*(0.7+0.3*fz)})`)}
+  $('plume').setAttribute('transform',`scale(${eo(seg(T,34.6,35.1))}) rotate(${eio(seg(T,36.0,37.0))*30})`);
+  $('wTxt').textContent=T<36?'S 9 mph':'SW 12 mph';
+  $('clk').textContent=(T<30?'2:':'4:')+String(cl(Math.floor(5+(T-15)%50),0,59)).padStart(2,'0');
+  for(const [id,off] of [['wv1',0],['wv2',.5]]){const on=(T>16.2&&T<17.6)||(T>34.6);const w=((T-16.2)/1.4+off)%1;$(id).setAttribute('r',40+w*260);$(id).setAttribute('opacity',on?(1-w)*.9:0)}
+  $('zoneBar').style.transform=`translateY(${(1-back(seg(T,16.0,16.5)))*200}px)`;
+  const ins=[[18.9,'T126'],[35.0,'BC2'],[35.7,'E31']].filter(x=>T>x[0]).map(x=>x[1]);
+  $('chk').textContent=`APP CHECK-IN ${ins.length} (not dispatch)  ${ins.join(' · ')}`;
+  // units around the iPad when the zone updates
+  const U=[['T126',40,1090,16.4],['BC2',300,1110,34.8],['E31',560,1090,35.5],['E126',820,1110,36.2]];
+  let uh='';for(const [n,x,y,at] of U){const p=back(seg(T,at,at+.5)),vis=(T<17.6||T>33.2)&&ip>.5;const o=seg(T,at,at+.2)*(vis?1:0);const ping=((T-at)%1.2)/1.2;
+    uh+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${o};transform:scale(${p})"><div style="width:210px;box-sizing:border-box;border-radius:22px;background:#161616;border:4px solid #FFD60A;padding:12px 6px;text-align:center;box-shadow:0 0 ${30+30*(1-ping)}px rgba(255,214,10,${.5*(1-ping)})"><div style="font-size:44px">🚒</div><div style="font-weight:900;font-size:36px">${n}</div><div style="font-weight:700;font-size:20px;color:#FFD60A">ZONE ALERT</div></div></div>`}
+  $('units').innerHTML=uh;
+
+  // ================= end =================
+  const e=seg(T,44.8,45.4), eOut=seg(T,51.2,51.9); $('end').style.opacity=e*(1-eOut);
+  $('eShield').style.transform=`scale(${.3+.7*back(seg(T,45.1,45.8))})`;
+  for(const [id,off] of [['er1',0],['er2',.5]]){const w=((T-45.3)/1.8+off)%1;$(id).style.opacity=T>45.3?(1-w)*.8:0;$(id).style.transform=`scale(${.8+w*.8})`}
+  $('eWord').style.opacity=seg(T,45.8,46.3); $('eWord').style.transform=`translateY(${(1-eo(seg(T,45.8,46.3)))*30}px)`;
+  const tags=$('eTag').children;for(let i=0;i<tags.length;i++){const p=back(seg(T,46.4+i*.14,46.8+i*.14));tags[i].style.display='inline-block';tags[i].style.opacity=seg(T,46.4+i*.14,46.6+i*.14);tags[i].style.transform=`scale(${.3+.7*p})`}
+  $('eLine').style.opacity=seg(T,47.4,47.9); $('eFine').style.opacity=seg(T,48.4,48.9);
+  $('ai').style.opacity=1-eOut;
+}
+window.render=render; render(0);
+</script>
+</body></html>

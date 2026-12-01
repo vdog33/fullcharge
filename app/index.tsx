@@ -7,11 +7,12 @@ import { Icon, IconName } from '../src/components/Icon';
 import { Wordmark } from '../src/components/ui';
 import { useAuth } from '../src/lib/auth';
 import { liveIncidents, myGroups, OPEN_ZONE, watchIncidents } from '../src/lib/zone-share';
+import { termsAccepted } from '../src/lib/terms';
 import { C, F, R } from '../src/theme';
 
 // Corner menu: set-up and extras — not on-scene buttons.
 const MENU: [string, string, IconName][] = [
-  ['Isolation zones + map', '/zones', 'pin'], ['Recents', '/recents', 'clock'], ['Scene-ready setup', '/setup', 'check'],
+  ['Isolation zones + map', '/zones', 'pin'], ['Recents', '/recents', 'clock'], ['Scene-ready setup', '/setup', 'check'], ['Quick guide', '/welcome?page=guide', 'book'], ['Watch the intro', '/intro?replay=1', 'eye'],
   ['Zone sharing', '/zone', 'users'], ['Downloads', '/settings/downloads', 'dl'], ['ID History', '/history', 'id'], ['Settings', '/settings', 'gear'],
 ];
 
@@ -22,6 +23,8 @@ export default function Home() {
   const { user } = useAuth();
   const [menu, setMenu] = useState(false);
   const [live, setLive] = useState(0);
+  // First open (or new acknowledgment wording): intro video → welcome → acknowledgment → quick guide → setup.
+  useEffect(() => { termsAccepted().then((ok) => { if (!ok) r.replace('/intro'); }).catch(() => {}); }, []);
   useFocusEffect(useCallback(() => () => setMenu(false), []));
   const load = useCallback(() => { if (user || OPEN_ZONE) myGroups().then((g) => liveIncidents(g.map((x) => x.id))).then((a) => setLive(a.length)).catch(() => {}); }, [user?.id]);
   useFocusEffect(useCallback(() => { load(); }, [load]));

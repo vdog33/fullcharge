@@ -1,7 +1,7 @@
 // Scene-ready setup: one time, at the station, with Wi-Fi. Role → cut sheets → VIN decoder → map areas →
 // airplane-mode test. After it passes, everything a crew needs works with no signal.
 import React, { useEffect, useReducer, useRef, useState } from 'react';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import NetInfo from '@react-native-community/netinfo';
 import MapView, { Polygon } from 'react-native-maps';
@@ -17,7 +17,16 @@ import { AVG_TILE_BYTES, boxFromRegion, boxKm, countTiles, inUsgsCoverage, MAX_A
 import { commandDefault, getSetup, Role, ROLES, setSetup, SetupState } from '../src/lib/setup';
 import { lastFix, quickFix } from '../src/lib/here';
 import { isTestMatch, TEST_VEHICLES } from '../src/data/test-vehicles';
+import * as Notifications from 'expo-notifications';
 import { C, F, R, S } from '../src/theme';
+
+/** "Fully charged" sound when the airplane-mode test passes (a local notification carrying fc_ready.wav). */
+function chargedChime() {
+  Notifications.scheduleNotificationAsync({
+    content: { title: 'FULLCHARGE · Scene-ready', body: 'Cut sheets, VIN decoder and maps work with no signal.', sound: 'fc_ready.wav' },
+    trigger: null,
+  }).catch(() => {});
+}
 
 const STEPS: { key: string; title: string; icon: IconName; line: string }[] = [
   { key: 'role', title: 'Who are you?', icon: 'users', line: 'One tap. Sets what the app puts first.' },
@@ -35,6 +44,21 @@ export default function Setup() {
   useEffect(() => { getSetup().then(setS); }, []);
   const go = (n: number) => setStep(Math.max(0, Math.min(STEPS.length - 1, n)));
   const cur = STEPS[step];
+  // Each step: the badge pops in and a ring pulses around it (off with iOS Reduce Motion).
+  const pop = useRef(new Animated.Value(1)).current;
+  const ring = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    let stop = () => {};
+    AccessibilityInfo.isReduceMotionEnabled().then((rm) => {
+      if (rm) { pop.setValue(1); return; }
+      pop.setValue(0.3);
+      Animated.spring(pop, { toValue: 1, friction: 5, tension: 80, useNativeDriver: true }).start();
+      const l = Animated.loop(Animated.sequence([Animated.timing(ring, { toValue: 1, duration: 1600, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+        Animated.timing(ring, { toValue: 0, duration: 0, useNativeDriver: true })]));
+      l.start(); stop = () => l.stop();
+    }).catch(() => {});
+    return () => stop();
+  }, [step]);
 
   return (
     <Screen>
@@ -46,8 +70,12 @@ export default function Setup() {
         ))}
       </View>
       <View style={{ alignItems: 'center', gap: 10, paddingVertical: S.md }}>
-        <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name={cur.icon} size={42} />
+        <View style={{ width: 84, height: 84, alignItems: 'center', justifyContent: 'center' }}>
+          <Animated.View style={{ position: 'absolute', width: 84, height: 84, borderRadius: 42, borderWidth: 3, borderColor: C.red,
+            opacity: ring.interpolate({ inputRange: [0, 1], outputRange: [0.8, 0] }), transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [1, 1.8] }) }] }} />
+          <Animated.View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pop }] }}>
+            <Icon name={cur.icon} size={42} />
+          </Animated.View>
         </View>
         <Text style={{ color: C.muted, fontFamily: F.narrowBold, fontSize: 15, letterSpacing: 1 }}>STEP {step + 1} OF {STEPS.length}</Text>
         <Text style={{ color: C.text, fontFamily: F.display, fontSize: 30, textAlign: 'center' }}>{cur.title}</Text>
@@ -58,7 +86,7 @@ export default function Setup() {
       {cur.key === 'sheets' && <SheetsStep />}
       {cur.key === 'vin' && <VinDbRow />}
       {cur.key === 'maps' && <MapsStep />}
-      {cur.key === 'test' && <TestStep onPass={async (checks) => { await setSetup({ readyAt: Date.now(), checks }); setS(await getSetup()); }} done={!!s.readyAt} onHome={() => r.back()} />}
+      {cur.key === 'test' && <TestStep onPass={async (checks) => { await setSetup({ readyAt: Date.now(), checks }); setS(await getSetup()); chargedChime(); }} done={!!s.readyAt} onHome={() => (r.canGoBack() ? r.back() : r.replace('/'))} />}
 
       <View style={{ flexDirection: 'row', gap: S.sm }}>
         {step > 0 && <View style={{ flex: 1 }}><Btn tone="outline" icon="back" label="Back" onPress={() => go(step - 1)} /></View>}

@@ -1,0 +1,525 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05060a;font-family:Inter,system-ui,sans-serif;color:#fff}
+  .abs{position:absolute}
+  #cap{z-index:30;left:0;right:0;top:150px;text-align:center;font-weight:900;font-size:70px;letter-spacing:-1px;text-shadow:0 4px 30px #000}
+  #cap small{display:block;font-weight:600;font-size:34px;color:#C8C8C8;letter-spacing:0;margin-top:10px}
+  #dispatch{left:60px;right:60px;top:70px;height:96px;border-radius:18px;background:rgba(208,0,0,.92);display:flex;align-items:center;padding:0 30px;font-weight:800;font-size:36px;letter-spacing:1px;box-shadow:0 10px 40px rgba(208,0,0,.4)}
+  #phone{left:210px;top:330px;width:660px;height:1380px;border-radius:84px;background:#111;border:12px solid #2a2a2a;box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 0 3px #444;overflow:hidden}
+  #screen{position:absolute;inset:0;background:#0B0B0B;overflow:hidden}
+  .scr{position:absolute;inset:0;padding:110px 34px 40px;box-sizing:border-box}
+  .island{position:absolute;top:22px;left:50%;margin-left:-80px;width:160px;height:44px;border-radius:24px;background:#000;z-index:9}
+  .hdr{font-weight:800;font-size:30px;color:#fff;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .hdr .b{color:#C8C8C8;font-weight:600;font-size:24px}
+  .big{height:190px;border-radius:24px;border:4px solid #6B6B6B;background:#161616;display:flex;align-items:center;gap:22px;padding:0 30px;margin-bottom:22px;font-weight:900;font-size:50px;position:relative;overflow:hidden}
+  .big.red{background:#D00000;border-color:#D00000}
+  .opt{height:150px;border-radius:22px;border:3px solid #6B6B6B;background:#161616;display:flex;align-items:center;gap:22px;padding:0 26px;margin-bottom:18px;position:relative;overflow:hidden}
+  .opt.red{background:#D00000;border-color:#D00000}
+  .opt .t{font-weight:900;font-size:44px}.opt .s{font-size:22px;color:#C8C8C8}.opt.red .s{color:#fff}
+  .ripple{position:absolute;width:120px;height:120px;border-radius:60px;background:#fff;pointer-events:none}
+  .tab{padding:10px 14px;border-radius:12px;border:3px solid #6B6B6B;font-weight:800;font-size:22px}
+  .tab.on{background:#fff;color:#0B0B0B;border-color:#fff}
+  .btnY{height:130px;border-radius:22px;background:#FFD60A;color:#0B0B0B;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:40px;position:relative;overflow:hidden}
+  .chip{position:absolute;padding:10px 16px;border-radius:12px;background:#0F2A1A;border:3px solid #2F7A4D;font-weight:800;font-size:26px;white-space:nowrap}
+  #end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#0B0B0B}
+  .tag{font-weight:900;font-size:64px;letter-spacing:4px}
+  #vignette{inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 100%);pointer-events:none}
+  #ai{z-index:31;right:34px;bottom:30px;font-size:22px;color:#8a8a8a;font-weight:600}
+</style></head>
+<body>
+<!-- ================= WORLD ================= -->
+<svg id="world" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060d"/><stop offset=".55" stop-color="#121a2e"/><stop offset="1" stop-color="#1b1b22"/></linearGradient>
+    <radialGradient id="glowR"><stop offset="0" stop-color="#ff2a1a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop offset="0" stop-color="#2a6bff" stop-opacity=".8"/><stop offset="1" stop-color="#2a6bff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fireG"><stop offset="0" stop-color="#fff2a8"/><stop offset=".35" stop-color="#ffb020"/><stop offset=".8" stop-color="#ff4a10" stop-opacity=".7"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/></radialGradient>
+    <radialGradient id="smokeG"><stop offset="0" stop-color="#7c7f88" stop-opacity=".75"/><stop offset="1" stop-color="#7c7f88" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <!-- skyline -->
+  <g fill="#0a0d16">
+    <rect x="0" y="1010" width="140" height="300"/><rect x="130" y="940" width="110" height="370"/><rect x="235" y="1060" width="160" height="250"/>
+    <rect x="390" y="980" width="90" height="330"/><rect x="475" y="1090" width="200" height="220"/><rect x="670" y="960" width="120" height="350"/>
+    <rect x="785" y="1030" width="150" height="280"/><rect x="930" y="990" width="150" height="320"/>
+  </g>
+  <g id="windows" fill="#f5c76b" opacity=".35"></g>
+  <!-- streetlight -->
+  <rect x="860" y="1050" width="10" height="330" fill="#1c1f29"/><rect x="800" y="1048" width="70" height="10" fill="#1c1f29"/>
+  <circle cx="805" cy="1062" r="90" fill="#f7d58a" opacity=".08"/>
+  <!-- road -->
+  <rect x="0" y="1300" width="1080" height="620" fill="#15161b"/>
+  <rect x="0" y="1300" width="1080" height="8" fill="#2b2d36"/>
+  <g id="lanes" fill="#d9c25a" opacity=".55"></g>
+  <!-- emergency glow on ground -->
+  <ellipse id="gR" cx="300" cy="1420" rx="520" ry="220" fill="url(#glowR)" opacity="0"/>
+  <ellipse id="gB" cx="300" cy="1420" rx="520" ry="220" fill="url(#glowB)" opacity="0"/>
+  <!-- fire glow -->
+  <ellipse id="fireGround" cx="790" cy="1500" rx="330" ry="120" fill="url(#fireG)" opacity=".35"/>
+
+  <!-- crashed EV (side view) -->
+  <g id="car" transform="translate(600 1290) rotate(-3)">
+    <path d="M10 170 L20 110 Q40 70 110 62 L170 18 Q190 6 230 6 L360 8 Q400 10 420 40 L455 85 Q470 100 470 130 L468 170 Z" fill="#3b4252" stroke="#11141b" stroke-width="5"/>
+    <!-- crumpled front -->
+    <path d="M10 170 L20 110 L44 96 L30 128 L52 140 L26 150 Z" fill="#2a2f3a"/>
+    <path d="M180 26 L230 14 L300 14 L300 62 L160 66 Z" fill="#9fb4d6" opacity=".55"/>
+    <path d="M310 14 L360 16 Q385 18 400 40 L420 66 L310 64 Z" fill="#9fb4d6" opacity=".55"/>
+    <path d="M170 30 L140 64" stroke="#e8f0ff" stroke-width="3" opacity=".5"/>
+    <rect x="60" y="96" width="400" height="6" fill="#1d212a"/>
+    <circle cx="110" cy="172" r="40" fill="#0b0c10"/><circle cx="110" cy="172" r="18" fill="#555b66"/>
+    <circle cx="380" cy="172" r="40" fill="#0b0c10"/><circle cx="380" cy="172" r="18" fill="#555b66"/>
+    <!-- battery floor glow -->
+    <rect x="140" y="150" width="200" height="16" rx="6" fill="#ff7a1a" opacity=".8" id="battGlow"/>
+  </g>
+  <g id="flames"></g>
+  <g id="smoke"></g>
+  <g id="sparks"></g>
+
+  <!-- engine E123 -->
+  <g id="engine" transform="translate(-700 1180)">
+    <rect x="0" y="40" width="520" height="190" rx="14" fill="#c4161c"/>
+    <rect x="360" y="0" width="170" height="160" rx="16" fill="#c4161c"/>
+    <rect x="380" y="18" width="130" height="70" rx="8" fill="#9fb4d6" opacity=".7"/>
+    <rect x="0" y="150" width="530" height="18" fill="#eee" opacity=".9"/>
+    <rect x="20" y="62" width="320" height="70" rx="6" fill="#a31015"/>
+    <g stroke="#d6d6d6" stroke-width="7"><line x1="10" y1="34" x2="350" y2="34"/><line x1="10" y1="16" x2="350" y2="16"/></g>
+    <g stroke="#d6d6d6" stroke-width="5"><line x1="40" y1="16" x2="40" y2="34"/><line x1="100" y1="16" x2="100" y2="34"/><line x1="160" y1="16" x2="160" y2="34"/><line x1="220" y1="16" x2="220" y2="34"/><line x1="280" y1="16" x2="280" y2="34"/><line x1="340" y1="16" x2="340" y2="34"/></g>
+    <text x="150" y="118" font-weight="900" font-size="44" fill="#fff" font-family="Inter">E123</text>
+    <rect id="lbL" x="380" y="-14" width="60" height="16" rx="6" fill="#ff2a1a"/>
+    <rect id="lbR" x="450" y="-14" width="60" height="16" rx="6" fill="#2a6bff"/>
+    <circle cx="90" cy="236" r="44" fill="#0b0c10"/><circle cx="90" cy="236" r="18" fill="#777"/>
+    <circle cx="430" cy="236" r="44" fill="#0b0c10"/><circle cx="430" cy="236" r="18" fill="#777"/>
+  </g>
+</svg>
+<div id="dim" class="abs" style="inset:0;background:#000;opacity:0"></div>
+
+<div id="dispatch" class="abs"><span id="dtext"></span><span id="caret" style="display:inline-block;width:4px;height:40px;background:#fff;margin-left:6px"></span></div>
+<div id="cap" class="abs"></div>
+
+
+<!-- ================= CREW SCENE ================= -->
+<svg id="crew" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" style="opacity:0;z-index:15">
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <g fill="#0a0d16"><rect x="0" y="760" width="180" height="420"/><rect x="170" y="700" width="140" height="480"/><rect x="600" y="740" width="160" height="440"/><rect x="760" y="680" width="140" height="500"/><rect x="900" y="780" width="180" height="400"/></g>
+  <rect x="0" y="1180" width="1080" height="740" fill="#17181d"/>
+  <rect x="0" y="1180" width="1080" height="8" fill="#2b2d36"/>
+  <ellipse id="cGR" cx="250" cy="1500" rx="560" ry="260" fill="url(#glowR)" opacity=".3"/>
+  <ellipse id="cFire" cx="850" cy="1560" rx="380" ry="150" fill="url(#fireG)" opacity=".35"/>
+  <!-- engine, close: side compartment + cab -->
+  <g transform="translate(-120 920)">
+    <rect x="0" y="40" width="560" height="430" rx="18" fill="#c4161c"/>
+    <rect x="560" y="0" width="230" height="400" rx="22" fill="#c4161c"/>
+    <rect x="590" y="30" width="170" height="140" rx="10" fill="#9fb4d6" opacity=".6"/>
+    <rect x="0" y="330" width="790" height="26" fill="#eee" opacity=".9"/>
+    <!-- compartment -->
+    <rect x="150" y="80" width="340" height="230" rx="8" fill="#1b1d24"/>
+    <g fill="#5d6470"><rect x="180" y="200" width="280" height="10"/><rect x="180" y="120" width="280" height="10"/></g>
+    <!-- tools in the compartment -->
+    <g id="cTool1"><rect x="200" y="140" width="110" height="36" rx="8" fill="#f5c400"/><path d="M310 146 l40 -10 l0 18 z M310 170 l40 10 l0 -18 z" fill="#888"/></g>
+    <g id="cTool2"><rect x="330" y="215" width="120" height="44" rx="8" fill="#f5c400"/><path d="M450 222 l60 -14 l0 16 z M450 252 l60 14 l0 -16 z" fill="#888"/></g>
+    <rect id="cRoll" x="150" y="80" width="340" height="230" rx="8" fill="#d8d8d8"/>
+    <g id="cRollLines" stroke="#b5b5b5" stroke-width="4"></g>
+    <!-- cab door -->
+    <rect x="600" y="190" width="160" height="200" fill="#a31015"/>
+    <rect id="cDoor" x="600" y="190" width="160" height="200" rx="6" fill="#c4161c" stroke="#8a0d12" stroke-width="4"/>
+    <rect id="lb1" x="580" y="-26" width="90" height="26" rx="8" fill="#ff2a1a"/><rect id="lb2" x="680" y="-26" width="90" height="26" rx="8" fill="#2a6bff"/>
+    <circle cx="140" cy="480" r="70" fill="#0b0c10"/><circle cx="140" cy="480" r="28" fill="#777"/>
+    <circle cx="680" cy="480" r="70" fill="#0b0c10"/><circle cx="680" cy="480" r="28" fill="#777"/>
+  </g>
+  <!-- the burning EV, closer -->
+  <g transform="translate(620 1250) scale(.92)">
+    <path d="M10 170 L20 110 Q40 70 110 62 L170 18 Q190 6 230 6 L360 8 Q400 10 420 40 L455 85 Q470 100 470 130 L468 170 Z" fill="#3b4252" stroke="#11141b" stroke-width="5"/>
+    <path d="M180 26 L230 14 L300 14 L300 62 L160 66 Z" fill="#9fb4d6" opacity=".5"/>
+    <path d="M310 14 L360 16 Q385 18 400 40 L420 66 L310 64 Z" fill="#9fb4d6" opacity=".5"/>
+    <circle cx="110" cy="172" r="40" fill="#0b0c10"/><circle cx="380" cy="172" r="40" fill="#0b0c10"/>
+    <rect id="cBatt" x="140" y="150" width="200" height="16" rx="6" fill="#ff7a1a"/>
+  </g>
+  <g id="cFlames"></g><g id="cSmoke"></g>
+  <!-- pointer line + target on the car -->
+  <path id="cPoint" d="" stroke="#FFD60A" stroke-width="6" stroke-dasharray="18 12" fill="none"/>
+  <g id="cTarget" transform="translate(680 1320)"><circle r="40" fill="none" stroke="#FFD60A" stroke-width="7"/><circle id="cTR" r="40" fill="none" stroke="#FFD60A" stroke-width="5"/><rect x="-10" y="-138" width="200" height="52" rx="10" fill="#FFD60A"/><text x="6" y="-100" font-family="Inter" font-weight="900" font-size="34" fill="#0B0B0B">CUT LOOP</text></g>
+  <g id="cPeople"></g>
+</svg>
+<!-- iPad close-up (command view) -->
+<div id="ipad" class="abs" style="z-index:16;left:150px;top:330px;width:780px;height:540px;border-radius:44px;background:#111;border:14px solid #2a2a2a;box-shadow:0 30px 90px rgba(0,0,0,.8);overflow:hidden;opacity:0">
+  <div style="position:absolute;inset:0;background:#0B0B0B;display:flex;flex-direction:column">
+    <div style="display:flex;gap:10px;padding:14px 16px 10px">
+      <div style="flex:1;background:#161616;border:2px solid #6B6B6B;border-radius:12px;padding:6px 10px;font-weight:900;font-size:22px">🌡 61°F</div>
+      <div style="flex:1;background:#161616;border:2px solid #6B6B6B;border-radius:12px;padding:6px 10px;font-weight:900;font-size:22px">💨 S 9 mph</div>
+      <div style="flex:1;background:#161616;border:2px solid #6B6B6B;border-radius:12px;padding:6px 10px;font-weight:900;font-size:22px">⏱ 0:18</div>
+    </div>
+    <div style="flex:1;display:flex;gap:10px;padding:0 16px 16px">
+      <svg style="flex:1;border-radius:14px;background:#1a1f2a" viewBox="0 0 400 480">
+        <g stroke="#2b3342" stroke-width="26"><line x1="0" y1="250" x2="400" y2="250"/><line x1="200" y1="0" x2="200" y2="480"/></g>
+        <path d="M200 250 L110 20 L290 20 Z" fill="#9B1C1C" opacity=".35"/>
+        <circle cx="200" cy="250" r="180" fill="none" stroke="#4FC3F7" stroke-width="4" stroke-dasharray="14 10"/>
+        <circle cx="200" cy="250" r="110" fill="#F5C518" opacity=".12" stroke="#F5C518" stroke-width="4"/>
+        <circle cx="200" cy="250" r="55" fill="#E53935" opacity=".3" stroke="#E53935" stroke-width="4"/>
+        <text x="184" y="262" font-size="30">🔥</text>
+      </svg>
+      <div style="flex:1;border-radius:14px;background:#f3f1ea;position:relative;overflow:hidden">
+        <svg width="100%" height="100%" viewBox="0 0 400 480">
+          <g transform="translate(200 250) scale(.62)">
+            <rect x="-150" y="-330" width="300" height="660" rx="110" fill="#fff" stroke="#1a1a1a" stroke-width="7"/>
+            <rect x="-110" y="-40" width="220" height="250" fill="#f08a24" opacity=".85"/>
+            <path d="M-30 -40 L-30 -210 L-60 -250 M30 -40 L30 -210 L60 -250" stroke="#f08a24" stroke-width="14" fill="none"/>
+            <rect x="-142" y="-140" width="16" height="320" fill="#f5d200"/><rect x="126" y="-140" width="16" height="320" fill="#f5d200"/>
+            <path d="M-115 -225 q-26 12 0 26 q26 12 0 26" stroke="#111" stroke-width="8" fill="none"/>
+          </g>
+        </svg>
+        <div id="ipLoop" class="abs" style="left:94px;top:82px;width:62px;height:62px;border:6px solid #FFD60A;border-radius:10px"></div>
+        <div id="ipFinger" class="abs" style="left:100px;top:90px;width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.4);border:4px solid #fff;opacity:0"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHONE ================= -->
+<div id="phone" class="abs"><div id="screen">
+  <div class="island"></div>
+
+  <!-- home -->
+  <div id="sHome" class="scr">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px">
+      <img src="wordmark.png" style="height:70px;flex:1;object-fit:contain">
+      <div style="width:86px;height:76px;border:3px solid #6B6B6B;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px">Menu</div>
+    </div>
+    <div class="big red" id="bStart">＋&nbsp;START NEW<div class="ripple" id="rStart" style="opacity:0"></div></div>
+    <div class="big">🔥&nbsp;ACTIVE</div>
+    <div class="big">🕘&nbsp;PAST</div>
+  </div>
+
+  <!-- start new -->
+  <div id="sStart" class="scr">
+    <div class="hdr">‹ <span class="b">Back</span>&nbsp;&nbsp;Start new</div>
+    <div class="opt red" id="oCam"><div style="font-size:52px">📷</div><div><div class="t">Camera</div><div class="s">Photograph the non-damaged side</div></div><div class="ripple" id="rCam" style="opacity:0"></div></div>
+    <div class="opt"><div style="font-size:52px">🪪</div><div><div class="t">VIN</div><div class="s">Scan the barcode or type it</div></div></div>
+    <div class="opt"><div style="font-size:52px">🎙️</div><div><div class="t">Voice</div><div class="s">Say the make and model</div></div></div>
+    <div class="opt"><div style="font-size:52px">🔎</div><div><div class="t">Manual</div><div class="s">Pick the brand, then the model</div></div></div>
+  </div>
+
+  <!-- camera -->
+  <div id="sCam" class="scr" style="padding:0;background:#0d1017">
+    <svg width="636" height="1356" viewBox="0 0 636 1356" style="position:absolute;inset:0">
+      <rect width="636" height="1356" fill="#10141e"/>
+      <rect y="820" width="636" height="536" fill="#15161b"/>
+      <g transform="translate(40 560) scale(1.18)">
+        <path d="M10 170 L20 110 Q40 70 110 62 L170 18 Q190 6 230 6 L360 8 Q400 10 420 40 L455 85 Q470 100 470 130 L468 170 Z" fill="#3b4252" stroke="#11141b" stroke-width="5"/>
+        <path d="M10 170 L20 110 L44 96 L30 128 L52 140 L26 150 Z" fill="#2a2f3a"/>
+        <path d="M180 26 L230 14 L300 14 L300 62 L160 66 Z" fill="#9fb4d6" opacity=".55"/>
+        <path d="M310 14 L360 16 Q385 18 400 40 L420 66 L310 64 Z" fill="#9fb4d6" opacity=".55"/>
+        <circle cx="110" cy="172" r="40" fill="#0b0c10"/><circle cx="110" cy="172" r="18" fill="#555b66"/>
+        <circle cx="380" cy="172" r="40" fill="#0b0c10"/><circle cx="380" cy="172" r="18" fill="#555b66"/>
+      </g>
+      <rect id="scan" x="0" y="0" width="636" height="6" fill="#7EE2A0" opacity=".9"/>
+      <rect id="box" x="40" y="550" width="560" height="270" fill="none" stroke="#FFD60A" stroke-width="6" stroke-dasharray="1700" stroke-dashoffset="1700" rx="10"/>
+      <g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M30 150 v-60 h60"/><path d="M606 150 v-60 h-60"/><path d="M30 1200 v60 h60"/><path d="M606 1200 v60 h-60"/></g>
+    </svg>
+    <div id="camLbl" class="abs" style="left:0;right:0;top:120px;text-align:center;font-weight:800;font-size:30px">Identifying…</div>
+    <div id="result" class="abs" style="left:28px;right:28px;bottom:60px;border-radius:24px;background:#161616;border:3px solid #FFD60A;padding:24px 26px">
+      <div style="color:#C8C8C8;font-weight:700;font-size:22px;letter-spacing:1px">BEST MATCH</div>
+      <div style="display:flex;align-items:baseline;gap:14px"><div style="font-weight:900;font-size:44px">EV crossover</div><div style="font-weight:900;font-size:44px;color:#7EE2A0;margin-left:auto">94%</div></div>
+      <div style="color:#C8C8C8;font-size:24px">2023–2025 · Lithium-ion · ERG Guide 147</div>
+    </div>
+  </div>
+
+  <!-- verify -->
+  <div id="sVer" class="scr">
+    <div class="hdr">‹ <span class="b">Back</span>&nbsp;&nbsp;Is this the right car?</div>
+    <div style="height:520px;border-radius:22px;background:#f3f1ea;display:flex;align-items:center;justify-content:center;margin-bottom:24px">
+      <svg width="540" height="300" viewBox="-10 -10 490 200"><g fill="none" stroke="#1a1a1a" stroke-width="5">
+        <path d="M10 170 L20 110 Q40 70 110 62 L170 18 Q190 6 230 6 L360 8 Q400 10 420 40 L455 85 Q470 100 470 130 L468 170 Z"/>
+        <path d="M180 26 L230 14 L300 14 L300 62 L160 66 Z"/><path d="M310 14 L360 16 Q385 18 400 40 L420 66 L310 64 Z"/>
+        <circle cx="110" cy="172" r="36"/><circle cx="380" cy="172" r="36"/></g>
+        <rect x="150" y="140" width="190" height="20" fill="#f08a24"/></svg>
+    </div>
+    <div style="font-size:26px;color:#C8C8C8;margin-bottom:10px">✓ Charge port rear left &nbsp; ✓ Flush door handles &nbsp; ✓ No grille</div>
+    <div class="opt red" id="oYes" style="justify-content:center;margin-top:26px"><div class="t">✓ Yes — open it</div><div class="ripple" id="rYes" style="opacity:0"></div></div>
+    <div class="opt" style="justify-content:center"><div class="t" style="font-size:34px">Not this one</div></div>
+  </div>
+
+  <!-- cut sheet -->
+  <div id="sCut" class="scr">
+    <div class="hdr" style="margin-bottom:14px">‹ <span class="b">Back</span>&nbsp;&nbsp;EV crossover <span id="clock" style="margin-left:auto;color:#7EE2A0;font-size:28px">⏱ 0:00</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+      <div class="tab" id="tDis">Disable</div><div class="tab" id="tCut">Cut</div><div class="tab">Fire</div><div class="tab">Water</div><div class="tab">Contacts</div><div class="tab">Battery</div><div class="tab">Tow</div>
+    </div>
+    <div style="position:relative;height:860px;border-radius:22px;background:#f3f1ea;overflow:hidden">
+      <svg width="592" height="860" viewBox="0 0 592 860">
+        <text x="20" y="40" font-family="Inter" font-weight="900" font-size="26" fill="#1a1a1a">RESCUE SHEET · TOP VIEW</text>
+        <!-- top-view body -->
+        <g transform="translate(296 450)">
+          <rect x="-150" y="-330" width="300" height="660" rx="110" fill="#fff" stroke="#1a1a1a" stroke-width="6"/>
+          <path d="M-120 -150 Q0 -190 120 -150 L110 -60 L-110 -60 Z" fill="#cfe0f5" stroke="#1a1a1a" stroke-width="4"/>
+          <path d="M-110 170 L110 170 L120 240 Q0 270 -120 240 Z" fill="#cfe0f5" stroke="#1a1a1a" stroke-width="4"/>
+          <!-- battery pack -->
+          <rect x="-110" y="-40" width="220" height="250" fill="#f08a24" opacity=".85" stroke="#b55a00" stroke-width="4"/>
+          <g stroke="#b55a00" stroke-width="3" opacity=".7"><line x1="-110" y1="10" x2="110" y2="10"/><line x1="-110" y1="60" x2="110" y2="60"/><line x1="-110" y1="110" x2="110" y2="110"/><line x1="-110" y1="160" x2="110" y2="160"/></g>
+          <!-- HV cables -->
+          <path d="M-30 -40 L-30 -210 L-60 -250" stroke="#f08a24" stroke-width="12" fill="none"/>
+          <path d="M30 -40 L30 -210 L60 -250" stroke="#f08a24" stroke-width="12" fill="none"/>
+          <path d="M0 210 L0 270" stroke="#f08a24" stroke-width="12"/>
+          <!-- front motor & rear motor -->
+          <rect x="-70" y="-290" width="140" height="50" rx="10" fill="#9aa3b0" stroke="#1a1a1a" stroke-width="4"/>
+          <rect x="-70" y="262" width="140" height="44" rx="10" fill="#9aa3b0" stroke="#1a1a1a" stroke-width="4"/>
+          <!-- airbags along roof rails (no cut) -->
+          <rect x="-142" y="-140" width="16" height="320" fill="#f5d200" stroke="#a08800" stroke-width="2"/>
+          <rect x="126" y="-140" width="16" height="320" fill="#f5d200" stroke="#a08800" stroke-width="2"/>
+          <!-- 12V -->
+          <rect x="60" y="-222" width="54" height="34" fill="#3a7bd5" stroke="#1a1a1a" stroke-width="3"/>
+          <text x="66" y="-198" font-family="Inter" font-weight="900" font-size="20" fill="#fff">12V</text>
+          <!-- cut loop -->
+          <path d="M-115 -225 q-26 12 0 26 q26 12 0 26" stroke="#111" stroke-width="7" fill="none"/>
+        </g>
+      </svg>
+      <!-- flashing cut-loop callout -->
+      <div id="loopBox" class="abs" style="left:132px;top:170px;width:110px;height:110px;border:7px solid #FFD60A;border-radius:14px;box-shadow:0 0 0 6px rgba(255,214,10,.35)"></div>
+      <div id="loopTag" class="abs" style="left:250px;top:180px;background:#FFD60A;color:#0B0B0B;font-weight:900;font-size:28px;padding:10px 16px;border-radius:12px">① CUT LOOP</div>
+      <div id="hvTag" class="abs" style="left:300px;top:250px;white-space:nowrap;background:#D00000;color:#fff;font-weight:900;font-size:24px;padding:8px 14px;border-radius:12px">② 12V — disconnect</div>
+      <div id="noCut" class="abs" style="left:40px;top:520px;background:#0B0B0B;color:#FFD60A;font-weight:900;font-size:22px;padding:8px 12px;border-radius:10px">✕ NO CUT — airbags</div>
+    </div>
+    <div class="btnY" id="bShare" style="margin-top:20px">⇪ SHARE TO ZONE<div class="ripple" id="rShare" style="opacity:0"></div></div>
+  </div>
+
+  <!-- zone map -->
+  <div id="sMap" class="scr" style="padding:0">
+    <svg width="636" height="1356" viewBox="0 0 636 1356" style="position:absolute;inset:0">
+      <rect width="636" height="1356" fill="#1a1f2a"/>
+      <g stroke="#2b3342" stroke-width="40"><line x1="0" y1="700" x2="636" y2="700"/><line x1="320" y1="0" x2="320" y2="1356"/><line x1="0" y1="260" x2="636" y2="200"/></g>
+      <g stroke="#232a37" stroke-width="18"><line x1="0" y1="1050" x2="636" y2="1000"/><line x1="110" y1="0" x2="140" y2="1356"/><line x1="520" y1="0" x2="500" y2="1356"/></g>
+      <g fill="#20262f"><rect x="160" y="300" width="120" height="120"/><rect x="360" y="330" width="110" height="140"/><rect x="360" y="760" width="120" height="180"/><rect x="170" y="780" width="110" height="140"/></g>
+      <g id="rings" transform="translate(320 700)">
+        <g id="plume"><path d="M0 0 L-170 -470 L170 -470 Z" fill="#9B1C1C" opacity=".35"/></g>
+        <circle r="330" fill="none" stroke="#4FC3F7" stroke-width="5" stroke-dasharray="20 14" opacity=".9"/>
+        <circle r="210" fill="#F5C518" opacity=".12" stroke="#F5C518" stroke-width="5"/>
+        <circle r="100" fill="#E53935" opacity=".25" stroke="#E53935" stroke-width="6"/>
+        <circle id="wave1" r="60" fill="none" stroke="#FFD60A" stroke-width="6"/>
+        <circle id="wave2" r="60" fill="none" stroke="#FFD60A" stroke-width="6"/>
+        <circle r="34" fill="#E53935"/><text x="-16" y="12" font-size="34">🔥</text>
+      </g>
+    </svg>
+    <div class="abs" style="left:20px;right:20px;top:92px;display:flex;gap:10px">
+      <div style="flex:1;background:#161616;border:2px solid #6B6B6B;border-radius:14px;padding:10px 12px"><div style="color:#C8C8C8;font-size:18px;font-weight:700">WIND</div><div style="font-weight:900;font-size:30px" id="windTxt">from S · 9 mph</div></div>
+      <div style="flex:1;background:#161616;border:2px solid #6B6B6B;border-radius:14px;padding:10px 12px"><div style="color:#C8C8C8;font-size:18px;font-weight:700">SCENE CLOCK</div><div style="font-weight:900;font-size:30px" id="sceneClock">0:21</div></div>
+    </div>
+    <div id="liveBar" class="abs" style="left:20px;right:20px;bottom:40px;background:#161616;border:3px solid #FFD60A;border-radius:18px;padding:16px 20px">
+      <div style="font-weight:900;font-size:30px;color:#FFD60A">● SHARED TO NORTH ZONE</div>
+      <div style="font-weight:800;font-size:26px;color:#7EE2A0;margin-top:6px" id="checkTxt">APP CHECK-IN 0 <span style="color:#C8C8C8;font-size:20px">(not dispatch)</span></div>
+    </div>
+  </div>
+
+  <div id="tap" class="abs" style="width:90px;height:90px;border-radius:45px;background:rgba(255,255,255,.35);border:4px solid #fff;opacity:0;z-index:20"></div>
+</div></div>
+
+<!-- other units receiving (outside the phone) -->
+<div id="units" class="abs" style="inset:0;pointer-events:none"></div>
+
+<!-- ================= END CARD ================= -->
+<div id="end" class="abs" style="opacity:0">
+  <div style="position:relative;width:420px;height:420px;display:flex;align-items:center;justify-content:center">
+    <div id="er1" class="abs" style="width:340px;height:340px;border-radius:200px;border:6px solid #D00000"></div>
+    <div id="er2" class="abs" style="width:340px;height:340px;border-radius:200px;border:6px solid #D00000"></div>
+    <img id="eShield" src="bolt-shield.png" style="width:280px;height:280px">
+  </div>
+  <img id="eWord" src="wordmark.png" style="width:820px">
+  <div class="tag" id="eTag"><span>ERG</span> <span style="color:#D00000">·</span> <span>EV</span> <span style="color:#D00000">·</span> <span>BESS</span></div>
+  <div id="eLine" style="font-weight:800;font-size:44px;text-align:center;line-height:1.3">Identify it. Find the cut.<br>Share the scene.</div>
+  <div id="eFine" style="font-size:26px;color:#9a9a9a;text-align:center;max-width:900px;line-height:1.4">A responder guide — never a substitute for peel-and-peek,<br>your training or your department's policies.</div>
+</div>
+<div id="vignette" class="abs"></div>
+<div id="ai" class="abs">AI-generated animation</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);            // ease out
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+// static: building windows + lane dashes
+(function(){
+  let w='';for(let i=0;i<70;i++){const x=Math.floor(rnd(i)*1060),y=950+Math.floor(rnd(i+99)*320);if(rnd(i+7)>.45)w+=`<rect x="${x}" y="${y}" width="14" height="20"/>`}
+  $('windows').innerHTML=w;
+  let l='';for(let i=0;i<12;i++)l+=`<rect x="${i*110}" y="1600" width="60" height="10"/>`;$('lanes').innerHTML=l;
+})();
+
+const SCREENS=['sHome','sStart','sCam','sVer','sCut','sMap'];
+function showScreen(t,list){ // list: [[id,start,end]]
+  for(const id of SCREENS){$(id).style.opacity=0;$(id).style.transform='none'}
+  for(const [id,a,b] of list){ if(t<a-0.3||t>b+0.3)continue;
+    const inn=eo(seg(t,a-0.3,a)), out=seg(t,b,b+0.3);
+    const el=$(id); el.style.opacity=Math.min(inn,1-out); el.style.transform=`translateX(${(1-inn)*80-out*80}px)`;
+  }
+}
+function ripple(id,t,at){const r=$(id),p=seg(t,at,at+0.55);r.style.opacity=p>0&&p<1?(1-p)*.5:0;r.style.left='calc(50% - 60px)';r.style.top='calc(50% - 60px)';r.style.transform=`scale(${.2+p*6})`}
+function tapAt(t,list){ // finger tap marker inside phone: [time,x,y]
+  const el=$('tap');el.style.opacity=0;
+  for(const [at,x,y] of list){const p=seg(t,at-0.25,at+0.25);if(p>0&&p<1){el.style.left=(x-45)+'px';el.style.top=(y-45)+'px';el.style.opacity=Math.sin(p*Math.PI);el.style.transform=`scale(${1.3-0.4*Math.sin(p*Math.PI)})`}}
+}
+const CAPS=[[3.2,5.4,'Unknown EV. Fire under the floor.','Every second counts'],
+            [8.0,11.0,'Point. Shoot. Identified.','Works with no signal'],
+            [13.2,18.4,'Cut loop found in seconds.','From the manufacturer\'s own rescue sheet'],
+            [19.6,26.0,'The whole zone sees it. Live.','Car, isolation zone and wind on every rig']];
+
+function render(t){
+  // ---------- world ----------
+  const eng=eo(seg(t,0.4,3.2)); $('engine').setAttribute('transform',`translate(${-700+eng*740} 1180)`);
+  const flash=Math.floor(t*6)%2; const lit=t>0.4;
+  $('lbL').setAttribute('opacity',lit?(flash?1:.25):.25); $('lbR').setAttribute('opacity',lit?(flash?.25:1):.25);
+  $('gR').setAttribute('opacity',lit?(flash?.55:.15)*eng:0); $('gB').setAttribute('opacity',lit?(flash?.12:.5)*eng:0);
+  $('gR').setAttribute('cx',-700+eng*740+300); $('gB').setAttribute('cx',-700+eng*740+300);
+  // flames + smoke + sparks around the car (battery under floor at ~ x 760-940, y 1440)
+  let f='';for(let i=0;i<9;i++){const ph=t*3.2+i*1.7, h=60+40*Math.sin(ph)+30*rnd(i), x=750+i*24+8*Math.sin(ph*1.3);
+    f+=`<ellipse cx="${x}" cy="${1452-h/2}" rx="${18+6*Math.sin(ph*2)}" ry="${h/2}" fill="url(#fireG)" opacity="${.75+.25*Math.sin(ph)}"/>`}
+  $('flames').innerHTML=f;
+  $('fireGround').setAttribute('opacity',.3+.1*Math.sin(t*9));
+  $('battGlow').setAttribute('opacity',.6+.4*Math.sin(t*7));
+  let s='';for(let i=0;i<22;i++){const life=((t*0.35+rnd(i))%1), x=820+ (rnd(i+3)-.5)*140 + life*(-120+rnd(i+5)*80), y=1420-life*760, r=40+life*170;
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#smokeG)" opacity="${(1-life)*.8}"/>`}
+  $('smoke').innerHTML=s;
+  let sp='';for(let i=0;i<10;i++){const life=((t*1.4+rnd(i+20))%1),x=800+rnd(i+30)*120+(rnd(i+40)-.5)*life*160,y=1450-life*180+life*life*220;
+    sp+=`<circle cx="${x}" cy="${y}" r="${3.5*(1-life)+1}" fill="#ffd27a" opacity="${1-life}"/>`}
+  $('sparks').innerHTML=sp;
+
+  // dispatch banner typing
+  const D='E123 · VEHICLE FIRE · EV · 1420 MAIN ST'; const n=Math.floor(seg(t,0.2,2.4)*D.length);
+  $('dtext').textContent=D.slice(0,n); $('caret').style.opacity=(Math.floor(t*3)%2&&t<3)?1:0;
+  const dOut=seg(t,5,5.5); $('dispatch').style.opacity=1-dOut; $('dispatch').style.transform=`translateY(${-dOut*60}px)`;
+
+  // captions
+  let cap='',co=0;for(const [a,b,h,sub] of CAPS){if(t>=a-0.1&&t<=b+0.4){cap=`${h}<small>${sub}</small>`;co=Math.min(eo(seg(t,a,a+0.45)),1-seg(t,b,b+0.4))}}
+  $('cap').innerHTML=cap;$('cap').style.opacity=co;$('cap').style.transform=`translateY(${(1-co)*20}px)`;
+  $('cap').style.top=(t<6?260:150)+'px';
+
+  // ---------- phone ----------
+  const up=eo(seg(t,5.0,6.0)), down=eio(seg(t,26.2,27.2));
+  $('phone').style.transform=`translateY(${(1-up)*1700+down*1700}px) rotate(${(1-up)*6}deg)`;
+  $('dim').style.opacity=.55*up*(1-down);
+  showScreen(t,[['sHome',5.6,7.0],['sStart',7.0,8.0],['sCam',8.0,11.4],['sVer',11.4,12.6],['sCut',12.6,19.2],['sMap',19.2,30]]);
+  ripple('rStart',t,6.6); ripple('rCam',t,7.6); ripple('rYes',t,12.2); ripple('rShare',t,18.8);
+  tapAt(t,[[6.6,318,230+95],[7.6,318,110+75],[12.2,318,930],[18.8,318,1270]]);
+  // camera
+  const sc=seg(t,8.3,9.6); $('scan').setAttribute('y',200+((sc*2)%1)*900); $('scan').setAttribute('opacity',t<9.6?.9:0);
+  $('box').setAttribute('stroke-dashoffset',1700*(1-eo(seg(t,9.3,9.9))));
+  $('camLbl').textContent=t<9.9?'Identifying…':'Is this it?';
+  const rs=back(seg(t,9.9,10.4)); $('result').style.transform=`translateY(${(1-rs)*300}px)`; $('result').style.opacity=seg(t,9.9,10.1);
+  // cut sheet
+  const onCut=t>=13.0; $('tCut').className='tab'+(onCut?' on':''); $('tDis').className='tab'+(onCut?'':' on');
+  const lp=t>13.4; const blink=(Math.sin(t*10)+1)/2;
+  $('loopBox').style.opacity=lp?(.35+.65*blink):0; $('loopBox').style.transform=`scale(${lp?1+.08*blink:0.6})`;
+  $('loopTag').style.opacity=seg(t,13.6,14); $('loopTag').style.transform=`translateX(${(1-eo(seg(t,13.6,14)))*40}px)`;
+  $('hvTag').style.opacity=seg(t,15.0,15.4); $('noCut').style.opacity=seg(t,16.0,16.4);
+  const secs=Math.round(cl(seg(t,5.6,17.0)*13,0,13)); $('clock').textContent='⏱ 0:'+String(secs).padStart(2,'0');
+  $('bShare').style.opacity=seg(t,17.6,18.0); $('bShare').style.transform=`scale(${.9+.1*back(seg(t,17.6,18.1))})`;
+  // map
+  for(const [id,off] of [['wave1',0],['wave2',.5]]){const w=((t-19.6)/1.4+off)%1; const on=t>19.6;
+    $(id).setAttribute('r',60+w*420); $(id).setAttribute('opacity',on?(1-w)*.9:0)}
+  const wr=eio(seg(t,23.4,24.6))*35; $('plume').setAttribute('transform',`rotate(${wr})`);
+  $('windTxt').textContent=t<23.4?'from S · 9 mph':'from SW · 12 mph';
+  const ck=Math.floor(21+(t-19.2)); $('sceneClock').textContent='0:'+String(cl(ck,21,59)).padStart(2,'0');
+  const nIn=[20.6,21.4,22.2].filter(x=>t>x).length; $('checkTxt').innerHTML=`APP CHECK-IN ${nIn} <span style="color:#C8C8C8;font-size:20px">(not dispatch)</span> &nbsp; ${['','E126','E126 · T126','E126 · T126 · BC2'][nIn]}`;
+  $('liveBar').style.transform=`translateY(${(1-back(seg(t,19.4,19.9)))*240}px)`;
+  // other rigs outside the phone, receiving
+  const U=[['E126',22,520,20.0],['T126',902,640,20.8],['BC2',22,1180,21.6],['E31',902,1260,22.4]];
+  let uh='';for(const [name,x,y,at] of U){const p=back(seg(t,at,at+0.5)), o=seg(t,at,at+0.2)*(1-down);
+    const ping=((t-at)%1.2)/1.2;
+    uh+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${o};transform:scale(${p})">
+      <div style="width:156px;box-sizing:border-box;border-radius:22px;background:#161616;border:4px solid #FFD60A;padding:12px 6px;text-align:center;box-shadow:0 0 ${30+30*(1-ping)}px rgba(255,214,10,${.5*(1-ping)})">
+      <div style="font-size:44px">🚒</div><div style="font-weight:900;font-size:34px">${name}</div><div style="font-weight:700;font-size:20px;color:#FFD60A">ZONE ALERT</div></div></div>`}
+  $('units').innerHTML=uh;
+
+  // ---------- end card ----------
+  const e=seg(t,27.0,27.6), eOut=seg(t,33.3,34); $('end').style.opacity=e*(1-eOut);
+  const pop=back(seg(t,27.3,28.0)); $('eShield').style.transform=`scale(${.3+.7*pop})`;
+  for(const [id,off] of [['er1',0],['er2',.5]]){const w=((t-27.5)/1.8+off)%1;$(id).style.opacity=t>27.5?(1-w)*.8:0;$(id).style.transform=`scale(${.8+w*.8})`}
+  $('eWord').style.opacity=seg(t,28.0,28.5); $('eWord').style.transform=`translateY(${(1-eo(seg(t,28,28.5)))*30}px)`;
+  const tags=$('eTag').children;for(let i=0;i<tags.length;i++){const p=back(seg(t,28.6+i*.14,29.0+i*.14));tags[i].style.display='inline-block';tags[i].style.opacity=seg(t,28.6+i*.14,28.8+i*.14);tags[i].style.transform=`scale(${.3+.7*p})`}
+  $('eLine').style.opacity=seg(t,29.8,30.3); $('eFine').style.opacity=seg(t,30.8,31.3);
+  $('ai').style.opacity=1-eOut;
+}
+
+// ---------- crew scene (own clock: 0..CREW) ----------
+const CREW_AT=17.2, CREW=7.4;
+function person(x,y,o){ // o: helmet, coat, swing, armF (deg), armB, item, flip, label
+  const sw=o.swing||0, aF=o.armF??10, aB=o.armB??-10;
+  let g=`<g transform="translate(${x} ${y})${o.flip?' scale(-1 1)':''}">`;
+  g+=`<ellipse cx="0" cy="4" rx="60" ry="12" fill="#000" opacity=".35"/>`;
+  g+=`<g transform="rotate(${sw} 0 -110)"><rect x="-26" y="-110" width="30" height="112" rx="10" fill="#2b2117"/><rect x="-30" y="-8" width="40" height="14" rx="5" fill="#111"/></g>`;
+  g+=`<g transform="rotate(${-sw} 0 -110)"><rect x="-4" y="-110" width="30" height="112" rx="10" fill="#3a2d1f"/><rect x="-6" y="-8" width="40" height="14" rx="5" fill="#111"/></g>`;
+  g+=`<g transform="rotate(${aB} 0 -215)"><rect x="-14" y="-215" width="28" height="104" rx="12" fill="#9b7a2a"/></g>`;
+  g+=`<rect x="-46" y="-232" width="92" height="132" rx="18" fill="${o.coat||'#b58a2a'}"/>`;
+  g+=`<rect x="-46" y="-146" width="92" height="10" fill="#d9ff3a"/><rect x="-46" y="-120" width="92" height="10" fill="#d9ff3a"/>`;
+  g+=`<rect x="-58" y="-226" width="26" height="80" rx="8" fill="#555"/>`; // SCBA bottle
+  g+=`<circle cx="6" cy="-256" r="24" fill="#d9a57c"/>`;
+  g+=`<path d="M-30 -258 Q-28 -296 8 -298 Q42 -296 40 -262 L58 -256 Q60 -248 40 -250 L-34 -250 Z" fill="${o.helmet}"/>`;
+  if(o.label) g+=`<rect x="-8" y="-292" width="34" height="20" rx="4" fill="#fff"/><text x="-5" y="-277" font-family="Inter" font-weight="900" font-size="14" fill="#111">${o.label}</text>`;
+  g+=`<g transform="rotate(${aF} 0 -215)"><rect x="-14" y="-215" width="28" height="108" rx="12" fill="#c49a3a"/>${o.item?`<g transform="translate(0 -104)">${o.item}</g>`:''}</g>`;
+  return g+'</g>';
+}
+const IPAD=`<g transform="rotate(-80)"><rect x="-6" y="-36" width="76" height="56" rx="8" fill="#111" stroke="#444" stroke-width="3"/><rect x="2" y="-30" width="60" height="44" fill="#f3f1ea"/><rect x="24" y="-24" width="14" height="14" fill="none" stroke="#FFD60A" stroke-width="3"/></g>`;
+const CUTTER=`<g transform="rotate(-90)"><rect x="-10" y="-14" width="96" height="28" rx="7" fill="#f5c400"/><path d="M86 -12 l38 -8 l0 14 z M86 12 l38 8 l0 -14 z" fill="#999"/><rect x="-30" y="-6" width="22" height="12" fill="#333"/></g>`;
+const SPREAD=`<g transform="rotate(-90)"><rect x="-10" y="-17" width="104" height="34" rx="8" fill="#f5c400"/><path d="M94 -14 l56 -14 l0 12 z M94 14 l56 14 l0 -12 z" fill="#999"/><rect x="-32" y="-7" width="24" height="14" fill="#333"/></g>`;
+function renderCrew(u,T){
+  // world motion
+  const fl=Math.floor(T*6)%2; $('lb1').setAttribute('opacity',fl?1:.25); $('lb2').setAttribute('opacity',fl?.25:1); $('cGR').setAttribute('opacity',fl?.4:.15);
+  let f='';for(let i=0;i<10;i++){const ph=T*3.2+i*1.7,h=80+50*Math.sin(ph)+40*rnd(i),x=780+i*26+8*Math.sin(ph*1.3);
+    f+=`<ellipse cx="${x}" cy="${1400-h/2}" rx="${22+6*Math.sin(ph*2)}" ry="${h/2}" fill="url(#fireG)" opacity="${.75+.25*Math.sin(ph)}"/>`}
+  $('cFlames').innerHTML=f; $('cBatt').setAttribute('opacity',.6+.4*Math.sin(T*7));
+  let sm='';for(let i=0;i<16;i++){const life=((T*0.35+rnd(i))%1),x=930+(rnd(i+3)-.5)*160+life*(-140+rnd(i+5)*80),y=1380-life*800,r=50+life*190;
+    sm+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#smokeG)" opacity="${(1-life)*.75}"/>`}
+  $('cSmoke').innerHTML=sm;
+  // cab door swings open, compartment rolls up
+  const door=eo(seg(u,0.2,0.8)); $('cDoor').setAttribute('transform',`translate(${600+door*150} 0) scale(${1-door*.8} 1) translate(-600 0)`);
+  const roll=eio(seg(u,0.5,1.3)); $('cRoll').setAttribute('height',230*(1-roll)+2);
+  let rl='';for(let k=1;k<8;k++){const yy=80+k*30;if(yy<80+230*(1-roll))rl+=`<line x1="150" y1="${yy}" x2="490" y2="${yy}"/>`}$('cRollLines').innerHTML=rl;
+  const t1=u>1.7, t2=u>2.0; $('cTool1').setAttribute('opacity',t1?0:1); $('cTool2').setAttribute('opacity',t2?0:1);
+  // captain: out of the cab (x 580 → 560 → walks to 600), points at 3.2
+  const capOut=eo(seg(u,0.6,1.4)), capWalk=eio(seg(u,1.6,2.8));
+  const cx=560-capWalk*110, cy=1300+ (1-capOut)*-120;
+  const walking=u>1.6&&u<2.8, sw=walking?18*Math.sin(u*12):0;
+  const point=eo(seg(u,3.1,3.5));
+  const people=[];
+  people.push(person(cx,cy,{helmet:'#f2f2f2',coat:'#b58a2a',swing:sw,armF:point>0?10-point*105:-60,armB:point>0?-20:-40,item:point<.5?IPAD:'',label:'CAPT'}));
+  // iPad stays in the back hand while pointing
+  // crew 1 (cutters), crew 2 (spreaders): start at compartment, walk to the car
+  const w1=eio(seg(u,2.0,4.6)), w2=eio(seg(u,2.3,5.0));
+  const x1=180+w1*400, x2=330+w2*140;
+  const s1=(u>2&&u<4.6)?20*Math.sin(u*11):0, s2=(u>2.3&&u<5)?20*Math.sin(u*11+1):0;
+  people.push(person(x2,1560,{helmet:'#111',swing:s2,armF:u>2.0?-20:-70,armB:20,item:u>2.0?SPREAD:''}));
+  people.push(person(x1,1620,{helmet:'#111',swing:s1,armF:u>1.7?-25:-70,armB:20,item:u>1.7?CUTTER:''}));
+  $('cPeople').innerHTML=people.join('');
+  // pointer line from the captain's hand to the cut loop on the car
+  const pl=eo(seg(u,3.4,4.0)); const th=(10-point*105)*Math.PI/180, hx=cx-Math.sin(th)*108, hy=cy-215+Math.cos(th)*108;
+  const tx=680, ty=1320; $('cPoint').setAttribute('d',pl>0?`M${hx} ${hy} L${hx+(tx-hx)*pl} ${hy+(ty-hy)*pl}`:'');
+  $('cTarget').setAttribute('opacity',seg(u,3.8,4.1)); const rp=((u*1.2)%1); $('cTR').setAttribute('r',40+rp*50); $('cTR').setAttribute('opacity',1-rp);
+  // iPad close-up (command view) slides in at the top
+  const ip=back(seg(u,1.4,2.0)), ipo=seg(u,3.2,3.6);
+  $('ipad').style.opacity=seg(u,1.5,1.7)*(1-ipo); $('ipad').style.transform=`translateY(${(1-ip)*-500}px) rotate(${(1-ip)*-4}deg)`;
+  const bl=(Math.sin(T*10)+1)/2; $('ipLoop').style.opacity=.35+.65*bl; $('ipLoop').style.transform=`scale(${1+.1*bl})`;
+  const ft=seg(u,2.6,3.0); $('ipFinger').style.opacity=Math.sin(ft*Math.PI);
+}
+
+const CAPS2=[[0.6,3.0,"Captain's iPad: command view",'Map and cut sheet, side by side'],[3.4,6.8,'Crew goes straight to the cut','Cutters and spreaders to the marked spot']];
+const baseRender=render;
+function master(T){
+  const crewEl=$('crew');
+  if(T<CREW_AT){ baseRender(T); crewEl.style.opacity=0; $('ipad').style.opacity=0; return; }
+  if(T<CREW_AT+CREW){
+    const u=T-CREW_AT;
+    baseRender(CREW_AT);           // phone UI held (under the fade)
+    const fin=seg(u,0,0.45), fout=seg(u,CREW-0.45,CREW);
+    crewEl.style.opacity=fin*(1-fout);
+    renderCrew(u,T);
+    let cap='',co=0;for(const [a,b,h,sub] of CAPS2){if(u>=a-0.1&&u<=b+0.4){cap=`${h}<small>${sub}</small>`;co=Math.min(eo(seg(u,a,a+0.45)),1-seg(u,b,b+0.4))}}
+    $('cap').innerHTML=cap;$('cap').style.opacity=co;$('cap').style.top='150px';$('cap').style.zIndex=30;
+    if(fout>0){ baseRender(CREW_AT+(u-(CREW-0.45))); crewEl.style.opacity=1-fout; $('cap').innerHTML='';}
+    return;
+  }
+  crewEl.style.opacity=0; $('ipad').style.opacity=0; baseRender(T-CREW);
+}
+window.render=master; master(0);
+</script>
+</body></html>

@@ -50,6 +50,8 @@ export default function Root() {
           })}
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="intro" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
+          <Stack.Screen name="welcome" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
           <Stack.Screen name="camera" options={{ title: 'Identify by Camera' }} />
           <Stack.Screen name="search" options={{ title: 'Search a Vehicle' }} />
           <Stack.Screen name="vehicle/[id]" options={{ title: 'Vehicle' }} />
