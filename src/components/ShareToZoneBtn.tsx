@@ -2,7 +2,8 @@
 // A unit runs one incident at a time — if yours is already running, this adds the vehicle to it.
 // First time only, it asks for your unit (remembered after that).
 import React, { useCallback, useState } from 'react';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
+import { popTo } from '../lib/nav';
 import { Btn, Muted } from './ui';
 import { getMyIncident, getMyUnit, Incident, myGroups, shareIncident, updateIncident } from '../lib/zone-share';
 import { lastFix, quickFix } from '../lib/here';
@@ -26,6 +27,7 @@ export async function startIncident(vehicle = '', vehicleRef = ''): Promise<{ in
 
 export function ShareToZoneBtn({ vehicleRef, title }: { vehicleRef: string; title: string }) {
   const r = useRouter();
+  const nav = useNavigation();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [mine, setMine] = useState<Incident | null>(null);
@@ -37,7 +39,8 @@ export function ShareToZoneBtn({ vehicleRef, title }: { vehicleRef: string; titl
       if (cur) {
         // Your incident is running: this is the vehicle — attach it and go back to command.
         await updateIncident(cur.id, { vehicle: title, vehicle_ref: vehicleRef || null });
-        r.push(`/command?incident=${cur.id}`);
+        // Command is already open underneath (you came here via Find the vehicle): go back to it.
+        if (!popTo(nav as never, 'command')) r.push(`/command?incident=${cur.id}`);
       } else {
         const out = await startIncident(title, vehicleRef);
         if (out.needUnit) r.push(`/zone/share?ref=${encodeURIComponent(vehicleRef)}&title=${encodeURIComponent(title)}&next=command`);

@@ -37,6 +37,8 @@ export function listenForTaps(): () => void {
   const open = (r: Notifications.NotificationResponse | null) => {
     const url = r?.notification.request.content.data?.url;
     if (typeof url === 'string' && url.startsWith('/')) router.push(url);
+    // Clear it, or every cold start re-opens the last tapped scene (Back then lands somewhere odd).
+    if (r) (Notifications as unknown as { clearLastNotificationResponseAsync?: () => Promise<void> }).clearLastNotificationResponseAsync?.().catch(() => {});
   };
   Notifications.getLastNotificationResponseAsync().then(open).catch(() => {});
   const sub = Notifications.addNotificationResponseReceivedListener(open);

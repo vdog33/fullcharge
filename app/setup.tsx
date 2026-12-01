@@ -86,7 +86,7 @@ export default function Setup() {
       {cur.key === 'sheets' && <SheetsStep />}
       {cur.key === 'vin' && <VinDbRow />}
       {cur.key === 'maps' && <MapsStep />}
-      {cur.key === 'test' && <TestStep onPass={async (checks) => { await setSetup({ readyAt: Date.now(), checks }); setS(await getSetup()); chargedChime(); }} done={!!s.readyAt} onHome={() => r.back()} />}
+      {cur.key === 'test' && <TestStep onPass={async (checks) => { await setSetup({ readyAt: Date.now(), checks }); setS(await getSetup()); chargedChime(); }} done={!!s.readyAt} onHome={() => (r.canGoBack() ? r.back() : r.replace('/'))} />}
 
       <View style={{ flexDirection: 'row', gap: S.sm }}>
         {step > 0 && <View style={{ flex: 1 }}><Btn tone="outline" icon="back" label="Back" onPress={() => go(step - 1)} /></View>}

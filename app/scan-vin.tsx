@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
+import { setPendingVin } from '../src/lib/nav';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Btn, Card, Muted, st } from '../src/components/ui';
 import { extractVin } from '../src/lib/vin-core';
@@ -21,7 +22,8 @@ export default function ScanVin() {
   const [err, setErr] = useState('');
   const locked = useRef(false);
 
-  const go = (vin: string) => r.replace(`/search?vin=${vin}`);
+  // Back to the Search screen that opened the scanner (replace used to leave two Search screens → Back looked dead).
+  const go = (vin: string) => { if (r.canGoBack()) { setPendingVin(vin); r.back(); } else r.replace(`/search?vin=${vin}`); };
 
   function onScan({ data }: { data: string }) {
     if (locked.current) return;

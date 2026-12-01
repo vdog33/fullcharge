@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useReducer, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import { ActivityIndicator, Linking, Text, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import { takePendingVin } from '../src/lib/nav';
 import { Btn, Card, Chips, H2, Input, Muted, Notice, Row, Screen, Seg, st } from '../src/components/ui';
 import { BrandGrid, BrandItem } from '../src/components/BrandGrid';
 import { MatchPicker } from '../src/components/MatchPicker';
@@ -48,6 +49,17 @@ export default function Search() {
   useEffect(() => { if (params.vin) { setMode('vin'); setVin(params.vin); runVin(params.vin); } }, [params.vin]);
   // From Start New: VIN opens straight on the VIN tab; Voice starts listening right away.
   useEffect(() => { if (params.mode === 'vin' && !params.vin) setMode('vin'); }, [params.mode]);
+  useFocusEffect(useCallback(() => { const v = takePendingVin(); if (v) { setMode('vin'); setVin(v); runVin(v); } }, []));
+  // Back with a brand picked goes back to the brand list first (it used to leave Search altogether).
+  const nav = useNavigation();
+  useEffect(() => {
+    nav.setOptions({ gestureEnabled: !chip });
+    if (!chip) return;
+    return nav.addListener('beforeRemove', (e: { preventDefault: () => void; data: { action: { type: string } } }) => {
+      if (e.data.action.type !== 'GO_BACK' && e.data.action.type !== 'POP') return;
+      e.preventDefault(); setChip(undefined); setQ('');
+    });
+  }, [chip]);
 
   const index = guideIndex();
   const makesAll = useMemo(() => [...new Set([...VEHICLES.map((v) => v.make), ...index.map((g) => g.make)])].sort(), [index.length]);
