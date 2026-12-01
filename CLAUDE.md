@@ -80,6 +80,25 @@ This section is the design system. When the owner asks to "update the design gui
 - Personal phones never show a unit on shared scenes — only an anonymous per-department count ("Vista 2").
 - Scene check-ins are not dispatch / Tablet Command data; never word them as if they were.
 
+## Testing
+
+Every change keeps the tests green, and new work comes with tests.
+
+- **Unit tests** — `npm test` (Node's built-in test runner, `scripts/logic.test.ts`). Runs before every TestFlight build;
+  a failure stops the build.
+  - Keep logic out of screens: put it in plain `src/lib/*-core.ts` / helper files that don't import React Native,
+    so it can be tested without a phone.
+  - Any change to matching, VIN decoding, ERG guide choice, zones, navigation helpers or other logic adds or updates a test.
+  - A bug fix comes with a test that would have caught it.
+- **Storybook + Chromatic** — visual (pixel) tests.
+  - Every shared UI component in `src/components/` has a story in a `*.stories.tsx` file next to it, covering its
+    states (each button level, disabled, long text, phone and iPad widths).
+  - Chromatic snapshots every story at 390 px (iPhone) and 1180 px (iPad landscape) on each pull request.
+    Changes show up for review in Chromatic; only accept them if they are intended.
+  - New or restyled screens: add a story for the pieces they're built from, so the design system stays visible in one place.
+  - `src/components/ui.stories.tsx` → "Design system / Button hierarchy" is the living version of the Design Guidelines.
+- Run locally: `npm test`, `npm run storybook`.
+
 ## Builds
 
 - The Expo free plan allows 15 iOS builds a month. Don't trigger a TestFlight build for a tiny change — batch it into the

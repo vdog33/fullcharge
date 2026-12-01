@@ -1,0 +1,25 @@
+# One-time: installs the Storybook / Chromatic dev packages with the right Expo versions and commits the
+# updated package.json + package-lock.json back to the "storybook" branch (the agent can't reach npm itself).
+name: Install Storybook packages
+on:
+  push:
+    branches: [storybook]
+    paths: [.github/workflows/install-storybook.yml, .storybook/**]
+permissions: { contents: write }
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx expo install react-dom react-native-web -- --save-dev
+      - run: npm install --save-dev storybook@^9 @storybook/react-native-web-vite@^9 vite@^6 chromatic
+      - run: npm test && npm run build-storybook
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git diff --cached --quiet || git commit -m "Install Storybook + Chromatic dev packages"
+          git push

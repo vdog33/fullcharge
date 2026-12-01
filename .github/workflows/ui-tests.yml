@@ -1,0 +1,34 @@
+# Unit tests + Storybook + Chromatic visual snapshots on every pull request (no build used).
+# Chromatic needs the repo secret CHROMATIC_PROJECT_TOKEN (chromatic.com → sign in with GitHub → add project → copy token).
+# Until that secret exists the Chromatic step is skipped; unit tests and the Storybook build still run.
+name: UI tests
+on:
+  pull_request:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # Chromatic compares against earlier builds
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Type check (report only)
+        run: npx tsc --noEmit
+        continue-on-error: true
+      - name: Build Storybook
+        run: npm run build-storybook
+      - name: Chromatic (pixel snapshots, phone + iPad)
+        if: ${{ env.CHROMATIC_PROJECT_TOKEN != '' }}
+        uses: chromaui/action@v13
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: storybook-static
+          exitZeroOnChanges: true   # changes are reviewed and accepted in Chromatic, not failed here
+          onlyChanged: true         # TurboSnap: only re-snapshot stories touched by the change

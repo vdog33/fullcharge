@@ -16,7 +16,10 @@
     "fn:serve": "supabase functions serve --env-file supabase/.env.local",
     "fn:tunnel": "ngrok http 54321",
     "testflight": "eas build -p ios --profile production --auto-submit",
-    "brand-logos": "node scripts/gen-brand-logos.mjs"
+    "brand-logos": "node scripts/gen-brand-logos.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "chromatic": "chromatic --exit-zero-on-changes"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.0",

@@ -1,0 +1,10 @@
+import React from 'react';
+const noop = () => {};
+const router = { push: noop, replace: noop, back: noop, canGoBack: () => true, navigate: noop, setParams: noop, dismissTo: noop };
+export const useRouter = () => router;
+export { router };
+export const useLocalSearchParams = () => ({});
+export const useNavigation = () => ({ setOptions: noop, addListener: () => noop, getState: () => ({ index: 0, routes: [] }), dispatch: noop, canGoBack: () => true });
+export const useFocusEffect = (cb: () => void | (() => void)) => React.useEffect(cb, []);
+export const Stack = Object.assign(({ children }: { children?: React.ReactNode }) => <>{children}</>, { Screen: () => null });
+export const Link = ({ children }: { children?: React.ReactNode }) => <>{children}</>;

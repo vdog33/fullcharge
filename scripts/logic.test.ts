@@ -364,3 +364,33 @@ test('ISO section images: every page of every section, per image set', () => {
   assert.deepEqual(sectionFiles(g, '300').map((p) => p.file), ['D4', 'D5', 'F9']);
   assert.deepEqual(sectionFiles({}, '200'), []);
 });
+
+// ---- navigation helpers (Back lands where people expect) ----
+import { popTo, setPendingVin, takePendingVin } from '../src/lib/nav.ts';
+
+test('popTo goes back to an open Command instead of stacking another', () => {
+  const sent: unknown[] = [];
+  const nav = { getState: () => ({ index: 3, routes: [{ name: 'index' }, { name: 'command' }, { name: 'search' }, { name: 'vehicle/[id]' }] }), dispatch: (a: never) => { sent.push(a); } };
+  assert.equal(popTo(nav, 'command'), true);
+  assert.deepEqual(sent, [{ type: 'POP', payload: { count: 2 } }]);
+});
+
+test('popTo does nothing when the screen is not open', () => {
+  const sent: unknown[] = [];
+  const nav = { getState: () => ({ index: 1, routes: [{ name: 'index' }, { name: 'search' }] }), dispatch: (a: never) => { sent.push(a); } };
+  assert.equal(popTo(nav, 'command'), false);
+  assert.equal(sent.length, 0);
+});
+
+test('popTo on the screen itself does not pop', () => {
+  const sent: unknown[] = [];
+  const nav = { getState: () => ({ index: 1, routes: [{ name: 'index' }, { name: 'command' }] }), dispatch: (a: never) => { sent.push(a); } };
+  assert.equal(popTo(nav, 'command'), true);
+  assert.equal(sent.length, 0);
+});
+
+test('a scanned VIN is handed back to Search exactly once', () => {
+  setPendingVin('5YJ3E1EA7KF317000');
+  assert.equal(takePendingVin(), '5YJ3E1EA7KF317000');
+  assert.equal(takePendingVin(), null);
+});
