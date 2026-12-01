@@ -1,0 +1,31 @@
+name: sb-verify (temporary)
+on: { push: { branches: [sb-verify] } }
+permissions: { contents: write }
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build-storybook
+      - run: npx -y playwright@1.49.0 install --with-deps chromium
+      - run: |
+          cat > shot.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+          const root='storybook-static';
+          const srv=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');
+            if(!fs.existsSync(p)){r.writeHead(404);return r.end()} const t={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'}[path.extname(p)]||'application/octet-stream';r.writeHead(200,{'content-type':t});fs.createReadStream(p).pipe(r)}).listen(6006);
+          const idx=JSON.parse(fs.readFileSync(root+'/index.json'));
+          const b=await chromium.launch(); fs.mkdirSync('shots',{recursive:true}); const log=[];
+          for(const [id,e] of Object.entries(idx.entries)){ if(e.type!=='story')continue;
+            for(const w of [390,1180]){const pg=await b.newPage({viewport:{width:w,height:900}});const errs=[];pg.on('pageerror',x=>errs.push(String(x)));pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+              await pg.goto(`http://localhost:6006/iframe.html?id=${id}&viewMode=story`);await pg.waitForTimeout(1500);
+              await pg.screenshot({path:`shots/${id}-${w}.png`,fullPage:true});log.push(`${id} ${w} errors=${errs.length} ${errs.slice(0,2).join(' | ')}`);await pg.close();}}
+          fs.writeFileSync('shots/log.txt',log.join('\n'));await b.close();srv.close();
+          JS
+          npm i --no-save playwright@1.49.0 && node shot.mjs && cat shots/log.txt
+      - run: |
+          git config user.name bot; git config user.email bot@x
+          git checkout --orphan sb-shots && git rm -rfq --cached . && git add shots && git commit -qm shots && git push -f origin sb-shots
