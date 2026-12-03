@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       publish: { description: 'Upload to the app after the check passes? (yes/no)', default: 'no' }
+      all_makes: { description: 'Every make in the US (yes) or only makes with cut sheets (no)', default: 'yes' }
   schedule:
     - cron: '17 9 3 * *' # monthly rebuild + check (no publish) after NHTSA's monthly vPIC release
 jobs:
@@ -36,7 +37,9 @@ jobs:
           find out/vpic -mindepth 2 -name '*.sql' -exec mv {} out/vpic/ \; || true
           ls -la out/vpic
       - name: Build out/vin-db.json
-        run: npm run vin:build
+        run: |
+          if [ "${{ inputs.all_makes || 'yes' }}" = "yes" ]; then npm run vin:build -- --all-makes; else npm run vin:build; fi
+          gzip -k -9 out/vin-db.json && ls -la out/vin-db.json out/vin-db.json.gz
       - name: Check against NHTSA online
         run: node vin-ci-samples.mjs > vin-samples.txt && cat vin-samples.txt && npm run vin:check | tee check.txt
       - name: Publish to the app (manual run with publish = yes only)
