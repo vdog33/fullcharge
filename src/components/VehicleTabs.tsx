@@ -13,10 +13,12 @@ import { getGuide, loadPacks } from '../lib/packs';
 import { C, S } from '../theme';
 
 /** Same tabs on every vehicle, in on-scene order (ISO 17840-3 sections behind them). Notes / Sheets aren't in the bar. */
-export type TabKey = 'Stabilize' | 'Disable' | 'Cut' | 'Fire' | 'Water' | 'Contacts' | 'Battery' | 'Tow' | 'Notes' | 'Sheets';
-export const SCENE_TABS = ['Cut', 'Stabilize', 'Disable', 'Fire', 'Water', 'Contacts', 'Battery', 'Tow'] as const;
+export type TabKey = 'ERG' | 'Stabilize' | 'Disable' | 'Cut' | 'Fire' | 'Water' | 'Contacts' | 'Battery' | 'Tow' | 'Notes' | 'Sheets';
+// For now: the rescue sheet (Cut), the maker's full guide (ERG), and phone numbers. The per-section tabs (Stabilize,
+// Disable, Fire, Water, Battery, Tow) are built but hidden until their pages are right — add them back here.
+export const SCENE_TABS = ['Cut', 'ERG', 'Contacts'] as const;
 const TAB_ICON: Record<TabKey, IconName> = {
-  Stabilize: 'chock', Disable: 'power', Cut: 'cut', Fire: 'fire', Water: 'water', Contacts: 'phone', Battery: 'batt', Tow: 'truck', Notes: 'doc', Sheets: 'book',
+  ERG: 'book', Stabilize: 'chock', Disable: 'power', Cut: 'cut', Fire: 'fire', Water: 'water', Contacts: 'phone', Battery: 'batt', Tow: 'truck', Notes: 'doc', Sheets: 'book',
 };
 
 /** Must be a direct child of <Screen> so it stays pinned (Screen looks for TabBar). */
@@ -119,5 +121,31 @@ export function NoSection({ guides, what }: { guides: Guide[]; what: string }) {
       action={full ? <Btn size="sm" tone="outline" icon="book" label="Open the full guide" onPress={() => router.push(`/erg-pdf?kind=guide&id=${full.key}`)} /> : undefined}>
       {full ? "It's in the manufacturer's full guide." : 'Check the cut sheet.'}
     </Notice>
+  );
+}
+
+/** ERG tab: the manufacturer's full emergency response guide (opened whole, unedited), with the page index you approved,
+ *  plus the DOT ERG guide(s) for this powertrain. Nothing here is rewritten. */
+export function ErgPanel({ guides, dot, onOpen, onDot, onZones }: {
+  guides: Guide[]; dot: string[]; onOpen: (g: Guide) => void; onDot: (guide: string) => void; onZones?: () => void;
+}) {
+  const full = guides.filter((g) => g.docType !== 'rescue_sheet');
+  const NAME: Partial<Record<SectionKey, string>> = { stabilize: 'Stabilize', disable: 'Disable', cut: 'Access to occupants', battery: 'Stored energy', fire: 'Fire', water: 'Submersion', tow: 'Tow', identify: 'Identification' };
+  return (
+    <View style={{ gap: S.block }}>
+      {full.length ? full.map((g) => {
+        const idx = (Object.keys(NAME) as SectionKey[]).filter((k) => g.sections?.[k]).map((k) => `${NAME[k]} p.${g.sections![k]!.pages.join(', ')}`);
+        return (
+          <Card key={g.key}>
+            <Text style={st.label}>Manufacturer emergency response guide</Text>
+            <Text style={[st.body, { fontSize: 19, fontWeight: '800' }]}>{g.make} {g.model}{g.years ? ` · ${g.years}` : ''}</Text>
+            {idx.length > 0 && <Muted>{idx.join(' · ')}</Muted>}
+            <Btn tone="red" icon="book" label="Open the full guide" onPress={() => onOpen(g)} />
+          </Card>
+        );
+      }) : <Notice tone="info" title="No full guide for this model">Only the rescue sheet was published. It's on the Cut tab.</Notice>}
+      {dot.map((x) => <Btn key={x} tone="hazmat" icon="book" label={`DOT ERG Guide ${x}`} onPress={() => onDot(x)} />)}
+      {onZones && <Btn icon="pin" label="Isolation zones + map" onPress={onZones} />}
+    </View>
   );
 }

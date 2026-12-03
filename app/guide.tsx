@@ -6,7 +6,7 @@ import { Btn, CardBtn, Disclose, H1, H2, Icon, Muted, Notice, Screen, Steps, Tab
 import { SheetZoom } from '../src/components/SheetZoom';
 import { SheetItems } from '../src/components/SheetItems';
 import { ShareToZoneBtn } from '../src/components/ShareToZoneBtn';
-import { ChemistryPanel, ContactsPanel, NoSection, SCENE_TABS, SectionPanel, TabKey, TowPanel, vehicleTabs } from '../src/components/VehicleTabs';
+import { ChemistryPanel, ContactsPanel, ErgPanel, NoSection, SCENE_TABS, SectionPanel, TabKey, TowPanel, vehicleTabs } from '../src/components/VehicleTabs';
 import { EV_FIRST_MOVES } from '../src/data/content';
 import { getVehicle } from '../src/data/catalog';
 import { guideLabel } from '../src/lib/match-core';
@@ -76,6 +76,9 @@ export default function GuidePage() {
       </>}
       {tab === 'Water' && <SectionPanel guides={guides} sec="water" height={pageH} empty={<NoSection guides={guides} what="submersion" />} />}
       {tab === 'Contacts' && <ContactsPanel guides={guides} />}
+      {tab === 'ERG' && <ErgPanel guides={guides} dot={erg.guides}
+        onOpen={(g) => r.push(g.images ? `/sheet?key=${g.key}` : `/erg-pdf?kind=guide&id=${g.key}`)}
+        onDot={(x) => r.push(x === '147' ? '/hazmat' : `/pdf?guide=${x}`)} onZones={() => r.push('/zones')} />}
       {tab === 'Battery' && <>
         <ChemistryPanel battery={battery} powertrain={guides.find((g) => /FCEV/i.test(g.powertrain ?? ''))?.powertrain ?? g0?.powertrain}
           onHazmat={() => r.push('/hazmat')} />
