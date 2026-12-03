@@ -71,6 +71,9 @@ Save approvals, move `sections-approved.json` into `out\`, then:
 npm run publish:extras           # (or npm run publish on the PC with the scraped out\ folder)
 ```
 Needs Ghostscript (64-bit, ghostscript.com). Safe to stop and re-run: finished guides are kept.
+After a fix to the heading search, re-sort guides you already did with `--redo` (their old approvals are set aside in
+`out\sections-approved.backup.json`, so the review page shows them fresh): `npm run sections:free -- tesla --redo`.
+Disable = "Disable direct hazards" first, then "Immobilisation / stabilisation" after it.
 
 ## Cut sheets inside full guides (E-ONE, Nissan Leaf, buses, work trucks…)
 About 88 models have no separate rescue sheet on NHTSA — their cut sheet is a page inside the full emergency response

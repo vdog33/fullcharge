@@ -26,6 +26,9 @@ import { geminiJSON, QuotaError } from './gemini.mjs';
 // --free: ISO headings only, never Gemini. Guides without the standard headings go to out/sections-failed.txt
 // (re-run later without --free and with GEMINI_API_KEY set to sort just those).
 const FREE = process.argv.includes('--free');
+// --redo: re-sort the matching guides even if already done (after a heading fix). Their old approvals are set aside
+// (out\\sections-approved.backup.json) so the review page shows them fresh.
+const REDO = process.argv.includes('--redo');
 const KEY = FREE ? '' : process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const ONLY = process.argv.slice(2).filter((a) => !a.startsWith('--')).join(' ').toLowerCase();
@@ -45,19 +48,24 @@ function findGhostscript() {
 const GS = findGhostscript();
 const gs = (args, timeout = 180_000) => spawnSync(GS, ['-dSAFER', '-dBATCH', '-dNOPAUSE', '-dQUIET', ...args], { timeout });
 
-// Section → its ISO heading words (and the usual older wording). Order = order in an ISO guide.
+// Section → its ISO heading, matched only where a line STARTS with it (optionally "3." / "3 "), so a cross-reference
+// like "(see chapter 4: Access to the Occupants)" never counts. Order = order in an ISO guide.
 const SECTIONS = ['identify', 'disable', 'cut', 'battery', 'fire', 'water', 'tow'];
+const H = (words) => new RegExp(`^\\s*(?:\\d{1,2}\\s*[.)]?\\s+)?(?:${words})`, 'i');
 const HEAD = {
-  identify: /\bidentification\b|\brecogni[sz]ing\b|\brecognition\b/i,
-  disable: /immobili[sz]ation|stabili[sz]ation|disable direct hazards|disabling|disable the (high|hv|vehicle)|shut ?down procedure|power ?down/i,
-  cut: /access to (the )?occupants|extrication|rescue cutting|cut zones?\b/i,
-  battery: /stored energy|liquids,? gases|high[- ]voltage battery|traction battery|\bREESS\b/i,
-  fire: /in case of fire|fire ?fighting|firefighting|vehicle fire/i,
-  water: /submersion|submerged|in case of (water|flood)/i,
-  tow: /\btowing\b|transportation/i, // not plain "storage": battery pages say "energy storage system"
+  identify: H('identification|recogni[sz]ing|recognition'),
+  disable: H('disable direct hazards|disabling direct hazards|disable direct|disabling the (?:high|hv)|disable the (?:high|hv)|shut ?down procedure|high[- ]voltage (?:system )?shut ?down'),
+  cut: H('access to (?:the )?occupants|extrication|rescue cutting'),
+  battery: H('stored energy|liquids,? gases'),
+  fire: H('in case of fire|fire ?fighting|firefighting|vehicle fire'),
+  water: H('in case of submersion|submersion|in case of (?:water|flood)'),
+  tow: H('towing|transport(?:ation)?,? ?(?:/|and)? ?storage|transportation'),
 };
-// How many pages to keep per section (the key page; two where the drawing often spills over).
-const KEEP = { identify: 1, disable: 2, cut: 2, battery: 2, fire: 1, water: 1, tow: 1 };
+// ISO section 2 (Immobilisation / stabilisation / lifting): shown on the Disable tab AFTER "Disable direct hazards".
+const IMMOB = H('immobili[sz]ation|stabili[sz]ation|immobili[sz]e');
+// Sections the app has no tab for — they still end the section before them.
+const STOP = H('important additional information|additional information|explanation of (?:the )?pictograms|pictograms|legend|glossary|revision history');
+const KEEP = { identify: 1, disable: 2, cut: 2, battery: 2, fire: 1, water: 1, tow: 1, immob: 1 };
 
 const { guides, from } = await loadGuides();
 const LOCAL = from === 'out/downloaded.json';
@@ -67,6 +75,14 @@ const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const todo = guides.filter((g) => g.make && g.model && g.sha256 && g.docType !== 'rescue_sheet' && !g.fromErg &&
   (LOCAL ? g.pdfFile && existsSync(g.pdfFile) : g.file) && (!ONLY || `${g.make} ${g.model}`.toLowerCase().includes(ONLY)));
 console.log(`${todo.length} full guides to sort into sections${ONLY ? ` (matching "${ONLY}")` : ''}.`);
+if (REDO) {
+  const ap = 'out/sections-approved.json';
+  const appr = existsSync(ap) ? JSON.parse(readFileSync(ap, 'utf8')) : null;
+  if (appr) writeFileSync('out/sections-approved.backup.json', JSON.stringify(appr, null, 1));
+  for (const g of todo) { delete done[g.key]; if (appr) delete appr[g.key]; }
+  if (appr) writeFileSync(ap, JSON.stringify(appr, null, 1));
+  console.log(`Redo: ${todo.length} guides will be sorted again; their old approvals were set aside.`);
+}
 
 async function pdfOf(g, tmp) {
   if (LOCAL) return g.pdfFile;
@@ -84,26 +100,38 @@ function readText(pdf, tmp) {
   return readdirSync(dir).map((f) => {
     const t = readFileSync(join(dir, f), 'utf8');
     const lines = t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    return { page: Number(f.match(/\d+/)[0]), top: lines.slice(0, 8).join(' '), all: t };
+    return { page: Number(f.match(/\d+/)[0]), top: lines.slice(0, 8).join(' '), lines, all: t };
   }).sort((a, b) => a.page - b.page);
 }
 
-/** Standard headings: a section starts on the page whose TOP lines carry its heading (contents pages skipped). */
+/** Standard headings: a section starts on the page where a line BEGINS with its ISO heading — anywhere on the page
+ *  (sections often start halfway down). Contents pages skipped. Each section runs until the next heading of any kind. */
 function byHeadings(pages) {
-  const found = {};
+  const ALL = { ...HEAD, immob: IMMOB, stop: STOP };
+  const found = {}, stops = [];
   for (const p of pages) {
-    const hitsAll = SECTIONS.filter((s) => HEAD[s].test(p.all));
-    if (hitsAll.length >= 5 || /table of contents|\bcontents\b/i.test(p.top)) continue; // contents / index page
-    for (const s of SECTIONS) if (!found[s] && HEAD[s].test(p.top)) found[s] = p.page;
+    const lines = p.lines ?? p.all.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const hit = (re) => lines.some((l) => re.test(l));
+    const kinds = Object.keys(HEAD).filter((s) => hit(HEAD[s]));
+    if (kinds.length >= 5 || /table of contents|\bcontents\b/i.test(p.top)) continue; // contents / index page
+    for (const [s, re] of Object.entries(ALL)) {
+      if (s === 'stop') { if (hit(re)) stops.push(p.page); continue; }
+      if (!found[s] && hit(re)) found[s] = p.page;
+    }
   }
-  const starts = Object.entries(found).sort((a, b) => a[1] - b[1]);
+  const marks = [...Object.values(found), ...stops].sort((a, b) => a - b);
+  const range = (s) => {
+    const start = found[s]; if (!start) return [];
+    const next = marks.find((m) => m > start) ?? pages.length + 1; // same-page sections: still keep the start page
+    const out = [];
+    for (let n = start; (n < next || n === start) && out.length < KEEP[s]; n++) out.push(n);
+    return out;
+  };
   const out = {};
-  for (const [i, [s, start]] of starts.entries()) {
-    const next = starts[i + 1]?.[1] ?? pages.length + 1;
-    const pagesOf = [];
-    for (let n = start; n < next && pagesOf.length < KEEP[s]; n++) pagesOf.push(n);
-    out[s] = pagesOf;
-  }
+  for (const s of SECTIONS) { const r = range(s); if (r.length) out[s] = r; }
+  // Disable tab = "Disable direct hazards" first, then Immobilisation (chock / park / lift) if it has its own page.
+  const im = range('immob').filter((n) => !(out.disable ?? []).includes(n));
+  if (im.length) out.disable = [...(out.disable ?? []), ...im];
   return out;
 }
 
