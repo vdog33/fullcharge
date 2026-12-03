@@ -26,7 +26,7 @@ jobs:
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
       - name: Sort every full guide by ISO headings (no AI)
         env: { GEMINI_API_KEY: '' }
-        run: npm run sections:scan | tee scan.log
+        run: npm run sections:free | tee scan.log
       - name: Results summary + spot-check sample
         run: node sections-ci-report.mjs 25
       - uses: actions/upload-artifact@v4

@@ -13,6 +13,8 @@
 //   npm run publish:extras           (or npm run publish on the PC with the scraped out\ folder)
 //
 //   npm run sections:scan -- tesla   → one make only (quick test)
+//   npm run sections:free            → ISO headings only, no Gemini, costs nothing. Leftovers: out/sections-failed.txt
+//                                      then set GEMINI_API_KEY and npm run sections:scan to sort just the leftovers
 // Safe to re-run: guides already done are skipped; approvals are kept.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,9 +23,12 @@ import sharp from 'sharp';
 import { loadGuides, PUBLIC_BASE } from './guides-source.mjs';
 import { geminiJSON, QuotaError } from './gemini.mjs';
 
-const KEY = process.env.GEMINI_API_KEY;
+// --free: ISO headings only, never Gemini. Guides without the standard headings go to out/sections-failed.txt
+// (re-run later without --free and with GEMINI_API_KEY set to sort just those).
+const FREE = process.argv.includes('--free');
+const KEY = FREE ? '' : process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
-const ONLY = process.argv.slice(2).join(' ').toLowerCase();
+const ONLY = process.argv.slice(2).filter((a) => !a.startsWith('--')).join(' ').toLowerCase();
 
 function findGhostscript() {
   if (process.env.GS) return process.env.GS;
@@ -104,7 +109,7 @@ function byHeadings(pages) {
 
 /** No standard headings: Gemini sorts every page (guides up to 60 pages; longer ones: first 60). */
 async function byGemini(g, pdf, total, tmp) {
-  if (!KEY) throw new Error('no standard headings and no GEMINI_API_KEY set');
+  if (!KEY) throw new Error(FREE ? 'no standard ISO headings (left for Gemini or by hand)' : 'no standard headings and no GEMINI_API_KEY set');
   const pages = Array.from({ length: Math.min(total, 60) }, (_, i) => i + 1);
   // ONE request per guide (free-tier keys allow only a few a minute): every page, small.
   const label = {}, parts = [], ok = [];
@@ -171,7 +176,12 @@ for (const g of todo) {
     const id = `sec-${g.sha256.slice(0, 32)}`;
     rmSync(`out/img/${id}`, { recursive: true, force: true });
     const sections = {};
-    for (const [s, ps] of Object.entries(found)) { const sets = await render(pdf, id, s, ps, tmp); if (sets['200'].pages.length) sections[s] = { pages: ps, sets }; }
+    // Self-check: does each picked page actually carry that section's words? Unconfirmed pages are flagged for review.
+    const textOf = Object.fromEntries(pages.map((p) => [p.page, p.all]));
+    for (const [s, ps] of Object.entries(found)) {
+      const sets = await render(pdf, id, s, ps, tmp);
+      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => HEAD[s].test(textOf[n] ?? '')) };
+    }
     done[g.key] = { src: g.sha256, label, method, total: pages.length, sections };
     console.log(`  ${label}: ${method} · ${SECTIONS.filter((s) => sections[s]).map((s) => `${s} p.${sections[s].pages.join('-')}`).join(' · ') || 'nothing found'}`);
   } catch (e) {
@@ -187,18 +197,20 @@ writeFileSync(OUT, JSON.stringify(done, null, 1));
 const approved = existsSync('out/sections-approved.json') ? JSON.parse(readFileSync('out/sections-approved.json', 'utf8')) : null;
 const NAME = { disable: 'Disable', cut: 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
 const ORDER = ['disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
-const rows = Object.entries(done).filter(([, d]) => Object.keys(d.sections ?? {}).length).sort((a, b) => a[1].label.localeCompare(b[1].label))
-  .map(([k, d]) => [k, { label: d.label, method: d.method, secs: ORDER.filter((s) => d.sections[s]).map((s) => [s, d.sections[s].pages, d.sections[s].sets['200'].pages.map((p) => p.file)]) }]);
+const flagged = (d) => Object.values(d.sections ?? {}).some((x) => x.ok?.includes(false)) || d.method === 'gemini';
+const rows = Object.entries(done).filter(([, d]) => Object.keys(d.sections ?? {}).length)
+  .sort((a, b) => Number(flagged(b[1])) - Number(flagged(a[1])) || a[1].label.localeCompare(b[1].label)) // flagged first
+  .map(([k, d]) => [k, { label: d.label, method: d.method, flag: flagged(d), secs: ORDER.filter((s) => d.sections[s]).map((s) => [s, d.sections[s].pages, d.sections[s].sets['200'].pages.map((p) => p.file), d.sections[s].ok ?? []]) }]);
 writeFileSync('out/sections-review.html', `<!doctype html><meta charset="utf-8"><title>Approve guide sections</title>
 <style>body{font:15px system-ui;background:#111;color:#eee;margin:16px}h2{font-size:18px;margin:26px 0 4px}.s{display:inline-block;vertical-align:top;margin:4px 10px 4px 0}
-.s b{display:block;color:#ffd60a;margin-bottom:3px}.pg{display:inline-block;margin:2px;border:4px solid #2ecc40;border-radius:6px;cursor:pointer;background:#fff}.pg.off{border-color:#555;opacity:.3}
+.s b{display:block;color:#ffd60a;margin-bottom:3px}.pg{display:inline-block;margin:2px;border:4px solid #2ecc40;border-radius:6px;cursor:pointer;background:#fff}.pg.off{border-color:#555;opacity:.3}.pg[style*=dashed]{border-color:#ffd60a}
 .pg img{height:190px;display:block}.q{color:#999;font-size:13px}#bar{position:sticky;top:0;background:#111;padding:10px 0;z-index:2}button{font:15px system-ui;padding:6px 12px}</style>
-<div id="bar"><button onclick="save()">Save approvals</button> Green = shown on that tab. Click a page that isn't that section to drop it. Move sections-approved.json into out\\, then npm run publish:extras.</div><div id="l"></div>
+<div id="bar"><button onclick="save()">Save approvals</button> Green = shown on that tab. Yellow dashed = the section's words weren't found on that page: look closely. Guides marked CHECK are at the top. Click a page that isn't that section to drop it. Move sections-approved.json into out\\, then npm run publish:extras.</div><div id="l"></div>
 <script>const R=${JSON.stringify(rows)},N=${JSON.stringify(NAME)};
 const A=${JSON.stringify(approved)}||Object.fromEntries(R.map(([k,d])=>[k,Object.fromEntries(d.secs.map(([s,p])=>[s,p.slice()]))]));const l=document.getElementById('l');
-for(const [k,d] of R){const h=document.createElement('h2');h.textContent=d.label;l.appendChild(h);const q=document.createElement('div');q.className='q';q.textContent=d.method==='headings'?'found by ISO headings':'sorted by Gemini';l.appendChild(q);
-for(const [s,pages,files] of d.secs){const box=document.createElement('div');box.className='s';box.innerHTML='<b>'+N[s]+'</b>';
-pages.forEach((p,i)=>{const e=document.createElement('div');const on=(A[k]?.[s]||[]).includes(p);e.className='pg'+(on?'':' off');e.title='page '+p;e.innerHTML='<img loading=lazy src="'+files[i]+'">';
+for(const [k,d] of R){const h=document.createElement('h2');h.textContent=d.label;l.appendChild(h);const q=document.createElement('div');q.className='q';q.textContent=(d.flag?'CHECK — ':'')+(d.method==='headings'?'found by ISO headings':'sorted by Gemini');if(d.flag)q.style.color='#ffd60a';l.appendChild(q);
+for(const [s,pages,files,ok] of d.secs){const box=document.createElement('div');box.className='s';box.innerHTML='<b>'+N[s]+'</b>';
+pages.forEach((p,i)=>{const e=document.createElement('div');const on=(A[k]?.[s]||[]).includes(p);e.className='pg'+(on?'':' off');if(ok[i]===false)e.style.borderStyle='dashed';e.title='page '+p+(ok[i]===false?' — section words not found on this page, check it':'');e.innerHTML='<img loading=lazy src="'+files[i]+'">';
 e.onclick=()=>{A[k]=A[k]||{};const st=new Set(A[k][s]||[]);st.has(p)?st.delete(p):st.add(p);A[k][s]=pages.filter(x=>st.has(x));e.className='pg'+(st.has(p)?'':' off');};box.appendChild(e);});l.appendChild(box);}}
 function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(A,null,1)]));a.download='sections-approved.json';a.click();}</script>`);
 
