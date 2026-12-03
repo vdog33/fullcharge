@@ -207,3 +207,4 @@ console.log(`\nSorted ${all.length} guides: ${all.filter((d) => d.method === 'he
 for (const s of ORDER) console.log(`  ${NAME[s]}: ${all.filter((d) => d.sections?.[s]).length}`);
 console.log('Next: open out\\sections-review.html, drop wrong pages, Save approvals, move sections-approved.json into out\\, npm run publish:extras.');
 if (failed.length) console.log(`Failed (${failed.length}):\n  ${failed.slice(0, 30).join('\n  ')}`);
+writeFileSync('out/sections-failed.txt', failed.join('\n') + (failed.length ? '\n' : ''));
