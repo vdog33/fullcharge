@@ -77,7 +77,7 @@ mkdirSync('out/tmp-sec', { recursive: true });
 const OUT = 'out/sections.json';
 const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const todo = guides.filter((g) => g.make && g.model && g.sha256 && (SHEETS ? g.docType === 'rescue_sheet' : g.docType !== 'rescue_sheet') && !g.fromErg &&
-  (LOCAL ? g.pdfFile && existsSync(g.pdfFile) : g.file) && (!ONLY || `${g.make} ${g.model}`.toLowerCase().includes(ONLY)));
+  (LOCAL ? g.pdfFile && existsSync(g.pdfFile) : g.file || g.sourceUrl) && (!ONLY || `${g.make} ${g.model}`.toLowerCase().includes(ONLY)));
 console.log(`${todo.length} ${SHEETS ? 'rescue sheets' : 'full guides'} to sort into sections${ONLY ? ` (matching "${ONLY}")` : ''}.`);
 if (REDO) {
   const ap = 'out/sections-approved.json';
@@ -90,7 +90,10 @@ if (REDO) {
 
 async function pdfOf(g, tmp) {
   if (LOCAL) return g.pdfFile;
-  const res = await fetch(`${PUBLIC_BASE}/${g.file}`, { signal: AbortSignal.timeout(180000) });
+  // Rescue sheets are published as page pictures only (file: ''): read the maker's original PDF from NHTSA instead.
+  const url = g.file ? `${PUBLIC_BASE}/${g.file}` : g.sourceUrl;
+  if (!url) throw new Error('no PDF on the server and no NHTSA link');
+  const res = await fetch(url, { signal: AbortSignal.timeout(180000), headers: { 'User-Agent': 'Mozilla/5.0 FULLCHARGE section tool' } });
   if (!res.ok) throw new Error(`PDF: HTTP ${res.status}`);
   const p = `${tmp}/doc.pdf`;
   writeFileSync(p, Buffer.from(await res.arrayBuffer()));
