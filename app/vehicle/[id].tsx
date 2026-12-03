@@ -72,7 +72,8 @@ export default function VehicleScreen() {
           <VerifyPicture vehicleId={v.id} hero />
           <Btn tone="red" icon="book" label="Manufacturer cut sheet (PDF)" onPress={() => r.push(`/erg-pdf?kind=vehicle&id=${v.id}`)} />
           <Btn icon="pin" label="Isolation zones + map" onPress={() => r.push(`/zones?kind=vehicle&id=${v.id}`)} />
-          <SectionPanel guides={guideIndex().filter((g) => g.vehicleId === v.id)} sec="cut" height={pageH} />
+          {/* Cut = the rescue sheet. Full-guide "Access to occupants" pages only when no sheet picture exists. */}
+          {!guideIndex().some((g) => g.vehicleId === v.id && g.images) && <SectionPanel guides={guideIndex().filter((g) => g.vehicleId === v.id)} sec="cut" height={pageH} />}
           <Btn tone="outline" size="sm" label="Quick sheet — offline" onPress={() => r.push(`/quick?kind=vehicle&id=${v.id}`)} />
           <Btn tone="outline" size="sm" icon="doc" label="Written notes (cut loop, 12V, no-cut)" onPress={() => setTab('Notes')} />
         </>

@@ -115,8 +115,9 @@ export default function GuidePage() {
             </Notice>
           );
         })())}
-      {/* ISO "Access to occupants" page of the full guide, under the cut sheet. */}
-      <SectionPanel guides={guides} sec="cut" height={pageH} />
+      {/* Cut = the rescue sheet only (top/side drawing + legend). The longer "Access to occupants" pages from the
+          full guide show ONLY when there's no sheet picture at all — a fallback, never under a sheet. */}
+      {!guides.some((g) => g.images) && <SectionPanel guides={guides} sec="cut" height={pageH} />}
       {guides.some((g) => g.fromErg) && (
         <Muted>{`Cut sheet taken from the manufacturer's full guide (page ${guides.find((g) => g.fromErg)!.fromErg!.pages.join(', ')}).`}</Muted>
       )}
