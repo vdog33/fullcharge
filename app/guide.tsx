@@ -107,7 +107,9 @@ export default function GuidePage() {
       {guides.length > 0 && <SheetItems guides={guides} />}
       {/* The sheet itself, right here: pinch to zoom — no need to open it first. No picture on the phone → tap-to-open card. */}
       {guides.length > 0 && (guides.some((g) => g.images)
-        ? <SheetZoom guides={guides} height={Math.round(winH * 0.7)} />
+        ? (guides.some((g) => g.docType === 'rescue_sheet' && g.sections?.cut)
+          ? <SectionPanel guides={guides} sec="cut" height={Math.round(winH * 0.7)} /> // drawing + legend pages of the rescue sheet
+          : <SheetZoom guides={guides} height={Math.round(winH * 0.7)} />)
         : (() => {
           // No cut sheet pulled out yet: the cut info is inside the maker's full guide — one tap to it, never a blank page.
           const full = guides.find((x) => x.docType !== 'rescue_sheet') ?? guides[0];

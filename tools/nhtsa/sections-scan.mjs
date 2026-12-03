@@ -13,6 +13,7 @@
 //   npm run publish:extras           (or npm run publish on the PC with the scraped out\ folder)
 //
 //   npm run sections:scan -- tesla   → one make only (quick test)
+//   npm run sections:free -- --sheets → RESCUE SHEETS (what the tabs show). Same review page + approvals file.
 //   npm run sections:free            → ISO headings only, no Gemini, costs nothing. Leftovers: out/sections-failed.txt
 //                                      then set GEMINI_API_KEY and npm run sections:scan to sort just the leftovers
 // Safe to re-run: guides already done are skipped; approvals are kept.
@@ -29,6 +30,9 @@ const FREE = process.argv.includes('--free');
 // --redo: re-sort the matching guides even if already done (after a heading fix). Their old approvals are set aside
 // (out\\sections-approved.backup.json) so the review page shows them fresh.
 const REDO = process.argv.includes('--redo');
+// --sheets: sort the RESCUE SHEETS (ISO 17840-1/-2) instead of the full guides. Each tab gets the whole sheet page its
+// section is on (never a cut-out piece). Cut = page 1 (the drawing) + the legend page (10. Explanation of pictograms).
+const SHEETS = process.argv.includes('--sheets');
 const KEY = FREE ? '' : process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const ONLY = process.argv.slice(2).filter((a) => !a.startsWith('--')).join(' ').toLowerCase();
@@ -63,6 +67,7 @@ const HEAD = {
   tow: H('towing|transport(?:ation)?,? ?(?:/|and)? ?storage|transportation'),
 };
 // Sections the app has no tab for — they still end the section before them.
+const LEGEND = H('explanation of (?:the )?pictograms|pictograms used|legend');
 const STOP = H('important additional information|additional information|explanation of (?:the )?pictograms|pictograms|legend|glossary|revision history');
 const KEEP = { identify: 1, stabilize: 2, disable: 2, cut: 2, battery: 2, fire: 1, water: 1, tow: 1 };
 
@@ -71,9 +76,9 @@ const LOCAL = from === 'out/downloaded.json';
 mkdirSync('out/tmp-sec', { recursive: true });
 const OUT = 'out/sections.json';
 const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
-const todo = guides.filter((g) => g.make && g.model && g.sha256 && g.docType !== 'rescue_sheet' && !g.fromErg &&
+const todo = guides.filter((g) => g.make && g.model && g.sha256 && (SHEETS ? g.docType === 'rescue_sheet' : g.docType !== 'rescue_sheet') && !g.fromErg &&
   (LOCAL ? g.pdfFile && existsSync(g.pdfFile) : g.file) && (!ONLY || `${g.make} ${g.model}`.toLowerCase().includes(ONLY)));
-console.log(`${todo.length} full guides to sort into sections${ONLY ? ` (matching "${ONLY}")` : ''}.`);
+console.log(`${todo.length} ${SHEETS ? 'rescue sheets' : 'full guides'} to sort into sections${ONLY ? ` (matching "${ONLY}")` : ''}.`);
 if (REDO) {
   const ap = 'out/sections-approved.json';
   const appr = existsSync(ap) ? JSON.parse(readFileSync(ap, 'utf8')) : null;
@@ -105,14 +110,14 @@ function readText(pdf, tmp) {
 
 /** Standard headings: a section starts on the page where a line BEGINS with its ISO heading — anywhere on the page
  *  (sections often start halfway down). Contents pages skipped. Each section runs until the next heading of any kind. */
-function byHeadings(pages) {
+function byHeadings(pages, sheet = false) {
   const ALL = { ...HEAD, stop: STOP };
   const found = {}, stops = [];
   for (const p of pages) {
     const lines = p.lines ?? p.all.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     const hit = (re) => lines.some((l) => re.test(l));
     const kinds = Object.keys(HEAD).filter((s) => hit(HEAD[s]));
-    if (kinds.length >= 5 || /table of contents|\bcontents\b/i.test(p.top)) continue; // contents / index page
+    if (!sheet && (kinds.length >= 5 || /table of contents|\bcontents\b/i.test(p.top))) continue; // contents / index page (guides only)
     for (const [s, re] of Object.entries(ALL)) {
       if (s === 'stop') { if (hit(re)) stops.push(p.page); continue; }
       if (!found[s] && hit(re)) found[s] = p.page;
@@ -123,11 +128,15 @@ function byHeadings(pages) {
     const start = found[s]; if (!start) return [];
     const next = marks.find((m) => m > start) ?? pages.length + 1; // same-page sections: still keep the start page
     const out = [];
-    for (let n = start; (n < next || n === start) && out.length < KEEP[s]; n++) out.push(n);
+    for (let n = start; (n < next || n === start) && out.length < (sheet ? 1 : KEEP[s]); n++) out.push(n);
     return out;
   };
   const out = {};
   for (const s of SECTIONS) { const r = range(s); if (r.length) out[s] = r; }
+  if (sheet) { // Cut = the drawing (page 1) + the page with the legend
+    const leg = pages.find((p) => (p.lines ?? []).some((l) => LEGEND.test(l)))?.page;
+    out.cut = [...new Set([1, leg].filter(Boolean))];
+  }
   return out;
 }
 
@@ -195,18 +204,19 @@ for (const g of todo) {
   try {
     const pdf = await pdfOf(g, tmp);
     const pages = readText(pdf, tmp);
-    let found = byHeadings(pages), method = 'headings';
-    if (Object.keys(found).length < 4) { found = await byGemini(g, pdf, pages.length, tmp); method = 'gemini'; }
+    let found = byHeadings(pages, SHEETS), method = 'headings';
+    if (Object.keys(found).length < (SHEETS ? 3 : 4)) { found = await byGemini(g, pdf, pages.length, tmp); method = 'gemini'; }
     const id = `sec-${g.sha256.slice(0, 32)}`;
     rmSync(`out/img/${id}`, { recursive: true, force: true });
     const sections = {};
     // Self-check: does each picked page actually carry that section's words? Unconfirmed pages are flagged for review.
-    const textOf = Object.fromEntries(pages.map((p) => [p.page, p.all]));
+    const linesOf = Object.fromEntries(pages.map((p) => [p.page, p.lines ?? p.all.split(/\r?\n/)]));
+    const okOn = (s, n) => (SHEETS && s === 'cut') || (linesOf[n] ?? []).some((l) => HEAD[s].test(l.trim()));
     for (const [s, ps] of Object.entries(found)) {
       const sets = await render(pdf, id, s, ps, tmp);
-      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => HEAD[s].test(textOf[n] ?? '')) };
+      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => okOn(s, n)) };
     }
-    done[g.key] = { src: g.sha256, label, method, total: pages.length, sections };
+    done[g.key] = { src: g.sha256, label, method, total: pages.length, sections, doc: SHEETS ? 'sheet' : 'guide' };
     console.log(`  ${label}: ${method} · ${SECTIONS.filter((s) => sections[s]).map((s) => `${s} p.${sections[s].pages.join('-')}`).join(' · ') || 'nothing found'}`);
   } catch (e) {
     if (e instanceof QuotaError) { console.log(`\n⚠ ${e.message}`); rmSync(tmp, { recursive: true, force: true }); break; }
@@ -219,13 +229,13 @@ writeFileSync(OUT, JSON.stringify(done, null, 1));
 
 // ---- review page: per guide, each section's page(s); click to drop a wrong one ----
 const approved = existsSync('out/sections-approved.json') ? JSON.parse(readFileSync('out/sections-approved.json', 'utf8')) : null;
-const NAME = { stabilize: 'Stabilize', disable: 'Disable', cut: 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
+const NAME = { stabilize: 'Stabilize', disable: 'Disable', cut: SHEETS ? 'Cut (drawing + legend)' : 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
 const ORDER = ['stabilize', 'disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
 const flagged = (d) => Object.values(d.sections ?? {}).some((x) => x.ok?.includes(false)) || d.method === 'gemini';
-const rows = Object.entries(done).filter(([, d]) => Object.keys(d.sections ?? {}).length)
+const rows = Object.entries(done).filter(([, d]) => Object.keys(d.sections ?? {}).length && (d.doc === 'sheet') === SHEETS)
   .sort((a, b) => Number(flagged(b[1])) - Number(flagged(a[1])) || a[1].label.localeCompare(b[1].label)) // flagged first
   .map(([k, d]) => [k, { label: d.label, method: d.method, flag: flagged(d), secs: ORDER.filter((s) => d.sections[s]).map((s) => [s, d.sections[s].pages, d.sections[s].sets['200'].pages.map((p) => p.file), d.sections[s].ok ?? []]) }]);
-writeFileSync('out/sections-review.html', `<!doctype html><meta charset="utf-8"><title>Approve guide sections</title>
+writeFileSync('out/sections-review.html', `<!doctype html><meta charset="utf-8"><title>Approve ${SHEETS ? 'rescue sheet' : 'guide'} sections</title>
 <style>body{font:15px system-ui;background:#111;color:#eee;margin:16px}h2{font-size:18px;margin:26px 0 4px}.s{display:inline-block;vertical-align:top;margin:4px 10px 4px 0}
 .s b{display:block;color:#ffd60a;margin-bottom:3px}.pg{display:inline-block;margin:2px;border:4px solid #2ecc40;border-radius:6px;cursor:pointer;background:#fff}.pg.off{border-color:#555;opacity:.3}.pg[style*=dashed]{border-color:#ffd60a}
 .pg img{height:190px;display:block}.q{color:#999;font-size:13px}#bar{position:sticky;top:0;background:#111;padding:10px 0;z-index:2}button{font:15px system-ui;padding:6px 12px}</style>

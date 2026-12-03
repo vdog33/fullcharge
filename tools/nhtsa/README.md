@@ -54,6 +54,14 @@ Full guides follow ISO 17840-3: the same sections in the same order. This finds 
 guide (by the standard headings; Gemini sorts the older non-standard ones) and ships it as an offline image:
 Disable = Immobilisation + Disable direct hazards · Cut = Access to occupants · Battery = Stored energy · Fire · Water =
 Submersion · Tow. Identification goes on the "Is this the right car?" check.
+**Rescue sheets (what the app's tabs show):** same steps with `--sheets`:
+```powershell
+npm run sections:free -- --sheets tesla   # quick test
+npm run sections:free -- --sheets         # every rescue sheet
+start out\sections-review.html            # shows only rescue sheets on a --sheets run
+```
+Each tab = the whole sheet page its section is on. Cut = page 1 (drawing) + the legend page.
+
 Step 1 — free pass (no AI, no Gemini credits):
 ```powershell
 npm run sections:free -- tesla   # quick test on one make first

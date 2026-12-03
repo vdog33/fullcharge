@@ -14,9 +14,8 @@ import { C, S } from '../theme';
 
 /** Same tabs on every vehicle, in on-scene order (ISO 17840-3 sections behind them). Notes / Sheets aren't in the bar. */
 export type TabKey = 'ERG' | 'Stabilize' | 'Disable' | 'Cut' | 'Fire' | 'Water' | 'Contacts' | 'Battery' | 'Tow' | 'Notes' | 'Sheets';
-// For now: the rescue sheet (Cut), the maker's full guide (ERG), and phone numbers. The per-section tabs (Stabilize,
-// Disable, Fire, Water, Battery, Tow) are built but hidden until their pages are right — add them back here.
-export const SCENE_TABS = ['Cut', 'ERG', 'Contacts'] as const;
+// Every scene tab = the rescue sheet page with that section. ERG = the maker's full guide, opened whole.
+export const SCENE_TABS = ['Cut', 'Stabilize', 'Disable', 'Fire', 'Water', 'Battery', 'Tow', 'ERG', 'Contacts'] as const;
 const TAB_ICON: Record<TabKey, IconName> = {
   ERG: 'book', Stabilize: 'chock', Disable: 'power', Cut: 'cut', Fire: 'fire', Water: 'water', Contacts: 'phone', Battery: 'batt', Tow: 'truck', Notes: 'doc', Sheets: 'book',
 };
@@ -100,14 +99,15 @@ export function TowPanel({ tow, release, verified, onSheet }: { tow?: string; re
 
 /** One ISO section of the maker's full guide — its key page, zoomable, offline. Nothing found → `empty`. */
 export function SectionPanel({ guides, sec, height, empty }: { guides: Guide[]; sec: SectionKey; height: number; empty?: React.ReactNode }) {
-  const g = guides.find((x) => x.sections?.[sec]);
+  // Tabs show the RESCUE SHEET only (ISO 17840-1/-2), the whole page its section is on. The full guide is the ERG tab.
+  const g = guides.find((x) => x.docType === 'rescue_sheet' && x.sections?.[sec]);
   if (!g) return <>{empty ?? null}</>;
   const s = g.sections![sec]!;
   // Show the section pages through the same viewer as a cut sheet (offline images from the rescue-sheet pack).
   const view: Guide = { ...g, key: `${g.key}#${sec}`, docType: 'rescue_sheet', file: '', images: s.images, sections: undefined };
   return (
     <View style={{ gap: 6 }}>
-      <Text style={st.label}>{`Manufacturer guide · ${SECTION_ISO[sec]} · p. ${s.pages.join(', ')}`}</Text>
+      <Text style={st.label}>{`Rescue sheet · ${SECTION_ISO[sec]} · p. ${s.pages.join(', ')}`}</Text>
       <SheetZoom guides={[view]} height={height} />
     </View>
   );
