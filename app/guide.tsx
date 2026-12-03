@@ -15,7 +15,7 @@ import { downloadGuides, getGuide, guideOnPhone, loadPacks, subscribe } from '..
 import { logView } from '../src/lib/history';
 import { C, S } from '../src/theme';
 
-const TABS = vehicleTabs(SCENE_TABS); // Disable · Cut · Fire · Water · Contacts · Battery · Tow
+const TABS = vehicleTabs(SCENE_TABS); // Stabilize · Disable · Cut · Fire · Water · Contacts · Battery · Tow
 
 /** Page for any NHTSA vehicle — the cut sheets themselves, plus the shared on-scene tools. */
 export default function GuidePage() {
@@ -59,7 +59,9 @@ export default function GuidePage() {
 
       <TabBar tabs={TABS} value={tab} onChange={setTab} />
 
-      {/* DISABLE: the maker's disable / immobilise page. None picked out → the cut sheet (HV disconnect, 12V are on it). */}
+      {/* STABILIZE: ISO "Immobilisation / stabilisation / lifting" — chock, park, lift points. */}
+      {tab === 'Stabilize' && <SectionPanel guides={guides} sec="stabilize" height={pageH} empty={<NoSection guides={guides} what="stabilize" />} />}
+      {/* DISABLE: the maker's "Disable direct hazards" page. None picked out → the cut sheet (HV disconnect, 12V are on it). */}
       {tab === 'Disable' && <>
         <SectionPanel guides={guides} sec="disable" height={pageH}
           empty={guides.some((g) => g.images)

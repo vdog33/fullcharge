@@ -9,7 +9,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 const N = Number(process.argv[2] || 25);
 const done = JSON.parse(readFileSync('out/sections.json', 'utf8'));
 const failed = existsSync('out/sections-failed.txt') ? readFileSync('out/sections-failed.txt', 'utf8').trim().split('\n').filter(Boolean) : [];
-const ORDER = ['disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
+const ORDER = ['stabilize', 'disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
 
 rmSync('out/ci', { recursive: true, force: true });
 mkdirSync('out/ci/sample', { recursive: true });

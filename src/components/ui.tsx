@@ -273,19 +273,28 @@ export function Seg<T extends string>({ options, value, onChange, label, render 
 export function TabBar<T extends string>({ tabs, value, onChange, label = 'Section' }: {
   tabs: readonly { key: T; label: string; icon: IconName }[]; value: T; onChange: (v: T) => void; label?: string;
 }) {
+  // Phones: past ~7 tabs each one gets too narrow for a gloved finger — two rows instead of tiny labels.
+  const { width } = useWindowDimensions();
+  const perRow = tabs.length * 54 > width - 40 ? Math.ceil(tabs.length / 2) : tabs.length;
+  const rows: (typeof tabs)[] = [];
+  for (let i = 0; i < tabs.length; i += perRow) rows.push(tabs.slice(i, i + perRow));
   return (
     <View style={{ backgroundColor: C.bg, paddingVertical: 4 }}>
-      <View style={st.seg} accessibilityRole="tablist" accessibilityLabel={label}>
-        {tabs.map((t) => {
-          const on = t.key === value;
-          return (
-            <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={t.label}
-              style={({ pressed }) => [st.segBtn, { flexDirection: 'column', minHeight: 64, gap: 2 }, on ? { backgroundColor: '#FFF' } : pressed && { backgroundColor: C.surface2 }]}>
-              <Icon name={t.icon} size={22} color={on ? C.hazmatText : C.text} />
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[st.segText, { fontSize: 14 }, on && { color: C.hazmatText }]}>{t.label}</Text>
-            </Pressable>
-          );
-        })}
+      <View style={[st.seg, { flexDirection: 'column' }]} accessibilityRole="tablist" accessibilityLabel={label}>
+        {rows.map((row, ri) => (
+          <View key={ri} style={{ flexDirection: 'row', gap: 4 }}>
+            {row.map((t) => {
+              const on = t.key === value;
+              return (
+                <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={t.label}
+                  style={({ pressed }) => [st.segBtn, { flexDirection: 'column', minHeight: 64, gap: 2 }, on ? { backgroundColor: '#FFF' } : pressed && { backgroundColor: C.surface2 }]}>
+                  <Icon name={t.icon} size={22} color={on ? C.hazmatText : C.text} />
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[st.segText, { fontSize: 14 }, on && { color: C.hazmatText }]}>{t.label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ))}
       </View>
     </View>
   );

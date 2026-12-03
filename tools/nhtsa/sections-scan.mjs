@@ -1,5 +1,5 @@
 // ISO 17840-3 sections of every full emergency response guide → the app's standard tabs, in on-scene order:
-//   Disable · Cut · Fire · Water · Contacts · Battery · Tow   (+ Identification feeds "Is this the right car?")
+//   Stabilize · Disable · Cut · Fire · Water · Contacts · Battery · Tow   (+ Identification feeds "Is this the right car?")
 //
 // ISO 17840-3 gives every guide the same headings (Identification, Immobilisation / stabilisation / lifting,
 // Disable direct hazards, Access to occupants, Stored energy, In case of fire, In case of submersion, Towing…).
@@ -50,10 +50,11 @@ const gs = (args, timeout = 180_000) => spawnSync(GS, ['-dSAFER', '-dBATCH', '-d
 
 // Section → its ISO heading, matched only where a line STARTS with it (optionally "3." / "3 "), so a cross-reference
 // like "(see chapter 4: Access to the Occupants)" never counts. Order = order in an ISO guide.
-const SECTIONS = ['identify', 'disable', 'cut', 'battery', 'fire', 'water', 'tow'];
+const SECTIONS = ['identify', 'stabilize', 'disable', 'cut', 'battery', 'fire', 'water', 'tow'];
 const H = (words) => new RegExp(`^\\s*(?:\\d{1,2}\\s*[.)]?\\s+)?(?:${words})`, 'i');
 const HEAD = {
   identify: H('identification|recogni[sz]ing|recognition'),
+  stabilize: H('immobili[sz]ation|stabili[sz]ation|immobili[sz]e'),
   disable: H('disable direct hazards|disabling direct hazards|disable direct|disabling the (?:high|hv)|disable the (?:high|hv)|shut ?down procedure|high[- ]voltage (?:system )?shut ?down'),
   cut: H('access to (?:the )?occupants|extrication|rescue cutting'),
   battery: H('stored energy|liquids,? gases'),
@@ -61,11 +62,9 @@ const HEAD = {
   water: H('in case of submersion|submersion|in case of (?:water|flood)'),
   tow: H('towing|transport(?:ation)?,? ?(?:/|and)? ?storage|transportation'),
 };
-// ISO section 2 (Immobilisation / stabilisation / lifting): shown on the Disable tab AFTER "Disable direct hazards".
-const IMMOB = H('immobili[sz]ation|stabili[sz]ation|immobili[sz]e');
 // Sections the app has no tab for — they still end the section before them.
 const STOP = H('important additional information|additional information|explanation of (?:the )?pictograms|pictograms|legend|glossary|revision history');
-const KEEP = { identify: 1, disable: 2, cut: 2, battery: 2, fire: 1, water: 1, tow: 1, immob: 1 };
+const KEEP = { identify: 1, stabilize: 2, disable: 2, cut: 2, battery: 2, fire: 1, water: 1, tow: 1 };
 
 const { guides, from } = await loadGuides();
 const LOCAL = from === 'out/downloaded.json';
@@ -107,7 +106,7 @@ function readText(pdf, tmp) {
 /** Standard headings: a section starts on the page where a line BEGINS with its ISO heading — anywhere on the page
  *  (sections often start halfway down). Contents pages skipped. Each section runs until the next heading of any kind. */
 function byHeadings(pages) {
-  const ALL = { ...HEAD, immob: IMMOB, stop: STOP };
+  const ALL = { ...HEAD, stop: STOP };
   const found = {}, stops = [];
   for (const p of pages) {
     const lines = p.lines ?? p.all.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -129,9 +128,6 @@ function byHeadings(pages) {
   };
   const out = {};
   for (const s of SECTIONS) { const r = range(s); if (r.length) out[s] = r; }
-  // Disable tab = "Disable direct hazards" first, then Immobilisation (chock / park / lift) if it has its own page.
-  const im = range('immob').filter((n) => !(out.disable ?? []).includes(n));
-  if (im.length) out.disable = [...(out.disable ?? []), ...im];
   return out;
 }
 
@@ -151,8 +147,8 @@ async function byGemini(g, pdf, total, tmp) {
   }
   if (!ok.length) throw new Error('could not render any page');
   parts.push({ text: `These are pages of the ${g.make} ${g.model} manufacturer emergency response guide. Sort each page into the ISO 17840-3
-section it belongs to: identify (identification / recognising the vehicle), disable (immobilise, stabilise, lift, disable
-direct hazards, shut down the high-voltage system), cut (access to occupants, cut zones, extrication), battery (stored energy:
+section it belongs to: identify (identification / recognising the vehicle), stabilize (immobilise, stabilise, chock,
+lifting points), disable (disable direct hazards, shut down the high-voltage system), cut (access to occupants, cut zones, extrication), battery (stored energy:
 high-voltage battery, fluids, gases), fire (in case of fire), water (in case of submersion), tow (towing, transport, storage),
 or none (cover, contents, legal, glossary, anything else). Use the page labels.` });
   const a = await geminiJSON({ key: KEY, model: MODEL, parts, schema: { type: 'OBJECT', required: ['pages'], properties: { pages: { type: 'ARRAY', items: { type: 'OBJECT', required: ['page', 'section'], properties: { page: { type: 'INTEGER' }, section: { type: 'STRING', enum: [...SECTIONS, 'none'] } } } } } } });
@@ -223,8 +219,8 @@ writeFileSync(OUT, JSON.stringify(done, null, 1));
 
 // ---- review page: per guide, each section's page(s); click to drop a wrong one ----
 const approved = existsSync('out/sections-approved.json') ? JSON.parse(readFileSync('out/sections-approved.json', 'utf8')) : null;
-const NAME = { disable: 'Disable', cut: 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
-const ORDER = ['disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
+const NAME = { stabilize: 'Stabilize', disable: 'Disable', cut: 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
+const ORDER = ['stabilize', 'disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
 const flagged = (d) => Object.values(d.sections ?? {}).some((x) => x.ok?.includes(false)) || d.method === 'gemini';
 const rows = Object.entries(done).filter(([, d]) => Object.keys(d.sections ?? {}).length)
   .sort((a, b) => Number(flagged(b[1])) - Number(flagged(a[1])) || a[1].label.localeCompare(b[1].label)) // flagged first

@@ -13,7 +13,7 @@ import { getIdHistory, logView, updateIdAttempt } from '../../src/lib/history';
 import { sendFeedback } from '../../src/lib/identify';
 import { C, S } from '../../src/theme';
 
-const TABS = vehicleTabs(SCENE_TABS); // Disable · Cut · Fire · Water · Contacts · Battery · Tow
+const TABS = vehicleTabs(SCENE_TABS); // Stabilize · Disable · Cut · Fire · Water · Contacts · Battery · Tow
 
 export default function VehicleScreen() {
   const { id, idAt } = useLocalSearchParams<{ id: string; idAt?: string }>();
@@ -34,6 +34,11 @@ export default function VehicleScreen() {
       </View>
       <ShareToZoneBtn vehicleRef={`vehicle:${v.id}`} title={`${v.make} ${v.model}`} />
       <TabBar tabs={TABS} value={tab} onChange={setTab} />
+
+      {tab === 'Stabilize' && (() => {
+        const gs = guideIndex().filter((g) => g.vehicleId === v!.id);
+        return <SectionPanel guides={gs} sec="stabilize" height={pageH} empty={<NoSection guides={gs} what="stabilize" />} />;
+      })()}
 
       {tab === 'Disable' && (() => {
         const gs = guideIndex().filter((g) => g.vehicleId === v!.id);
