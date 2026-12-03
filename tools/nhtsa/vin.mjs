@@ -109,7 +109,9 @@ async function check() {
     const on = (await r.json())?.Results?.[0] ?? {};
     const year = on.ModelYear ? Number(on.ModelYear) : modelYear(v);
     const off = decodeOffline(db, v, year);
-    const match = off?.models.some((m) => norm(m) === norm(on.Model));
+    // Online knows only the make too → agree when offline gives the same make and no model.
+    const makeOnly = !norm(on.Model) && off && !off.models.length && norm(off.make) === norm(on.Make);
+    const match = makeOnly || off?.models.some((m) => norm(m) === norm(on.Model));
     if (match) { ok++; if (off.models.length > 1) multi++; } else bad.push(`${v}: online "${on.Make} ${on.Model}" · offline ${off ? `"${off.make} ${off.models.join(' / ') || '(make only)'}"` : 'nothing'}`);
     await new Promise((s) => setTimeout(s, 300));
   }
