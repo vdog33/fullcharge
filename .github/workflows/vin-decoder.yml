@@ -26,7 +26,7 @@ jobs:
           mkdir -p out/vpic
           curl -sSL https://vpic.nhtsa.dot.gov/Downloads -o downloads.html || true
           echo "Zip links on the page:"; grep -oiE 'href="[^"]+\.zip"' downloads.html | head -20 || true
-          LINK=$(grep -oiE 'href="[^"]+\.zip"' downloads.html | grep -iE 'pg|postgres' | head -1 | sed -E 's/href="([^"]+)"/\1/I')
+          LINK=$(grep -oiE 'href="[^"]+\.zip"' downloads.html | grep -iE 'plain|pg|postgres' | head -1 | sed -E 's/href="([^"]+)"/\1/I')
           if [ -z "$LINK" ]; then echo "::error::No PostgreSQL vPIC zip found on https://vpic.nhtsa.dot.gov/Downloads"; exit 1; fi
           case "$LINK" in http*) ;; /*) LINK="https://vpic.nhtsa.dot.gov$LINK" ;; *) LINK="https://vpic.nhtsa.dot.gov/Downloads/$LINK" ;; esac
           echo "Downloading $LINK"
