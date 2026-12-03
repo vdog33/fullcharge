@@ -1,0 +1,1734 @@
+[
+ {
+  "key": "3374243244cd",
+  "label": "Tesla Model 3 2020–2024",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/stabilize/200/p7.webp",
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/stabilize/200/p8.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/disable/200/p9.webp",
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/disable/200/p10.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     15,
+     16
+    ],
+    "files": [
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/cut/200/p15.webp",
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/cut/200/p16.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     27
+    ],
+    "files": [
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/water/200/p27.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     22,
+     23
+    ],
+    "files": [
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/battery/200/p22.webp",
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/battery/200/p23.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     28
+    ],
+    "files": [
+     "sample/sec-a833493e467c224f1fe561eed79ab99b/tow/200/p28.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "60a2d9787460",
+  "label": "Genesis Electrified G80 2023",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     5
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/stabilize/200/p5.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/disable/200/p7.webp",
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/disable/200/p8.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     6
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/cut/200/p6.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     17
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/fire/200/p17.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     21
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/water/200/p21.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     14,
+     15
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/battery/200/p14.webp",
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/battery/200/p15.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     22
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/tow/200/p22.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-a8424fef4ce71ace058321c7d29c48e2/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "9415b334e4f9",
+  "label": "Honda Prelude 2026–2027",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     6,
+     7
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/stabilize/200/p6.webp",
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/stabilize/200/p7.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     8
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/disable/200/p8.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/cut/200/p9.webp",
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/cut/200/p10.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     14
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/fire/200/p14.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     16
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/water/200/p16.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     13
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/battery/200/p13.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     17
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/tow/200/p17.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-8704dd8a38f3773f743cf0132a5ed4ec/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "023b5e5eb173",
+  "label": "Kia Niro Hybrid 2027",
+  "sections": {
+   "cut": {
+    "pages": [
+     13,
+     14
+    ],
+    "files": [
+     "sample/sec-a56ab3356266e5d96240c544e23f6914/cut/200/p14.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "b558ff6bc5b4",
+  "label": "Hyundai Nexo 2019",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     6
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/stabilize/200/p6.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/disable/200/p7.webp",
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/disable/200/p8.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     14,
+     15
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/cut/200/p14.webp",
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/cut/200/p15.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     20
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/fire/200/p20.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     24
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/water/200/p24.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     17,
+     18
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/battery/200/p17.webp",
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/battery/200/p18.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     25
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/tow/200/p25.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-2a45a1478f848d583fe430b34c074cf4/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "069bace94360",
+  "label": "Honda CR-V Efcev 2025–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/stabilize/200/p9.webp",
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/stabilize/200/p10.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     13,
+     14
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/disable/200/p13.webp",
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/disable/200/p14.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     16,
+     17
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/cut/200/p16.webp",
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/cut/200/p17.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     22
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/fire/200/p22.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     23
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/water/200/p23.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     20,
+     21
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/battery/200/p20.webp",
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/battery/200/p21.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     24
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/tow/200/p24.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-81711b0973d3e8961d4e540bf51a0966/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "fe06b44ee3af",
+  "label": "Motiv EPIC4 2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     5
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/stabilize/200/p5.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     6,
+     7
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/disable/200/p6.webp",
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/disable/200/p7.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     8
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/cut/200/p8.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/fire/200/p12.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     13
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/water/200/p13.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/battery/200/p9.webp",
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/battery/200/p10.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/tow/200/p12.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-156d4e05c967c0d2c90624ae0550bd62/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "80618904871d",
+  "label": "Hyundai Tucson Plug-IN Hybrid 2025",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     8
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/stabilize/200/p8.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/disable/200/p9.webp",
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/disable/200/p10.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     14,
+     15
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/cut/200/p14.webp",
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/cut/200/p15.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     21
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/fire/200/p21.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     25
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/water/200/p25.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     17,
+     18
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/battery/200/p17.webp",
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/battery/200/p18.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     26
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/tow/200/p26.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-f1b969759f3fc63abab15ef895169e13/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "b9740592e55a",
+  "label": "Nikola TRE Fcev (CLASS 8 COE 2-DOOR Truck-Tractor) 2022–2025",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/stabilize/200/p9.webp",
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/stabilize/200/p10.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/disable/200/p11.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/cut/200/p12.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     14
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/fire/200/p14.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     15
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/water/200/p15.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     13
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/battery/200/p13.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     16
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/tow/200/p16.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-faf7b34b4386da45a439738bf0726f2e/identify/200/p7.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "ba9097a278d6",
+  "label": "Peterbilt New 579EV (W/O E-Axle) 2025–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     8,
+     9
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/stabilize/200/p8.webp",
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/stabilize/200/p9.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     8,
+     9
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/disable/200/p8.webp",
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/disable/200/p9.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     10
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/cut/200/p10.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/fire/200/p12.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/water/200/p12.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/battery/200/p11.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     13
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/tow/200/p13.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "c24b73de7f41",
+  "label": "Peterbilt 579EV (WITH E-Axle) 2022–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/stabilize/200/p7.webp",
+     "sample/sec-98903b509a924f6d1456b09dba67b026/stabilize/200/p8.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     9
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/disable/200/p9.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     10,
+     11
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/cut/200/p10.webp",
+     "sample/sec-98903b509a924f6d1456b09dba67b026/cut/200/p11.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     14
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/fire/200/p14.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     14
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/water/200/p14.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     13
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/battery/200/p13.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     15
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/tow/200/p15.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-98903b509a924f6d1456b09dba67b026/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "66dcff1622aa",
+  "label": "Mazda CX-90 Mhev",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     10,
+     11
+    ],
+    "files": [
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/stabilize/200/p10.webp",
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/stabilize/200/p11.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     16,
+     17
+    ],
+    "files": [
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/disable/200/p16.webp",
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/disable/200/p17.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     32,
+     33
+    ],
+    "files": [
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/cut/200/p32.webp",
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/cut/200/p33.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     69
+    ],
+    "files": [
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/water/200/p69.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     42,
+     43
+    ],
+    "files": [
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/battery/200/p42.webp",
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/battery/200/p43.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     70
+    ],
+    "files": [
+     "sample/sec-adef48f991bfc582ded7929e7c6f5bab/tow/200/p70.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "d3f59accdcb3",
+  "label": "Honda Accord Hybrid 2023–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/stabilize/200/p9.webp",
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/stabilize/200/p10.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     12,
+     13
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/disable/200/p12.webp",
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/disable/200/p13.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     15,
+     16
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/cut/200/p15.webp",
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/cut/200/p16.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     21
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/fire/200/p21.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     22
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/water/200/p22.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     19,
+     20
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/battery/200/p19.webp",
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/battery/200/p20.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     23
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/tow/200/p23.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-08b8ccd2c11d2fe30a5b03ec3a49c710/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "5ad92b1f0685",
+  "label": "New Flyer Xcelsior Charge Fc™ 35 FT.",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/stabilize/200/p2.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/disable/200/p2.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/cut/200/p2.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/fire/200/p7.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/water/200/p3.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/battery/200/p3.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/tow/200/p7.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-4963f33c9023c76088d4ec0fc1897fd2/identify/200/p2.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "0e8972aae694",
+  "label": "Kia Niro Hybrid 2017–2022",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/stabilize/200/p7.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     8,
+     9
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/disable/200/p8.webp",
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/disable/200/p9.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     13,
+     14
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/cut/200/p13.webp",
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/cut/200/p14.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     19
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/fire/200/p19.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     23
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/water/200/p23.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     16,
+     17
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/battery/200/p16.webp",
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/battery/200/p17.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     24
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/tow/200/p24.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-b4311c33e35a462211596b0b229e08e6/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "e4a3aea89415",
+  "label": "Hyundai Sonata Hybrid 2016–2019",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     6
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/stabilize/200/p6.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/disable/200/p7.webp",
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/disable/200/p8.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     12,
+     13
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/cut/200/p12.webp",
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/cut/200/p13.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     19
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/fire/200/p19.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     23
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/water/200/p23.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     15,
+     16
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/battery/200/p15.webp",
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/battery/200/p16.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     24
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/tow/200/p24.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-0dd050c698f9d6772f39df15f0c9b1b1/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "8c48686957e1",
+  "label": "Porsche Cayenne Ehybrid (PHEV) 2023",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/stabilize/200/p2.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/disable/200/p2.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/cut/200/p3.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/fire/200/p4.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/water/200/p4.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/battery/200/p3.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/tow/200/p4.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-ccc16293f6b6ddf7ad316c27792aa47a/identify/200/p2.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "7d0c4089a978",
+  "label": "GreenPower EV Star 2019–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/stabilize/200/p3.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     4,
+     5
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/disable/200/p4.webp",
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/disable/200/p5.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     6,
+     7
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/cut/200/p6.webp",
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/cut/200/p7.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     10
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/fire/200/p10.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/water/200/p11.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     9
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/battery/200/p9.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/tow/200/p11.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-efe995f7ede4535ee4dbdc178d83c36d/identify/200/p2.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "1ceddb04827a",
+  "label": "New Flyer Xcelsior Charge Fc™ 60 FT.",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/stabilize/200/p2.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/disable/200/p2.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/cut/200/p2.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/fire/200/p7.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/water/200/p3.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/battery/200/p3.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/tow/200/p7.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-90636307acb0805101cbb701142750d6/identify/200/p2.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "599ce06d3f86",
+  "label": "Chevrolet Bolt EV 2022–2023",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/stabilize/200/p4.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     5,
+     6
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/disable/200/p5.webp",
+     "sample/sec-906f083e515dcead8df02a24e28247dd/disable/200/p6.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/cut/200/p7.webp",
+     "sample/sec-906f083e515dcead8df02a24e28247dd/cut/200/p8.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/fire/200/p11.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/water/200/p11.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     10
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/battery/200/p10.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/tow/200/p12.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-906f083e515dcead8df02a24e28247dd/identify/200/p3.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "64bccc0d59a5",
+  "label": "IC Bus ECE undefined-undefined PB11E 2026–present",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     7,
+     8
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/stabilize/200/p7.webp",
+     "sample/sec-bedb853801db1b00e174f87464eed762/stabilize/200/p8.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     10,
+     11
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/disable/200/p10.webp",
+     "sample/sec-bedb853801db1b00e174f87464eed762/disable/200/p11.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     17,
+     18
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/cut/200/p17.webp",
+     "sample/sec-bedb853801db1b00e174f87464eed762/cut/200/p18.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     26
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/fire/200/p26.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     27
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/water/200/p27.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     23,
+     24
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/battery/200/p23.webp",
+     "sample/sec-bedb853801db1b00e174f87464eed762/battery/200/p24.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     28
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/tow/200/p28.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-bedb853801db1b00e174f87464eed762/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "c76792118521",
+  "label": "Rizon E18LX",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     8,
+     9
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/stabilize/200/p8.webp",
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/stabilize/200/p9.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     10,
+     11
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/disable/200/p10.webp",
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/disable/200/p11.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     16
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/cut/200/p16.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     22
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/fire/200/p22.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     24
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/water/200/p24.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     17,
+     18
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/battery/200/p17.webp",
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/battery/200/p18.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     25
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/tow/200/p25.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     6
+    ],
+    "files": [
+     "sample/sec-f411db35f0f481581e2663172ade7e4b/identify/200/p6.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "6f111dfe8a0d",
+  "label": "GreenPower Beast 2021–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     3
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/stabilize/200/p3.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     4,
+     5
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/disable/200/p4.webp",
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/disable/200/p5.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     6,
+     7
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/cut/200/p6.webp",
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/cut/200/p7.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     9
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/fire/200/p9.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     10
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/water/200/p10.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     8
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/battery/200/p8.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     10
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/tow/200/p10.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     2
+    ],
+    "files": [
+     "sample/sec-3b7e1fb0f2b46fbd29d0aa4aa4f4c05e/identify/200/p2.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "5346858c0ad3",
+  "label": "Peterbilt 567EV 2025–2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     8,
+     9
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/stabilize/200/p8.webp",
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/stabilize/200/p9.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     8,
+     9
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/disable/200/p8.webp",
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/disable/200/p9.webp"
+    ]
+   },
+   "cut": {
+    "pages": [
+     10
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/cut/200/p10.webp"
+    ]
+   },
+   "fire": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/fire/200/p12.webp"
+    ]
+   },
+   "water": {
+    "pages": [
+     12
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/water/200/p12.webp"
+    ]
+   },
+   "battery": {
+    "pages": [
+     11
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/battery/200/p11.webp"
+    ]
+   },
+   "tow": {
+    "pages": [
+     13
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/tow/200/p13.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     4
+    ],
+    "files": [
+     "sample/sec-1ff848394c99a55a2bee4d9bcb5e4b83/identify/200/p4.webp"
+    ]
+   }
+  }
+ },
+ {
+  "key": "c18e929a5540",
+  "label": "Hyundai Ioniq 6 N 2026",
+  "sections": {
+   "stabilize": {
+    "pages": [
+     7
+    ],
+    "files": [
+     "sample/sec-bd11d87178a29ade896d9d546d16425b/stabilize/200/p7.webp"
+    ]
+   },
+   "disable": {
+    "pages": [
+     9,
+     10
+    ],
+    "files": [
+     "sample/sec-bd11d87178a29ade896d9d546d16425b/disable/200/p10.webp"
+    ]
+   },
+   "identify": {
+    "pages": [
+     5
+    ],
+    "files": [
+     "sample/sec-bd11d87178a29ade896d9d546d16425b/identify/200/p5.webp"
+    ]
+   }
+  }
+ }
+]

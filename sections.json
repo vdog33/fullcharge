@@ -1,0 +1,11140 @@
+{
+ "be952759acfe": {
+  "label": "Acura MDX 2017–2020",
+  "method": "headings",
+  "total": 42,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "792c9bf81563": {
+  "label": "Acura NSX 2017–2022",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    19,
+    20
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    22
+   ],
+   "tow": [
+    23
+   ]
+  }
+ },
+ "1ce825562aee": {
+  "label": "Acura RLX 2014–2020",
+  "method": "headings",
+  "total": 44,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    12,
+    13
+   ],
+   "disable": [
+    15,
+    16
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "b1f1d88e5ab0": {
+  "label": "Acura ZDX 2024",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    18
+   ],
+   "tow": [
+    19
+   ]
+  }
+ },
+ "f01a09cf36c2": {
+  "label": "Audi A3 Sportback E-Tron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "0753fa7366a0": {
+  "label": "Audi A6 Etron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "c76cb1bd0de1": {
+  "label": "Audi A7 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "551e29d27ffd": {
+  "label": "Audi A8 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "b9f66b172642": {
+  "label": "Audi E-Tron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "1e61f0a63179": {
+  "label": "Audi E-Tron GT 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "608434bf3389": {
+  "label": "Audi E-Tron Sportsback 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "1bea7b2bab80": {
+  "label": "Audi Q4 E-Tron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "ee63f724ec6b": {
+  "label": "Audi Q5 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "3a1ebe864d71": {
+  "label": "Audi Q5 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "dd832abda74b": {
+  "label": "Audi Q6 E-Tron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "dc65cf63aa74": {
+  "label": "Audi Q8 SQ8 E-Tron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "389df8862013": {
+  "label": "Audi S6 Etron 2026",
+  "method": "headings",
+  "total": 93,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    19
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    40,
+    41
+   ],
+   "battery": [
+    52,
+    53
+   ],
+   "fire": [
+    67
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "2a08605fd691": {
+  "label": "Battle Motors LET2 2022–2026",
+  "method": "headings",
+  "total": 16,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "939f72564d8c": {
+  "label": "Battle Motors LNT 2022–2026",
+  "method": "headings",
+  "total": 16,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "9d0c4f09fa09": {
+  "label": "Bentley Bentayga Hybrid SUV",
+  "method": "headings",
+  "total": 65,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    13,
+    14
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    36
+   ],
+   "water": [
+    39
+   ],
+   "tow": [
+    41
+   ]
+  }
+ },
+ "c3f944e08bc3": {
+  "label": "Bentley Continental GT Speed Coupe",
+  "method": "headings",
+  "total": 65,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    13,
+    14
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    36
+   ],
+   "water": [
+    39
+   ],
+   "tow": [
+    41
+   ]
+  }
+ },
+ "dac8f7506ba6": {
+  "label": "Bentley Continental GTC Speed Convertible",
+  "method": "headings",
+  "total": 65,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    13,
+    14
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    36
+   ],
+   "water": [
+    39
+   ],
+   "tow": [
+    41
+   ]
+  }
+ },
+ "ca2556e3340b": {
+  "label": "Bentley Flying Spur Hybrid Saloon",
+  "method": "headings",
+  "total": 65,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    13,
+    14
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    36
+   ],
+   "water": [
+    39
+   ],
+   "tow": [
+    41
+   ]
+  }
+ },
+ "3c722d271ae4": {
+  "label": "Blue Bird Bbcv Vision Electric 2026",
+  "method": "headings",
+  "total": 18,
+  "pages": {
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "fa9e8193deb9": {
+  "label": "Blue Bird Bbcv Vision Electric 2019–2024",
+  "method": "headings",
+  "total": 20,
+  "pages": {
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    12
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    15
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "8397af789370": {
+  "label": "Blue Bird T3RE ALL American Electric 2019–2024",
+  "method": "headings",
+  "total": 20,
+  "pages": {
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    12
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    15
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "ab0e662691ce": {
+  "label": "Blue Bird T3RE ALL American Electric 2019–2025",
+  "method": "headings",
+  "total": 20,
+  "pages": {
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    12
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    15
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "76e8ff517974": {
+  "label": "BMW 5 Series 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "aec476dd36c1": {
+  "label": "BMW 7 Series 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "3d4ba91689c0": {
+  "label": "BMW I4 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "b6aa1c843292": {
+  "label": "BMW I5 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "14ff07530539": {
+  "label": "BMW I7 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "7f2b65cc0053": {
+  "label": "BMW IX 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "9252491411e6": {
+  "label": "BMW M5 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "a8491ad814c5": {
+  "label": "BMW M5 Touring 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "da1861fe7f54": {
+  "label": "BMW X5 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "4cff6e1c9c77": {
+  "label": "BMW XM 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "1c4ab05a9374": {
+  "label": "Bollinger B4 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "b15eaeda29f4": {
+  "label": "BrightDrop Zevo 400 2022–2024",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15
+   ],
+   "fire": [
+    15
+   ],
+   "water": [
+    16
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "7c78253a936e": {
+  "label": "BrightDrop Zevo 600 2022–2024",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15
+   ],
+   "fire": [
+    15
+   ],
+   "water": [
+    16
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "25309d5e9532": {
+  "label": "Cadillac Celestiq 2025",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "d005b2459f49": {
+  "label": "Cadillac Escalade IQ 2025",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "be51c9f7baf3": {
+  "label": "Cadillac Escalade IQL 2025",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "67b0c09d461f": {
+  "label": "Cadillac Lyriq 2023–present",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "a928133111b5": {
+  "label": "Cadillac Optiq 2025",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "3ae6295a84ac": {
+  "label": "Cadillac Vistiq 2026",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6
+   ],
+   "cut": [
+    7,
+    8
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "88754bc9a8e6": {
+  "label": "Chevrolet Blazer EV 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "17751a456762": {
+  "label": "Chevrolet Bolt 2027",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "dc45c668830e": {
+  "label": "Chevrolet Bolt EUV 2022–2023",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5,
+    6
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "599ce06d3f86": {
+  "label": "Chevrolet Bolt EV 2022–2023",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5,
+    6
+   ],
+   "cut": [
+    7,
+    8
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "6dbaad52970b": {
+  "label": "Chevrolet Brightdrop 400 2025–2026",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "e998c1758c1a": {
+  "label": "Chevrolet Brightdrop 600 2025–2026",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "eb881c42c5cd": {
+  "label": "Chevrolet Corvette E-Ray (convertible) 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "c31dc244e91b": {
+  "label": "Chevrolet Corvette E-Ray (coupe) 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "12d5ffc736b0": {
+  "label": "Chevrolet Corvette Grand Sport X (convertible) 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "331558d29e41": {
+  "label": "Chevrolet Corvette Grand Sport X (coupe) 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "b89ba1f0c79d": {
+  "label": "Chevrolet Corvette ZR1X (convertible) 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "470aab0e73d6": {
+  "label": "Chevrolet Corvette ZR1X (coupe) 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "5ebaf17b8b00": {
+  "label": "Chevrolet Equinox EV",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "f3ee30bfa196": {
+  "label": "Chevrolet Silverado EV 2024",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "b01fb3f654e3": {
+  "label": "E-ONE Vector 2023",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    7
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    15
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "082f1ef1ab5a": {
+  "label": "Endera Extended Range-Charge Port ON L/s OF Grill 2023–present",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "a84d83011014": {
+  "label": "Endera Motiv Drive-Charge Port Behind Left Rear Tires 2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "da24647f65a8": {
+  "label": "Endera Motiv Drive-Charge Port Behind Left Rear Tires 2023–present",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "c09c99443711": {
+  "label": "Endera Standard Range-Charge Port ON R/s OF Grill 2024–present",
+  "method": "headings",
+  "total": 23,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    13
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    16
+   ],
+   "water": [
+    18
+   ],
+   "tow": [
+    19
+   ]
+  }
+ },
+ "cc4c2f54ac5f": {
+  "label": "Ferrari 296 GTB 2022–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    4,
+    5
+   ],
+   "disable": [
+    6
+   ],
+   "cut": [
+    7,
+    8
+   ],
+   "battery": [
+    10,
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "ca7d34548265": {
+  "label": "Ferrari 296 GTS 2023–2026",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    4,
+    5
+   ],
+   "disable": [
+    6
+   ],
+   "cut": [
+    7,
+    8
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "79887959e877": {
+  "label": "Ferrari 296 Speciale 2026",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "stabilize": [
+    4,
+    5
+   ],
+   "disable": [
+    6
+   ],
+   "cut": [
+    7,
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "4706acdc8d81": {
+  "label": "Ferrari F80 2026",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5
+   ],
+   "cut": [
+    6,
+    7
+   ],
+   "battery": [
+    8,
+    9
+   ],
+   "water": [
+    10
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "bb2b02fb2407": {
+  "label": "Fisker Ocean Electric 2022",
+  "method": "headings",
+  "total": 70,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    21,
+    22
+   ],
+   "disable": [
+    29,
+    30
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    47,
+    48
+   ],
+   "fire": [
+    49
+   ],
+   "water": [
+    51
+   ]
+  }
+ },
+ "eb1b1604f1ec": {
+  "label": "Ford E-Transit 2026–2027",
+  "method": "headings",
+  "total": 49,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    27,
+    28
+   ],
+   "battery": [
+    37
+   ],
+   "fire": [
+    38
+   ],
+   "water": [
+    42
+   ],
+   "tow": [
+    45
+   ]
+  }
+ },
+ "6340979b7995": {
+  "label": "Ford E-Transit 2022–2025",
+  "method": "headings",
+  "total": 46,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    27,
+    28
+   ],
+   "battery": [
+    36
+   ],
+   "fire": [
+    37
+   ],
+   "water": [
+    41
+   ],
+   "tow": [
+    42
+   ]
+  }
+ },
+ "e12a71c7fe9d": {
+  "label": "Ford Escape (PHEV) 2026",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "1822743c981c": {
+  "label": "Ford Escape (PHEV) 2020–2025",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "36c3171a2af5": {
+  "label": "Ford Escape Hybrid 2026",
+  "method": "headings",
+  "total": 37,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    27
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    32
+   ],
+   "tow": [
+    33
+   ]
+  }
+ },
+ "e73b4c28db44": {
+  "label": "Ford Escape Hybrid 2020–2025",
+  "method": "headings",
+  "total": 37,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    27
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    32
+   ],
+   "tow": [
+    33
+   ]
+  }
+ },
+ "566b63c5ec66": {
+  "label": "Ford Explorer HEV 2026–2027",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    29
+   ],
+   "fire": [
+    30
+   ],
+   "water": [
+    34
+   ],
+   "tow": [
+    37
+   ]
+  }
+ },
+ "0765bd76a4ed": {
+  "label": "Ford Explorer HEV 2025",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    29
+   ],
+   "fire": [
+    30
+   ],
+   "water": [
+    34
+   ],
+   "tow": [
+    35
+   ]
+  }
+ },
+ "17d1c3286d44": {
+  "label": "Ford F-150 Hybrid (powerboost) 2026–2027",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    36
+   ]
+  }
+ },
+ "21270cd068ed": {
+  "label": "Ford F-150 Hybrid (powerboost) 2025",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "4be7ff53205a": {
+  "label": "Ford F-150 Hybrid (powerboost) 2021–2024",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    30
+   ],
+   "fire": [
+    31
+   ],
+   "water": [
+    35
+   ],
+   "tow": [
+    36
+   ]
+  }
+ },
+ "a97c576679ad": {
+  "label": "Ford F-150 Lightning 2026",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    31
+   ],
+   "fire": [
+    32
+   ],
+   "water": [
+    36
+   ],
+   "tow": [
+    37
+   ]
+  }
+ },
+ "28d35d436962": {
+  "label": "Ford F-150 Lightning 2025",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    31
+   ],
+   "fire": [
+    32
+   ],
+   "water": [
+    36
+   ],
+   "tow": [
+    37
+   ]
+  }
+ },
+ "88a0be972047": {
+  "label": "Ford F-150 Lightning 2022–2024",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    31
+   ],
+   "fire": [
+    32
+   ],
+   "water": [
+    36
+   ],
+   "tow": [
+    37
+   ]
+  }
+ },
+ "0682b0289779": {
+  "label": "Ford Maverick 2026–2027",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    26
+   ],
+   "fire": [
+    27
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "98e877353f5a": {
+  "label": "Ford Maverick 2022–2025",
+  "method": "headings",
+  "total": 37,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    27
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    32
+   ],
+   "tow": [
+    33
+   ]
+  }
+ },
+ "7e833f5a74dc": {
+  "label": "Ford Mustang Mach-E 2026",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "92c7c88cfab0": {
+  "label": "Ford Mustang Mach-E 2025",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "3c506504f11a": {
+  "label": "Ford Mustang Mach-E 2021–2024",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    29
+   ],
+   "fire": [
+    30
+   ],
+   "water": [
+    34
+   ],
+   "tow": [
+    35
+   ]
+  }
+ },
+ "ec20085ee540": {
+  "label": "Freightliner Custom Chassis MT50E 2021",
+  "method": "headings",
+  "total": 11,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5
+   ],
+   "cut": [
+    6
+   ],
+   "battery": [
+    7,
+    8
+   ],
+   "water": [
+    9
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "a639c40f1712": {
+  "label": "Freightliner Ecascadia 2023",
+  "method": "headings",
+  "total": 18,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    8,
+    9
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    10
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "72d63365e53d": {
+  "label": "Freightliner EM2 2024",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    8,
+    9
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    10
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "60a2d9787460": {
+  "label": "Genesis Electrified G80 2023",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    6
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    21
+   ],
+   "tow": [
+    22
+   ]
+  }
+ },
+ "105d5036d084": {
+  "label": "Genesis Electrified GV70 2027",
+  "method": "headings",
+  "total": 28,
+  "pages": {}
+ },
+ "53bedf6d6bf3": {
+  "label": "Genesis Electrified GV70 2023",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    6
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    21
+   ],
+   "tow": [
+    22
+   ]
+  }
+ },
+ "60ff71415445": {
+  "label": "Genesis GV60 2026",
+  "method": "headings",
+  "total": 31,
+  "pages": {}
+ },
+ "64303446ef5a": {
+  "label": "Genesis GV60 2023",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    6
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    21
+   ],
+   "tow": [
+    22
+   ]
+  }
+ },
+ "3794dc29f7e8": {
+  "label": "Genesis GV60 Magma 2027",
+  "method": "headings",
+  "total": 28,
+  "pages": {
+   "cut": [
+    2,
+    3
+   ]
+  }
+ },
+ "1c69d78c02f6": {
+  "label": "GMC Hummer EV Pickup 2022",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "99318deb77ff": {
+  "label": "GMC Hummer EV SUV 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "f6169b2d8855": {
+  "label": "GMC Sierra EV 2024",
+  "method": "headings",
+  "total": 13,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "6f111dfe8a0d": {
+  "label": "GreenPower Beast 2021–2026",
+  "method": "headings",
+  "total": 10,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    4,
+    5
+   ],
+   "cut": [
+    6,
+    7
+   ],
+   "battery": [
+    8
+   ],
+   "fire": [
+    9
+   ],
+   "water": [
+    10
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "7d0c4089a978": {
+  "label": "GreenPower EV Star 2019–2026",
+  "method": "headings",
+  "total": 11,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    4,
+    5
+   ],
+   "cut": [
+    6,
+    7
+   ],
+   "battery": [
+    9
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    11
+   ]
+  }
+ },
+ "d3f59accdcb3": {
+  "label": "Honda Accord Hybrid 2023–2026",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    19,
+    20
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    22
+   ],
+   "tow": [
+    23
+   ]
+  }
+ },
+ "2acb12263a63": {
+  "label": "Honda Accord Hybrid 2018–2022",
+  "method": "headings",
+  "total": 42,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "2e8cececb9a4": {
+  "label": "Honda Civic Hybrid 2025–2027",
+  "method": "headings",
+  "total": 43,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "fdbcc8efb877": {
+  "label": "Honda Clarity Electric 2017–2019",
+  "method": "headings",
+  "total": 45,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "710856e1ecc9": {
+  "label": "Honda Clarity Fuel Cell 2017–2021",
+  "method": "headings",
+  "total": 42,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "ad2ba36584f1": {
+  "label": "Honda Clarity Plug-IN Hybrid 2018–2021",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "069bace94360": {
+  "label": "Honda CR-V Efcev 2025–2026",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "366f22732f9b": {
+  "label": "Honda CR-V Hybrid 2023–2027",
+  "method": "headings",
+  "total": 42,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "9173a5ebc433": {
+  "label": "Honda CR-V Hybrid 2020–2022",
+  "method": "headings",
+  "total": 44,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "9415b334e4f9": {
+  "label": "Honda Prelude 2026–2027",
+  "method": "headings",
+  "total": 23,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    16
+   ],
+   "tow": [
+    17
+   ]
+  }
+ },
+ "b9d14a48cb96": {
+  "label": "Honda Prologue 2024–2026",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    18
+   ],
+   "tow": [
+    19
+   ]
+  }
+ },
+ "b1b4235f02ff": {
+  "label": "Hyundai Elantra Hybrid 2024",
+  "method": "headings",
+  "total": 28,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13,
+    14
+   ],
+   "fire": [
+    16
+   ],
+   "water": [
+    20
+   ],
+   "tow": [
+    21
+   ]
+  }
+ },
+ "bb7be371162a": {
+  "label": "Hyundai Elantra Hybrid 2021",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    18
+   ],
+   "water": [
+    22
+   ],
+   "tow": [
+    23
+   ]
+  }
+ },
+ "f60d6b7d7c86": {
+  "label": "Hyundai Ioniq 5 2022",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    11,
+    12
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    21
+   ],
+   "tow": [
+    22
+   ]
+  }
+ },
+ "8c0248e00fff": {
+  "label": "Hyundai Ioniq 5 2017–2022",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    18
+   ],
+   "water": [
+    22
+   ],
+   "tow": [
+    23
+   ]
+  }
+ },
+ "8e7a0c3ede08": {
+  "label": "Hyundai Ioniq 5 N 2025",
+  "method": "headings",
+  "total": 28,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13,
+    14
+   ],
+   "fire": [
+    16
+   ],
+   "water": [
+    20
+   ],
+   "tow": [
+    21
+   ]
+  }
+ },
+ "13d800096779": {
+  "label": "Hyundai Ioniq 6 2026",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "disable": [
+    9,
+    10
+   ]
+  }
+ },
+ "beb180827941": {
+  "label": "Hyundai Ioniq 6 2023",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    11,
+    12
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    21
+   ],
+   "tow": [
+    22
+   ]
+  }
+ },
+ "c18e929a5540": {
+  "label": "Hyundai Ioniq 6 N 2026",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    9,
+    10
+   ]
+  }
+ },
+ "6dce70e1ce23": {
+  "label": "Hyundai Ioniq Hybrid 2017–2022",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "4e23fad18471": {
+  "label": "Hyundai Ioniq Plug-IN Hybrid 2017–2022",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "6e8dbe66d545": {
+  "label": "Hyundai Kona Electric 2026",
+  "method": "headings",
+  "total": 28,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13,
+    14
+   ],
+   "fire": [
+    16
+   ],
+   "water": [
+    20
+   ],
+   "tow": [
+    21
+   ]
+  }
+ },
+ "a300cffe2f99": {
+  "label": "Hyundai Kona Electric 2018",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "05023c69e097": {
+  "label": "Hyundai Nexo 2026",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    13,
+    14
+   ],
+   "disable": [
+    15,
+    16
+   ],
+   "cut": [
+    2,
+    3
+   ],
+   "battery": [
+    24,
+    25
+   ],
+   "water": [
+    35
+   ],
+   "tow": [
+    36
+   ]
+  }
+ },
+ "b558ff6bc5b4": {
+  "label": "Hyundai Nexo 2019",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    20
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "573525969e2e": {
+  "label": "Hyundai Palisade HEV 2026",
+  "method": "headings",
+  "total": 28,
+  "pages": {}
+ },
+ "2d06aa27f7db": {
+  "label": "Hyundai Santa FE Hybrid 2021",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "ced5696b8efe": {
+  "label": "Hyundai Santa FE Plug-IN Hybrid 2021",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "dc97b0b2459f": {
+  "label": "Hyundai Sonata Hybrid 2024",
+  "method": "headings",
+  "total": 28,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13,
+    14
+   ],
+   "fire": [
+    16
+   ],
+   "water": [
+    20
+   ],
+   "tow": [
+    21
+   ]
+  }
+ },
+ "b3a160681cc3": {
+  "label": "Hyundai Sonata Hybrid 2020",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "e4a3aea89415": {
+  "label": "Hyundai Sonata Hybrid 2016–2019",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "ff9d9b48fc9b": {
+  "label": "Hyundai Sonata Hybrid 2011–2015",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "0850b8f433a9": {
+  "label": "Hyundai Tucson Fuel Cell 2015–2017",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "0ed5157e835c": {
+  "label": "Hyundai Tucson Hybrid 2026",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    20
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "8009d4cdf743": {
+  "label": "Hyundai Tucson Hybrid 2022",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "80618904871d": {
+  "label": "Hyundai Tucson Plug-IN Hybrid 2025",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "a4bb1d4da8d6": {
+  "label": "Hyundai Tucson Plug-IN Hybrid 2022",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    15,
+    16
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "1ccfb8f87358": {
+  "label": "Hyundai Xcient Fuel Cell Truck 2023",
+  "method": "headings",
+  "total": 5,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "b71c5b2240ce": {
+  "label": "IC Bus ECE undefined-undefined PB10E 2021–2026",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "fire": [
+    25
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "64bccc0d59a5": {
+  "label": "IC Bus ECE undefined-undefined PB11E 2026–present",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    23,
+    24
+   ],
+   "fire": [
+    26
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "8f7bec6c33be": {
+  "label": "International Emv™ 2021–present",
+  "method": "headings",
+  "total": 23,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    13
+   ],
+   "battery": [
+    14
+   ],
+   "fire": [
+    15
+   ],
+   "water": [
+    16
+   ],
+   "tow": [
+    17
+   ]
+  }
+ },
+ "d24eec9b261d": {
+  "label": "Kalmar Ottawa OT2 EV 2025",
+  "method": "headings",
+  "total": 23,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6
+   ],
+   "cut": [
+    7
+   ],
+   "battery": [
+    8,
+    9
+   ],
+   "fire": [
+    6
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "581e04672f65": {
+  "label": "Karma GS-6 (PHEV) 2020–2022",
+  "method": "headings",
+  "total": 43,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "faf6b7fbaf81": {
+  "label": "Karma Revero 2025–2026",
+  "method": "headings",
+  "total": 43,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "5892078b44cf": {
+  "label": "Karma Revero GT (PHEV) 2020–2022",
+  "method": "headings",
+  "total": 43,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "301c5548c322": {
+  "label": "Karma Revero GTS (PHEV)GS-6 (PHEV) 2020–2022",
+  "method": "headings",
+  "total": 43,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "26ccb2d2b9f7": {
+  "label": "Kenworth K270E 2021–2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "b2625e08616d": {
+  "label": "Kenworth K370E 2021–2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "0d0b36a91c8d": {
+  "label": "Kenworth L770E 2024–2026",
+  "method": "headings",
+  "total": 16,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "d217e4919550": {
+  "label": "Kenworth Next Gen T680E (W/O E-Axle) 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "f17af10afdec": {
+  "label": "Kenworth T280E 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "4922097a9e34": {
+  "label": "Kenworth T380E 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "e9a636e63b3b": {
+  "label": "Kenworth T480E 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "f76fad291f81": {
+  "label": "Kenworth T680E (WITH E-Axle) 2022–2026",
+  "method": "headings",
+  "total": 18,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    14
+   ],
+   "tow": [
+    15
+   ]
+  }
+ },
+ "3a7a77c68288": {
+  "label": "Kenworth T880E 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "f18059467fce": {
+  "label": "Kia Carnival Hybrid 2026",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "6b8943d040c0": {
+  "label": "Kia EV3 2027",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "stabilize": [
+    8,
+    9
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    14,
+    15
+   ]
+  }
+ },
+ "79a85ae0db11": {
+  "label": "Kia EV6 2026",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "32c65a8c5308": {
+  "label": "Kia EV6 2022",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "15b2d039f264": {
+  "label": "Kia EV9 2026",
+  "method": "headings",
+  "total": 36,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "fire": [
+    25
+   ],
+   "water": [
+    29
+   ],
+   "tow": [
+    30
+   ]
+  }
+ },
+ "2e8d8137f84c": {
+  "label": "Kia Niro EV 2026",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "7db0a9fb1ab6": {
+  "label": "Kia Niro EV 2019–2022",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "023b5e5eb173": {
+  "label": "Kia Niro Hybrid 2027",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "cut": [
+    13,
+    14
+   ]
+  }
+ },
+ "29120b3b1fec": {
+  "label": "Kia Niro Hybrid 2026",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "0e8972aae694": {
+  "label": "Kia Niro Hybrid 2017–2022",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "21908507738f": {
+  "label": "Kia Niro Plug-IN Hybrid 2026",
+  "method": "headings",
+  "total": 36,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    28
+   ],
+   "tow": [
+    29
+   ]
+  }
+ },
+ "0941773a1d84": {
+  "label": "Kia Niro Plug-IN Hybrid 2018–2022",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    19,
+    20
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "62adc5a17394": {
+  "label": "Kia Optima Hybrid 2017–2020",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    20
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "1758e6ba11fb": {
+  "label": "Kia Optima Hybrid 2011–2016",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "1c3f25c9c10c": {
+  "label": "Kia Optima Plug-IN Hybrid 2017–2020",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "ee0ca41bc1c2": {
+  "label": "Kia Sorento Hybrid 2026",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "7f2cbf43030e": {
+  "label": "Kia Sorento Hybrid 2021",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    20
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "e8585170aa41": {
+  "label": "Kia Sorento Plug-IN Hybrid 2026",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "925c9df5d216": {
+  "label": "Kia Sorento Plug-IN Hybrid 2022",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "6a05dd0ae543": {
+  "label": "Kia Soul EV 2020",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    19
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    24
+   ]
+  }
+ },
+ "66a397026c87": {
+  "label": "Kia Soul EV 2015–2019",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "e7944e8f14d3": {
+  "label": "Kia Sportage Hybrid 2026",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "9a1a644395e6": {
+  "label": "Kia Sportage Hybrid 2023",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    16,
+    17
+   ],
+   "fire": [
+    20
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "f36f5f3e3c01": {
+  "label": "Kia Sportage Plug-IN Hybrid 2026",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    19,
+    20
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "74ae6668b6c8": {
+  "label": "Kia Telluride 2027",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "cut": [
+    13,
+    14
+   ]
+  }
+ },
+ "000bbd30e9a6": {
+  "label": "Lamborghini Revuelto",
+  "method": "headings",
+  "total": 68,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    19,
+    20
+   ],
+   "cut": [
+    26,
+    27
+   ],
+   "battery": [
+    34,
+    35
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    49
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "fb02fde28700": {
+  "label": "Lamborghini Temerario",
+  "method": "headings",
+  "total": 68,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    19,
+    20
+   ],
+   "cut": [
+    26,
+    27
+   ],
+   "battery": [
+    34,
+    35
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    49
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "e881dd8eb234": {
+  "label": "Lamborghini Urus SE",
+  "method": "headings",
+  "total": 68,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    19,
+    20
+   ],
+   "cut": [
+    26,
+    27
+   ],
+   "battery": [
+    34,
+    35
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    49
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "bd16511e673d": {
+  "label": "Land Rover Range Rover 2024",
+  "method": "headings",
+  "total": 55,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    14,
+    15
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "battery": [
+    33,
+    34
+   ],
+   "fire": [
+    42
+   ],
+   "water": [
+    45
+   ],
+   "tow": [
+    47
+   ]
+  }
+ },
+ "c502f2002c04": {
+  "label": "Land Rover Range Rover Sport 2024",
+  "method": "headings",
+  "total": 55,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    14,
+    15
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "battery": [
+    33,
+    34
+   ],
+   "fire": [
+    42
+   ],
+   "water": [
+    45
+   ],
+   "tow": [
+    47
+   ]
+  }
+ },
+ "3e07e0f8f743": {
+  "label": "Lexus CT200H 2011–2013",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "stabilize": [
+    34
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "1dbc03da9047": {
+  "label": "Lexus ES300H 2013–2015",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "stabilize": [
+    33
+   ],
+   "cut": [
+    20,
+    21
+   ],
+   "water": [
+    29
+   ],
+   "tow": [
+    30
+   ]
+  }
+ },
+ "9b066cd11346": {
+  "label": "Lexus GS450H 2013–2015",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "identify": [
+    17
+   ],
+   "stabilize": [
+    35
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    32
+   ]
+  }
+ },
+ "eb5db18c2aa9": {
+  "label": "Lexus GS450H 2007–2011",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "stabilize": [
+    29
+   ],
+   "cut": [
+    20,
+    21
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "4488609ede2c": {
+  "label": "Lexus HS250H 2010–2012",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    34
+   ],
+   "cut": [
+    20,
+    21
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "be94574af406": {
+  "label": "Lexus LS600HL 2008–2016",
+  "method": "headings",
+  "total": 42,
+  "pages": {
+   "identify": [
+    23
+   ],
+   "stabilize": [
+    42
+   ],
+   "cut": [
+    28,
+    29
+   ],
+   "water": [
+    38
+   ],
+   "tow": [
+    39
+   ]
+  }
+ },
+ "3d7515841250": {
+  "label": "Lexus LX700H 2025",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "ef292ea04c35": {
+  "label": "Lexus RX450H 2010–2015",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "stabilize": [
+    35
+   ],
+   "cut": [
+    21,
+    22
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    32
+   ]
+  }
+ },
+ "3dbea7f21ff1": {
+  "label": "Lincoln Corsair 2027",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    26
+   ],
+   "fire": [
+    27
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "e46d9283752d": {
+  "label": "Lincoln Corsair 2026",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "7e387c316e11": {
+  "label": "Lincoln Corsair 2020–2025",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "031926fdb0d2": {
+  "label": "Lincoln Nautilus 2027",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    36
+   ]
+  }
+ },
+ "ca888016d955": {
+  "label": "Lincoln Nautilus 2026",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "2c768f21bb95": {
+  "label": "Lincoln Nautilus 2024–2025",
+  "method": "headings",
+  "total": 25,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4,
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    18
+   ],
+   "fire": [
+    18
+   ],
+   "water": [
+    19
+   ],
+   "tow": [
+    20
+   ]
+  }
+ },
+ "55cccb2296e5": {
+  "label": "Lotus Evija 2024–2025",
+  "method": "headings",
+  "total": 36,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    12,
+    13
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "8929c9007162": {
+  "label": "Lucid Air 2022–2026",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    11,
+    12
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    25
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    19
+   ]
+  }
+ },
+ "f9c69e818152": {
+  "label": "Lucid Gravity 2025–2026",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    29
+   ],
+   "tow": [
+    30
+   ]
+  }
+ },
+ "f57b6e55b570": {
+  "label": "Mazda CX-50",
+  "method": "headings",
+  "total": 83,
+  "pages": {
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    32,
+    33
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "water": [
+    69
+   ],
+   "tow": [
+    70
+   ]
+  }
+ },
+ "a20b4b317402": {
+  "label": "Mazda CX-70 Mhev",
+  "method": "headings",
+  "total": 83,
+  "pages": {
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    32,
+    33
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "water": [
+    69
+   ],
+   "tow": [
+    70
+   ]
+  }
+ },
+ "2cc086bd31a4": {
+  "label": "Mazda CX-70 Phev",
+  "method": "headings",
+  "total": 83,
+  "pages": {
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    32,
+    33
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "water": [
+    69
+   ],
+   "tow": [
+    70
+   ]
+  }
+ },
+ "66dcff1622aa": {
+  "label": "Mazda CX-90 Mhev",
+  "method": "headings",
+  "total": 83,
+  "pages": {
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    32,
+    33
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "water": [
+    69
+   ],
+   "tow": [
+    70
+   ]
+  }
+ },
+ "b0f5f4692ff0": {
+  "label": "Mazda CX-90 Mhev",
+  "method": "headings",
+  "total": 87,
+  "pages": {
+   "stabilize": [
+    12,
+    13
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    45,
+    46
+   ],
+   "water": [
+    72
+   ],
+   "tow": [
+    73
+   ]
+  }
+ },
+ "a41f4d2e37e3": {
+  "label": "Mazda CX-90 Mhev 2ROW",
+  "method": "headings",
+  "total": 87,
+  "pages": {
+   "stabilize": [
+    12,
+    13
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    45,
+    46
+   ],
+   "water": [
+    72
+   ],
+   "tow": [
+    73
+   ]
+  }
+ },
+ "d65afd98d956": {
+  "label": "Mazda CX-90 Phev",
+  "method": "headings",
+  "total": 83,
+  "pages": {
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    32,
+    33
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "water": [
+    69
+   ],
+   "tow": [
+    70
+   ]
+  }
+ },
+ "6d8e5482ae8a": {
+  "label": "Mazda CX-90 Phev",
+  "method": "headings",
+  "total": 87,
+  "pages": {
+   "stabilize": [
+    12,
+    13
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    45,
+    46
+   ],
+   "water": [
+    72
+   ],
+   "tow": [
+    73
+   ]
+  }
+ },
+ "f78cecdd6d3f": {
+  "label": "Mazda CX-90 Phev 2ROW",
+  "method": "headings",
+  "total": 87,
+  "pages": {
+   "stabilize": [
+    12,
+    13
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    45,
+    46
+   ],
+   "water": [
+    72
+   ],
+   "tow": [
+    73
+   ]
+  }
+ },
+ "32d5b67cc59d": {
+  "label": "Mazda MX-30 EV",
+  "method": "headings",
+  "total": 83,
+  "pages": {
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    16,
+    17
+   ],
+   "cut": [
+    32,
+    33
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "water": [
+    69
+   ],
+   "tow": [
+    70
+   ]
+  }
+ },
+ "e4baf75b2751": {
+  "label": "McLaren Artura Coupe",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "85371e05acb9": {
+  "label": "McLaren Artura Spider",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "e4f0f72270e3": {
+  "label": "McLaren P1",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "e43d09d15c0a": {
+  "label": "McLaren Speedtail",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    23
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "d0602e2ee025": {
+  "label": "McNeilus Volterra ZFL 2025",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "battery": [
+    9
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "dd7f2b9a0618": {
+  "label": "McNeilus Volterra ZSL 2025",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "battery": [
+    9
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "df40bda5b53f": {
+  "label": "Mercedes-Benz Vans AMG C63 S Eperformance 2026",
+  "method": "headings",
+  "total": 165,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    24,
+    25
+   ],
+   "cut": [
+    55
+   ],
+   "battery": [
+    72,
+    73
+   ],
+   "fire": [
+    96
+   ],
+   "water": [
+    110
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "a9532cb9ee34": {
+  "label": "Mercedes-Benz Vans Esprinter 2024",
+  "method": "headings",
+  "total": 165,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    24,
+    25
+   ],
+   "cut": [
+    55
+   ],
+   "battery": [
+    72,
+    73
+   ],
+   "fire": [
+    96
+   ],
+   "water": [
+    110
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "68b45c0be730": {
+  "label": "Micro Bird G5E",
+  "method": "headings",
+  "total": 29,
+  "pages": {
+   "identify": [
+    7
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    21
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "c3f093d50a58": {
+  "label": "MINI Countryman SE 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "0ad75484a00e": {
+  "label": "Mitsubishi Eclipse Sportback 2027",
+  "method": "headings",
+  "total": 99,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    15,
+    16
+   ],
+   "disable": [
+    19,
+    20
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    42,
+    43
+   ],
+   "fire": [
+    44
+   ],
+   "water": [
+    47
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "304a40ed2f08": {
+  "label": "Mitsubishi Outlander 2026–present",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    12,
+    13
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    22
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "c6f1c21b8302": {
+  "label": "Mitsubishi Outlander Phev 2026–present",
+  "method": "headings",
+  "total": 50,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    24,
+    25
+   ],
+   "battery": [
+    28,
+    29
+   ],
+   "fire": [
+    30
+   ],
+   "water": [
+    35
+   ],
+   "tow": [
+    37
+   ]
+  }
+ },
+ "63ff9aa612f2": {
+  "label": "Mitsubishi Outlander Phev 2023–2025",
+  "method": "headings",
+  "total": 51,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    23,
+    24
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    34
+   ],
+   "tow": [
+    36
+   ]
+  }
+ },
+ "76357fcf6eef": {
+  "label": "Motiv Epic F-53 Electric 2020–2023",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "12264fbac93c": {
+  "label": "Motiv Epic F-59 Electric 2020–2023",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "db5dd6f00dab": {
+  "label": "Motiv Epic S Electric 2023–2024",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "f7504c4e3902": {
+  "label": "Motiv Epic SL Electric 2023–2024",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "fe06b44ee3af": {
+  "label": "Motiv EPIC4 2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "3e5a6e3429f2": {
+  "label": "Motiv S 2025–2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "d97bfb672fd0": {
+  "label": "Motiv SL 2025–2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "5ad92b1f0685": {
+  "label": "New Flyer Xcelsior Charge Fc™ 35 FT.",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "02fa892c02fe": {
+  "label": "New Flyer Xcelsior Charge Fc™ 40 FT.",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "1ceddb04827a": {
+  "label": "New Flyer Xcelsior Charge Fc™ 60 FT.",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "09af86abdc90": {
+  "label": "New Flyer Xcelsior Charge Ng™ 35 FT.",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    8
+   ]
+  }
+ },
+ "45daaaa25db1": {
+  "label": "New Flyer Xcelsior Charge Ng™ 40 FT.",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    8
+   ]
+  }
+ },
+ "fa4cd4dd563c": {
+  "label": "New Flyer XDE35 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "adf893d2bea3": {
+  "label": "New Flyer XDE40 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "718689bc3459": {
+  "label": "New Flyer XDE60 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "dcc39b3bd56e": {
+  "label": "New Flyer XE35 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    8
+   ]
+  }
+ },
+ "e5f46e392b41": {
+  "label": "New Flyer XE40 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    8
+   ]
+  }
+ },
+ "5cb0e22ef2c1": {
+  "label": "New Flyer XE60 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    8
+   ]
+  }
+ },
+ "500bbcd9ffcb": {
+  "label": "New Flyer XHE40 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "1b843340dc85": {
+  "label": "New Flyer XHE60 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    2
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    3
+   ],
+   "tow": [
+    7
+   ]
+  }
+ },
+ "e6191992cc41": {
+  "label": "Nikola TRE BEV (CLASS 8 COE 2-DOOR Truck-Tractor) 2022–2024",
+  "method": "headings",
+  "total": 24,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "c1c6f7af6324": {
+  "label": "Nikola TRE Fcev (CLASS 8 COE 2-DOOR Truck-Tractor) 2022",
+  "method": "headings",
+  "total": 27,
+  "pages": {
+   "identify": [
+    7
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10
+   ],
+   "cut": [
+    11
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    14
+   ],
+   "tow": [
+    15
+   ]
+  }
+ },
+ "b9740592e55a": {
+  "label": "Nikola TRE Fcev (CLASS 8 COE 2-DOOR Truck-Tractor) 2022–2025",
+  "method": "headings",
+  "total": 28,
+  "pages": {
+   "identify": [
+    7
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    11
+   ],
+   "cut": [
+    12
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    15
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "4244f128ee60": {
+  "label": "Nissan Ariya 2026",
+  "method": "headings",
+  "total": 102,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    18,
+    19
+   ],
+   "disable": [
+    22,
+    23
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    45
+   ],
+   "fire": [
+    46
+   ],
+   "water": [
+    48
+   ],
+   "tow": [
+    49
+   ]
+  }
+ },
+ "1a6a36497643": {
+  "label": "Nissan Leaf 2027",
+  "method": "headings",
+  "total": 97,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    16,
+    17
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    34,
+    35
+   ],
+   "battery": [
+    42
+   ],
+   "fire": [
+    43
+   ],
+   "water": [
+    45
+   ],
+   "tow": [
+    46
+   ]
+  }
+ },
+ "0f7794348dd1": {
+  "label": "Nissan Leaf 2022",
+  "method": "headings",
+  "total": 45,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "fire": [
+    15
+   ],
+   "water": [
+    29
+   ]
+  }
+ },
+ "7b75a76f8d04": {
+  "label": "Nissan Leaf 2021",
+  "method": "headings",
+  "total": 43,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "disable": [
+    18,
+    19
+   ],
+   "fire": [
+    15
+   ],
+   "water": [
+    29
+   ]
+  }
+ },
+ "be591beb2103": {
+  "label": "Nissan Rogue 2026",
+  "method": "headings",
+  "total": 52,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    10,
+    11
+   ],
+   "disable": [
+    13,
+    14
+   ],
+   "cut": [
+    23,
+    24
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    34
+   ],
+   "tow": [
+    36
+   ]
+  }
+ },
+ "8448d8d04908": {
+  "label": "Nova Bus Hybrid 2009–2026",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    4
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    5,
+    6
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "111d09b9b74b": {
+  "label": "Nova Bus Lfse+ 2022–2026",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5
+   ],
+   "cut": [
+    5
+   ],
+   "water": [
+    6
+   ],
+   "tow": [
+    6
+   ]
+  }
+ },
+ "2f42d93519ba": {
+  "label": "Ohmio Lift",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "f3d1ccd9d83f": {
+  "label": "Orange EV E-Triever 2024–present",
+  "method": "headings",
+  "total": 22,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7
+   ],
+   "cut": [
+    8,
+    9
+   ],
+   "battery": [
+    10,
+    11
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    15
+   ],
+   "tow": [
+    16
+   ]
+  }
+ },
+ "69a06abdc1d6": {
+  "label": "Orange EV E-Triever 2021",
+  "method": "headings",
+  "total": 25,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    12,
+    13
+   ],
+   "battery": [
+    14,
+    15
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    19
+   ],
+   "tow": [
+    21
+   ]
+  }
+ },
+ "d7c0e57f3e57": {
+  "label": "Orange EV Husk-E 2023–present",
+  "method": "headings",
+  "total": 24,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    12,
+    13
+   ],
+   "fire": [
+    15
+   ],
+   "water": [
+    17
+   ],
+   "tow": [
+    18
+   ]
+  }
+ },
+ "b722fa2ae035": {
+  "label": "Oshkosh Next Generation Delivery Vehicle 2025",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    9
+   ],
+   "battery": [
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "2c522c6ce252": {
+  "label": "Peterbilt 220EV 2021–2026",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    12
+   ],
+   "fire": [
+    13
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "28370f97f25b": {
+  "label": "Peterbilt 520EV 2024–2026",
+  "method": "headings",
+  "total": 16,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "a9df58ed3a0e": {
+  "label": "Peterbilt 536EV 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "b172dfbb5ee7": {
+  "label": "Peterbilt 537EV 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "01167a407edb": {
+  "label": "Peterbilt 548EV 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "5346858c0ad3": {
+  "label": "Peterbilt 567EV 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "c24b73de7f41": {
+  "label": "Peterbilt 579EV (WITH E-Axle) 2022–2026",
+  "method": "headings",
+  "total": 18,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9
+   ],
+   "cut": [
+    10,
+    11
+   ],
+   "battery": [
+    13
+   ],
+   "fire": [
+    14
+   ],
+   "water": [
+    14
+   ],
+   "tow": [
+    15
+   ]
+  }
+ },
+ "ba9097a278d6": {
+  "label": "Peterbilt New 579EV (W/O E-Axle) 2025–2026",
+  "method": "headings",
+  "total": 14,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "169430a5aa37": {
+  "label": "Pierce Pierce Volterra 2025",
+  "method": "headings",
+  "total": 16,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    5,
+    6
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "cut": [
+    9,
+    10
+   ],
+   "battery": [
+    11
+   ],
+   "fire": [
+    12
+   ],
+   "water": [
+    13
+   ],
+   "tow": [
+    14
+   ]
+  }
+ },
+ "1cd4e4a543de": {
+  "label": "Pininfarina Battista 2022–2025",
+  "method": "headings",
+  "total": 26,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    16
+   ],
+   "fire": [
+    17
+   ],
+   "water": [
+    18
+   ],
+   "tow": [
+    19
+   ]
+  }
+ },
+ "3c916f3fde55": {
+  "label": "Porsche 911 T-Hybrid 2025",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "0bfdfd9aeb61": {
+  "label": "Porsche Cayenne Coupe Ehybrid (PHEV) 2023",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "8c48686957e1": {
+  "label": "Porsche Cayenne Ehybrid (PHEV) 2023",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "64faae8c4555": {
+  "label": "Porsche Cayenne Electric (BEV) 2026",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "63d1159d1f3b": {
+  "label": "Porsche Macan Electric 2024",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "fe727f3c7557": {
+  "label": "Porsche Panamera Ehybrid (PHEV) 2024",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "0b78eb989d0a": {
+  "label": "Porsche Taycan 2024",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "774a82bcb6f2": {
+  "label": "Porsche Taycan Cross/sport Turismo 2024",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "fcd4eb0e12c8": {
+  "label": "Porsche Taycan Cross/sport Turismo 2021",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "8b9b3e31cb65": {
+  "label": "Rimac Nevera R 2026",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4,
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    26
+   ]
+  }
+ },
+ "e6154c35126e": {
+  "label": "Rivian Commercial Van",
+  "method": "headings",
+  "total": 11,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3,
+    4
+   ],
+   "disable": [
+    5,
+    6
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    8
+   ],
+   "tow": [
+    9
+   ]
+  }
+ },
+ "c3235d1994d2": {
+  "label": "Rivian Electric Delivery Van",
+  "method": "headings",
+  "total": 11,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3,
+    4
+   ],
+   "disable": [
+    5,
+    6
+   ],
+   "fire": [
+    7
+   ],
+   "water": [
+    8
+   ],
+   "tow": [
+    9
+   ]
+  }
+ },
+ "3c9cb5015ffd": {
+  "label": "Rivian R1S",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5,
+    6
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "b5a30b546976": {
+  "label": "Rivian R1T",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5,
+    6
+   ],
+   "fire": [
+    10
+   ],
+   "water": [
+    11
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "8f1ed1be43ec": {
+  "label": "Rivian R2",
+  "method": "headings",
+  "total": 17,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4,
+    5
+   ],
+   "disable": [
+    7,
+    8
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    13
+   ]
+  }
+ },
+ "cd9b150e026e": {
+  "label": "Rizon E16L",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "24732bc3e98b": {
+  "label": "Rizon E16M",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "c76792118521": {
+  "label": "Rizon E18LX",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "11142db85d77": {
+  "label": "Rizon E18MX",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    16
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "c00acadf6832": {
+  "label": "Rolls-Royce Spectre 2026",
+  "method": "headings",
+  "total": 101,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    3
+   ]
+  }
+ },
+ "5fc2ce4d1dab": {
+  "label": "SEA Electric Hino 195 EV",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5
+   ],
+   "cut": [
+    6,
+    7
+   ],
+   "battery": [
+    8
+   ],
+   "fire": [
+    9
+   ],
+   "water": [
+    9
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "6694863fb0c6": {
+  "label": "SEA Electric Hino M5 EV",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5
+   ],
+   "cut": [
+    6,
+    7
+   ],
+   "battery": [
+    8
+   ],
+   "fire": [
+    9
+   ],
+   "water": [
+    9
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "fbac65713da1": {
+  "label": "SEA Electric SEA 5E",
+  "method": "headings",
+  "total": 12,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    4
+   ],
+   "disable": [
+    5
+   ],
+   "cut": [
+    6,
+    7
+   ],
+   "battery": [
+    8
+   ],
+   "fire": [
+    9
+   ],
+   "water": [
+    9
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "cc4cb8b460de": {
+  "label": "Slate SUV 2027",
+  "method": "headings",
+  "total": 68,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    11,
+    12
+   ],
+   "disable": [
+    17,
+    18
+   ],
+   "cut": [
+    45,
+    46
+   ],
+   "fire": [
+    53
+   ],
+   "water": [
+    55
+   ],
+   "tow": [
+    56
+   ]
+  }
+ },
+ "ab93243548bf": {
+  "label": "Slate Truck 2027",
+  "method": "headings",
+  "total": 68,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    11,
+    12
+   ],
+   "disable": [
+    17,
+    18
+   ],
+   "cut": [
+    45,
+    46
+   ],
+   "fire": [
+    53
+   ],
+   "water": [
+    55
+   ],
+   "tow": [
+    56
+   ]
+  }
+ },
+ "606c5fd180e5": {
+  "label": "Subaru Crosstrek Hybrid (HEV) 2020",
+  "method": "headings",
+  "total": 75,
+  "pages": {
+   "stabilize": [
+    42,
+    43
+   ],
+   "cut": [
+    2,
+    3
+   ],
+   "water": [
+    63
+   ],
+   "tow": [
+    66
+   ]
+  }
+ },
+ "0c1d18d2727b": {
+  "label": "Subaru Crosstrek Hybrid (HEV) 2019",
+  "method": "headings",
+  "total": 72,
+  "pages": {
+   "stabilize": [
+    40,
+    41
+   ],
+   "cut": [
+    2,
+    3
+   ],
+   "water": [
+    61
+   ],
+   "tow": [
+    63
+   ]
+  }
+ },
+ "12fdc243f1eb": {
+  "label": "Subaru Crosstrek Hybrid (HEV) 2014–2015",
+  "method": "headings",
+  "total": 63,
+  "pages": {
+   "stabilize": [
+    30,
+    31
+   ],
+   "cut": [
+    2,
+    3
+   ],
+   "water": [
+    51
+   ],
+   "tow": [
+    53
+   ]
+  }
+ },
+ "9cc8fd04d5ec": {
+  "label": "Subaru Crosstrek Hybrid (HEV)",
+  "method": "headings",
+  "total": 58,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    25,
+    26
+   ],
+   "battery": [
+    35,
+    36
+   ],
+   "fire": [
+    46
+   ],
+   "water": [
+    48
+   ],
+   "tow": [
+    49
+   ]
+  }
+ },
+ "f0ed6dd7368a": {
+  "label": "Subaru Crosstrek Hybrid (HEV)",
+  "method": "headings",
+  "total": 63,
+  "pages": {
+   "stabilize": [
+    30,
+    31
+   ],
+   "cut": [
+    2,
+    3
+   ],
+   "water": [
+    51
+   ],
+   "tow": [
+    53
+   ]
+  }
+ },
+ "4457280984a5": {
+  "label": "Subaru Forester Hybrid (HEV)",
+  "method": "headings",
+  "total": 58,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    25,
+    26
+   ],
+   "battery": [
+    35,
+    36
+   ],
+   "fire": [
+    46
+   ],
+   "water": [
+    48
+   ],
+   "tow": [
+    49
+   ]
+  }
+ },
+ "65acffde9b74": {
+  "label": "Subaru Solterra",
+  "method": "headings",
+  "total": 109,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    19,
+    20
+   ],
+   "water": [
+    85
+   ],
+   "tow": [
+    86
+   ]
+  }
+ },
+ "f59d6ea7fdef": {
+  "label": "Subaru Trailseeker 2026–2027",
+  "method": "headings",
+  "total": 109,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    19,
+    20
+   ],
+   "water": [
+    85
+   ],
+   "tow": [
+    86
+   ]
+  }
+ },
+ "77a6d83f6de1": {
+  "label": "Subaru Uncharted 2026–2027",
+  "method": "headings",
+  "total": 109,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    19,
+    20
+   ],
+   "water": [
+    85
+   ],
+   "tow": [
+    86
+   ]
+  }
+ },
+ "001f35e9c736": {
+  "label": "Tesla Cybercab 2026",
+  "method": "headings",
+  "total": 40,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    19,
+    20
+   ],
+   "battery": [
+    27,
+    28
+   ],
+   "fire": [
+    31
+   ],
+   "water": [
+    33
+   ],
+   "tow": [
+    34
+   ]
+  }
+ },
+ "8ed7e35c242f": {
+  "label": "Tesla Cybertruck 2023",
+  "method": "headings",
+  "total": 36,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    25,
+    26
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    32
+   ]
+  }
+ },
+ "c692bd8b28bf": {
+  "label": "Tesla Model 3 2024",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    24,
+    25
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "3374243244cd": {
+  "label": "Tesla Model 3 2020–2024",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "29ebea7ef8ee": {
+  "label": "Tesla Model S 2021",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "water": [
+    28
+   ],
+   "tow": [
+    29
+   ]
+  }
+ },
+ "cc91df494962": {
+  "label": "Tesla Model S 2016",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "0e41bfa28698": {
+  "label": "Tesla Model X 2016",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    25,
+    26
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    32
+   ]
+  }
+ },
+ "1650c3ce8c97": {
+  "label": "Tesla Model Y 2025",
+  "method": "headings",
+  "total": 35,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    24,
+    25
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    30
+   ],
+   "tow": [
+    31
+   ]
+  }
+ },
+ "ee1c30ab016f": {
+  "label": "Tesla Model Y 2020–2024",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "stabilize": [
+    7,
+    8
+   ],
+   "disable": [
+    9,
+    10
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "water": [
+    27
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "83cc243defb3": {
+  "label": "Tesla Semi 2026",
+  "method": "headings",
+  "total": 37,
+  "pages": {
+   "identify": [
+    4
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    17,
+    18
+   ],
+   "battery": [
+    25,
+    26
+   ],
+   "fire": [
+    29
+   ],
+   "water": [
+    31
+   ],
+   "tow": [
+    32
+   ]
+  }
+ },
+ "a19b8e35a73b": {
+  "label": "Thomas Built Buses Saf-T-Liner Jouley 2020",
+  "method": "headings",
+  "total": 11,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6
+   ],
+   "cut": [
+    7
+   ],
+   "battery": [
+    8
+   ],
+   "water": [
+    9
+   ],
+   "tow": [
+    10
+   ]
+  }
+ },
+ "f17fe846006c": {
+  "label": "Tico Pro-Spotter 2026",
+  "method": "headings",
+  "total": 32,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    20,
+    21
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    25
+   ]
+  }
+ },
+ "bb65e01bc813": {
+  "label": "Tico Pro-Spotter 2023–2025",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    8
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    18,
+    19
+   ],
+   "fire": [
+    21
+   ],
+   "water": [
+    22
+   ],
+   "tow": [
+    23
+   ]
+  }
+ },
+ "048e67c2d2c9": {
+  "label": "Toyota Avalon Hybrid 2015–2019",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "stabilize": [
+    34
+   ],
+   "cut": [
+    20,
+    21
+   ],
+   "water": [
+    29
+   ],
+   "tow": [
+    30
+   ]
+  }
+ },
+ "2fac99642ed0": {
+  "label": "Toyota Lexus-undefined Toyota General",
+  "method": "headings",
+  "total": 180,
+  "pages": {
+   "identify": [
+    9
+   ],
+   "stabilize": [
+    27,
+    28
+   ],
+   "water": [
+    143
+   ],
+   "tow": [
+    144
+   ]
+  }
+ },
+ "e4936d7bdee2": {
+  "label": "Toyota Prius 2025",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "b614d8bfd95f": {
+  "label": "Toyota Prius Plug-IN Hybrid 2025",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "7a8c8c21b3f6": {
+  "label": "Van CON Ford E-450 Motive Electric 20 Passenger 2025",
+  "method": "headings",
+  "total": 15,
+  "pages": {
+   "stabilize": [
+    5
+   ],
+   "disable": [
+    6,
+    7
+   ],
+   "cut": [
+    8
+   ],
+   "battery": [
+    9,
+    10
+   ],
+   "fire": [
+    11
+   ],
+   "water": [
+    12
+   ],
+   "tow": [
+    12
+   ]
+  }
+ },
+ "879dce550aeb": {
+  "label": "Van Hool CX45E 2020–2025",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "03387cc09e41": {
+  "label": "Van Hool TDX25E 2020–2025",
+  "method": "headings",
+  "total": 31,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    13,
+    14
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "fire": [
+    23
+   ],
+   "water": [
+    25
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "b6b59496d65b": {
+  "label": "VinFast VF8 EV",
+  "method": "headings",
+  "total": 30,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    8,
+    9
+   ],
+   "disable": [
+    10,
+    11
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    25
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    27
+   ]
+  }
+ },
+ "10696bc6ecec": {
+  "label": "VinFast VF9 EV",
+  "method": "headings",
+  "total": 33,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    15,
+    16
+   ],
+   "battery": [
+    24,
+    25
+   ],
+   "fire": [
+    28
+   ],
+   "water": [
+    29
+   ],
+   "tow": [
+    30
+   ]
+  }
+ },
+ "91cd844a50f4": {
+  "label": "Volkswagen E-Golf EV",
+  "method": "headings",
+  "total": 86,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "stabilize": [
+    16
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    4,
+    5
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "23e171b6e10c": {
+  "label": "Volkswagen ID.4",
+  "method": "headings",
+  "total": 86,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "stabilize": [
+    16
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    4,
+    5
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "bce365045cd0": {
+  "label": "Volkswagen Id.buzz",
+  "method": "headings",
+  "total": 86,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "stabilize": [
+    16
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    4,
+    5
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "c22c6a6b27b1": {
+  "label": "Volkswagen Id.buzz AD 1.0",
+  "method": "headings",
+  "total": 86,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "stabilize": [
+    16
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    4,
+    5
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "1d8530c4be11": {
+  "label": "Volkswagen Jetta Hybrid",
+  "method": "headings",
+  "total": 86,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "stabilize": [
+    16
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    4,
+    5
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "623d81e05cc7": {
+  "label": "Volkswagen Touareg Hybrid",
+  "method": "headings",
+  "total": 86,
+  "pages": {
+   "identify": [
+    11
+   ],
+   "stabilize": [
+    16
+   ],
+   "disable": [
+    20,
+    21
+   ],
+   "cut": [
+    35,
+    36
+   ],
+   "battery": [
+    4,
+    5
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "c58603fda20d": {
+  "label": "Volvo Cars EC40 2025",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "f1e309c0161f": {
+  "label": "Volvo Cars EX30 2024",
+  "method": "headings",
+  "total": 38,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "868bfa5e0b84": {
+  "label": "Volvo Cars EX40 2025",
+  "method": "headings",
+  "total": 41,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    4
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "d31cb438f910": {
+  "label": "Volvo Cars EX90 2025",
+  "method": "headings",
+  "total": 34,
+  "pages": {
+   "identify": [
+    6
+   ],
+   "stabilize": [
+    11,
+    12
+   ],
+   "disable": [
+    14,
+    15
+   ],
+   "cut": [
+    18,
+    19
+   ],
+   "battery": [
+    22,
+    23
+   ],
+   "fire": [
+    26
+   ],
+   "water": [
+    28
+   ],
+   "tow": [
+    29
+   ]
+  }
+ },
+ "78575cefeb8f": {
+  "label": "Volvo Cars S60 2018",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "fd32f3528d3c": {
+  "label": "Volvo Cars S90 2018",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "9dcf131766d4": {
+  "label": "Volvo Cars V60 2018",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "698ed7a6228c": {
+  "label": "Volvo Cars V90 2018",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "a3d3930d433a": {
+  "label": "Volvo Cars XC40 2018",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "48bde5acbfb6": {
+  "label": "Volvo Cars XC60 2017",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "1e44c1090883": {
+  "label": "Volvo Cars XC90 2015",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    3
+   ],
+   "stabilize": [
+    3
+   ],
+   "disable": [
+    3
+   ],
+   "cut": [
+    22,
+    23
+   ],
+   "battery": [
+    4
+   ],
+   "fire": [
+    5
+   ],
+   "water": [
+    5
+   ],
+   "tow": [
+    5
+   ]
+  }
+ },
+ "15e9a797003a": {
+  "label": "Windrose R500",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "ceb8442abd3b": {
+  "label": "Windrose R700",
+  "method": "headings",
+  "total": 4,
+  "pages": {
+   "identify": [
+    2
+   ],
+   "stabilize": [
+    2
+   ],
+   "disable": [
+    2
+   ],
+   "cut": [
+    3
+   ],
+   "battery": [
+    3
+   ],
+   "fire": [
+    4
+   ],
+   "water": [
+    4
+   ],
+   "tow": [
+    4
+   ]
+  }
+ },
+ "740e31abc3d6": {
+  "label": "Zeekr RT 2025–present",
+  "method": "headings",
+  "total": 26,
+  "pages": {
+   "stabilize": [
+    6,
+    7
+   ],
+   "disable": [
+    8,
+    9
+   ],
+   "cut": [
+    11,
+    12
+   ],
+   "battery": [
+    17,
+    18
+   ],
+   "water": [
+    20
+   ],
+   "tow": [
+    21
+   ]
+  }
+ },
+ "4a12dae8e951": {
+  "label": "Zoox Sedan 2027",
+  "method": "headings",
+  "total": 39,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    16,
+    17
+   ],
+   "battery": [
+    21,
+    22
+   ],
+   "fire": [
+    24
+   ],
+   "water": [
+    26
+   ],
+   "tow": [
+    28
+   ]
+  }
+ },
+ "011eeb4f1b76": {
+  "label": "Zoox Sedan 2026",
+  "method": "headings",
+  "total": 37,
+  "pages": {
+   "identify": [
+    5
+   ],
+   "stabilize": [
+    9,
+    10
+   ],
+   "disable": [
+    11,
+    12
+   ],
+   "cut": [
+    14,
+    15
+   ],
+   "battery": [
+    19,
+    20
+   ],
+   "fire": [
+    22
+   ],
+   "water": [
+    24
+   ],
+   "tow": [
+    26
+   ]
+  }
+ }
+}

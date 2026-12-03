@@ -1,0 +1,11 @@
+Guides sorted: 352 (352 by ISO headings, 0 by Gemini)
+Left over (no standard headings, or failed): 181
+  stabilize: 343
+  disable: 326
+  cut: 333
+  fire: 304
+  water: 343
+  battery: 317
+  tow: 340
+  identify: 311
+Guides with fewer than 4 tabs found: 6

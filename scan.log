@@ -1,0 +1,359 @@
+
+> sections:free
+> node --experimental-strip-types sections-scan.mjs --free
+
+Using the published list on Supabase (992 entries, version 20261203-1607).
+533 full guides to sort into sections.
+  Acura MDX 2017–2020: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.15-16 · battery p.21-22 · fire p.23 · water p.25 · tow p.26
+  Acura NSX 2017–2022: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.15-16 · battery p.19-20 · fire p.21 · water p.22 · tow p.23
+  Acura RLX 2014–2020: headings · identify p.4 · stabilize p.12-13 · disable p.15-16 · cut p.18-19 · battery p.21-22 · fire p.23 · water p.25 · tow p.26
+  Acura ZDX 2024: headings · identify p.4 · stabilize p.7-8 · disable p.9-10 · cut p.13-14 · battery p.16 · fire p.17 · water p.18 · tow p.19
+  Audi A3 Sportback E-Tron 2026: headings · identify p.9 · stabilize p.19 · disable p.20-21 · cut p.40-41 · battery p.52-53 · fire p.67 · water p.4 · tow p.4
+  Battle Motors LET2 2022–2026: headings · identify p.5 · stabilize p.7-8 · disable p.7-8 · cut p.9-10 · battery p.11 · fire p.12 · water p.13 · tow p.13
+  Bentley Bentayga Hybrid SUV: headings · identify p.8 · stabilize p.13-14 · disable p.16-17 · cut p.21-22 · battery p.27-28 · fire p.36 · water p.39 · tow p.41
+  Blue Bird Bbcv Vision Electric 2026: headings · stabilize p.8 · disable p.9 · cut p.10 · battery p.11 · fire p.12 · water p.13 · tow p.14
+  Blue Bird Bbcv Vision Electric 2019–2024: headings · stabilize p.8 · disable p.9-10 · cut p.12 · battery p.13 · fire p.14 · water p.15 · tow p.16
+  Blue Bird T3RE ALL American Electric 2019–2024: headings · stabilize p.8 · disable p.9-10 · cut p.12 · battery p.13 · fire p.14 · water p.15 · tow p.16
+  Blue Bird T3RE ALL American Electric 2019–2025: headings · stabilize p.8 · disable p.9-10 · cut p.12 · battery p.13 · fire p.14 · water p.15 · tow p.16
+  BMW 5 Series 2026: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.4 · battery p.4 · fire p.5 · water p.5 · tow p.3
+  Bollinger B4 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9 · fire p.10 · water p.11 · tow p.11
+  BrightDrop Zevo 400 2022–2024: headings · identify p.6 · stabilize p.7-8 · disable p.10-11 · cut p.12-13 · battery p.15 · fire p.15 · water p.16 · tow p.16
+50/533
+  Cadillac Celestiq 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Cadillac Escalade IQ 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.11 · fire p.11 · water p.12 · tow p.12
+  Cadillac Lyriq 2023–present: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Cadillac Optiq 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Cadillac Vistiq 2026: headings · identify p.4 · stabilize p.5 · disable p.6 · cut p.7-8 · battery p.12 · fire p.12 · water p.13 · tow p.13
+  Chevrolet Blazer EV 2024: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Chevrolet Bolt 2027: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.11 · fire p.12 · water p.12 · tow p.13
+60/533
+  Chevrolet Bolt EUV 2022–2023: headings · identify p.3 · stabilize p.4 · disable p.5-6 · cut p.8-9 · battery p.11 · fire p.12 · water p.12 · tow p.13
+  Chevrolet Bolt EV 2022–2023: headings · identify p.3 · stabilize p.4 · disable p.5-6 · cut p.7-8 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Chevrolet Brightdrop 400 2025–2026: headings · identify p.5 · stabilize p.6-7 · disable p.8-9 · cut p.10-11 · battery p.12 · fire p.13 · water p.13 · tow p.14
+  Chevrolet Corvette E-Ray (convertible) 2024: headings · identify p.5 · stabilize p.6 · disable p.7-8 · cut p.9-10 · battery p.11 · fire p.11 · water p.12 · tow p.12
+  Chevrolet Equinox EV: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Chevrolet Silverado EV 2024: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.11 · fire p.11 · water p.12 · tow p.12
+80/533
+90/533
+  E-ONE Vector 2023: headings · identify p.7 · stabilize p.7 · disable p.8-9 · cut p.10-11 · battery p.13 · fire p.14 · water p.15 · tow p.16
+  Endera Extended Range-Charge Port ON L/s OF Grill 2023–present: headings · stabilize p.2 · disable p.3 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Endera Motiv Drive-Charge Port Behind Left Rear Tires 2026: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9-10 · fire p.12 · water p.13 · tow p.12
+  Endera Motiv Drive-Charge Port Behind Left Rear Tires 2023–present: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9-10 · fire p.12 · water p.13 · tow p.12
+  Endera Standard Range-Charge Port ON R/s OF Grill 2024–present: headings · identify p.3 · stabilize p.5-6 · disable p.7-8 · cut p.13 · battery p.14-15 · fire p.16 · water p.18 · tow p.19
+  Ferrari 296 GTB 2022–2026: headings · identify p.4 · stabilize p.4-5 · disable p.6 · cut p.7-8 · battery p.10-11 · fire p.12 · water p.12 · tow p.13
+  Ferrari 296 GTS 2023–2026: headings · identify p.4 · stabilize p.4-5 · disable p.6 · cut p.7-8 · battery p.10 · fire p.11 · water p.11 · tow p.12
+  Ferrari 296 Speciale 2026: headings · stabilize p.4-5 · disable p.6 · cut p.7-8 · battery p.9-10 · water p.11 · tow p.11
+100/533
+  Ferrari F80 2026: headings · stabilize p.4 · disable p.5 · cut p.6-7 · battery p.8-9 · water p.10 · tow p.10
+  Fisker Ocean Electric 2022: headings · identify p.9 · stabilize p.21-22 · disable p.29-30 · cut p.35-36 · battery p.47-48 · fire p.49 · water p.51
+110/533
+  Ford E-Transit 2026–2027: headings · identify p.4 · stabilize p.7-8 · disable p.14-15 · cut p.27-28 · battery p.37 · fire p.38 · water p.42 · tow p.45
+  Ford E-Transit 2022–2025: headings · identify p.4 · stabilize p.7-8 · disable p.14-15 · cut p.27-28 · battery p.36 · fire p.37 · water p.41 · tow p.42
+  Ford Escape (PHEV) 2026: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.18-19 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Ford Escape (PHEV) 2020–2025: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.18-19 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Ford Escape Hybrid 2026: headings · identify p.4 · stabilize p.8-9 · disable p.11-12 · cut p.17-18 · battery p.27 · fire p.28 · water p.32 · tow p.33
+  Ford Escape Hybrid 2020–2025: headings · identify p.4 · stabilize p.8-9 · disable p.11-12 · cut p.17-18 · battery p.27 · fire p.28 · water p.32 · tow p.33
+120/533
+  Ford Explorer HEV 2026–2027: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.19-20 · battery p.29 · fire p.30 · water p.34 · tow p.37
+  Ford Explorer HEV 2025: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.19-20 · battery p.29 · fire p.30 · water p.34 · tow p.35
+130/533
+  Ford F-150 Hybrid (powerboost) 2026–2027: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.17-18 · battery p.28 · fire p.29 · water p.33 · tow p.36
+  Ford F-150 Hybrid (powerboost) 2025: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.17-18 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Ford F-150 Hybrid (powerboost) 2021–2024: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.19-20 · battery p.30 · fire p.31 · water p.35 · tow p.36
+  Ford F-150 Lightning 2026: headings · identify p.4 · stabilize p.7-8 · disable p.11-12 · cut p.22-23 · battery p.31 · fire p.32 · water p.36 · tow p.37
+  Ford F-150 Lightning 2025: headings · identify p.4 · stabilize p.7-8 · disable p.11-12 · cut p.22-23 · battery p.31 · fire p.32 · water p.36 · tow p.37
+  Ford F-150 Lightning 2022–2024: headings · identify p.4 · stabilize p.7-8 · disable p.11-12 · cut p.22-23 · battery p.31 · fire p.32 · water p.36 · tow p.37
+140/533
+150/533
+  Ford Maverick 2026–2027: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.16-17 · battery p.26 · fire p.27 · water p.31 · tow p.34
+  Ford Maverick 2022–2025: headings · identify p.4 · stabilize p.8-9 · disable p.11-12 · cut p.17-18 · battery p.27 · fire p.28 · water p.32 · tow p.33
+  Ford Mustang Mach-E 2026: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.18-19 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Ford Mustang Mach-E 2025: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.18-19 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Ford Mustang Mach-E 2021–2024: headings · identify p.4 · stabilize p.8-9 · disable p.11-12 · cut p.19-20 · battery p.29 · fire p.30 · water p.34 · tow p.35
+  Freightliner Custom Chassis MT50E 2021: headings · identify p.4 · stabilize p.4 · disable p.5 · cut p.6 · battery p.7-8 · water p.9 · tow p.10
+  Freightliner Ecascadia 2023: headings · identify p.5 · stabilize p.6 · disable p.7 · cut p.8-9 · battery p.8-9 · fire p.7 · water p.10 · tow p.11
+  Freightliner EM2 2024: headings · identify p.5 · stabilize p.6 · disable p.7 · cut p.8-9 · battery p.8-9 · fire p.7 · water p.10 · tow p.11
+  Genesis Electrified G80 2023: headings · identify p.3 · stabilize p.5 · disable p.7-8 · cut p.6 · battery p.14-15 · fire p.17 · water p.21 · tow p.22
+160/533
+  Genesis Electrified GV70 2027: headings · nothing found
+  Genesis Electrified GV70 2023: headings · identify p.3 · stabilize p.5 · disable p.7-8 · cut p.6 · battery p.14-15 · fire p.17 · water p.21 · tow p.22
+  Genesis GV60 2026: headings · nothing found
+  Genesis GV60 2023: headings · identify p.3 · stabilize p.5 · disable p.7-8 · cut p.6 · battery p.14-15 · fire p.17 · water p.21 · tow p.22
+  Genesis GV60 Magma 2027: headings · cut p.2-3
+170/533
+  GMC Hummer EV Pickup 2022: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.10 · water p.11 · tow p.11
+  GMC Hummer EV SUV 2024: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.11 · fire p.11 · water p.12 · tow p.12
+  GMC Sierra EV 2024: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8-9 · battery p.10 · fire p.10 · water p.11 · tow p.11
+180/533
+  GreenPower Beast 2021–2026: headings · identify p.2 · stabilize p.3 · disable p.4-5 · cut p.6-7 · battery p.8 · fire p.9 · water p.10 · tow p.10
+  GreenPower EV Star 2019–2026: headings · identify p.2 · stabilize p.3 · disable p.4-5 · cut p.6-7 · battery p.9 · fire p.10 · water p.11 · tow p.11
+  Honda Accord Hybrid 2023–2026: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.15-16 · battery p.19-20 · fire p.21 · water p.22 · tow p.23
+  Honda Accord Hybrid 2018–2022: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.15-16 · battery p.20-21 · fire p.22 · water p.23 · tow p.24
+190/533
+  Honda Civic Hybrid 2025–2027: headings · identify p.4 · stabilize p.10-11 · disable p.14-15 · cut p.17-18 · battery p.21-22 · fire p.23 · water p.24 · tow p.25
+  Honda Clarity Electric 2017–2019: headings · identify p.4 · stabilize p.10-11 · disable p.13-14 · cut p.16-17 · battery p.21-22 · fire p.23 · water p.24 · tow p.25
+  Honda Clarity Fuel Cell 2017–2021: headings · identify p.4 · stabilize p.10-11 · disable p.13-14 · cut p.16-17 · battery p.21-22 · fire p.23 · water p.25 · tow p.26
+  Honda Clarity Plug-IN Hybrid 2018–2021: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.15-16 · battery p.20-21 · fire p.22 · water p.23 · tow p.24
+  Honda CR-V Efcev 2025–2026: headings · identify p.4 · stabilize p.9-10 · disable p.13-14 · cut p.16-17 · battery p.20-21 · fire p.22 · water p.23 · tow p.24
+  Honda CR-V Hybrid 2023–2027: headings · identify p.4 · stabilize p.10-11 · disable p.13-14 · cut p.16-17 · battery p.20-21 · fire p.22 · water p.26 · tow p.27
+  Honda CR-V Hybrid 2020–2022: headings · identify p.4 · stabilize p.10-11 · disable p.13-14 · cut p.16-17 · battery p.22-23 · fire p.24 · water p.27 · tow p.28
+  Honda Prelude 2026–2027: headings · identify p.3 · stabilize p.6-7 · disable p.8 · cut p.9-10 · battery p.13 · fire p.14 · water p.16 · tow p.17
+200/533
+  Honda Prologue 2024–2026: headings · identify p.4 · stabilize p.7-8 · disable p.9-10 · cut p.13-14 · battery p.16 · fire p.17 · water p.18 · tow p.19
+  Hyundai Elantra Hybrid 2024: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.10-11 · battery p.13-14 · fire p.16 · water p.20 · tow p.21
+  Hyundai Elantra Hybrid 2021: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.18 · water p.22 · tow p.23
+  Hyundai Ioniq 5 2022: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.11-12 · battery p.14-15 · fire p.17 · water p.21 · tow p.22
+  Hyundai Ioniq 5 2017–2022: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.18 · water p.22 · tow p.23
+  Hyundai Ioniq 5 N 2025: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.10-11 · battery p.13-14 · fire p.16 · water p.20 · tow p.21
+  Hyundai Ioniq 6 2026: headings · disable p.9-10
+  Hyundai Ioniq 6 2023: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.11-12 · battery p.14-15 · fire p.17 · water p.21 · tow p.22
+  Hyundai Ioniq 6 N 2026: headings · identify p.5 · stabilize p.7 · disable p.9-10
+210/533
+  Hyundai Ioniq Hybrid 2017–2022: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Ioniq Plug-IN Hybrid 2017–2022: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Kona Electric 2026: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.10-11 · battery p.13-14 · fire p.16 · water p.20 · tow p.21
+  Hyundai Kona Electric 2018: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.19 · water p.23 · tow p.24
+  Hyundai Nexo 2026: headings · identify p.5 · stabilize p.13-14 · disable p.15-16 · cut p.2-3 · battery p.24-25 · water p.35 · tow p.36
+  Hyundai Nexo 2019: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.14-15 · battery p.17-18 · fire p.20 · water p.24 · tow p.25
+  Hyundai Palisade HEV 2026: headings · nothing found
+  Hyundai Santa FE Hybrid 2021: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Santa FE Plug-IN Hybrid 2021: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+220/533
+  Hyundai Sonata Hybrid 2024: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.10-11 · battery p.13-14 · fire p.16 · water p.20 · tow p.21
+  Hyundai Sonata Hybrid 2020: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Sonata Hybrid 2016–2019: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Sonata Hybrid 2011–2015: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Tucson Fuel Cell 2015–2017: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Tucson Hybrid 2026: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.20 · water p.24 · tow p.25
+  Hyundai Tucson Hybrid 2022: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Tucson Plug-IN Hybrid 2025: headings · identify p.3 · stabilize p.8 · disable p.9-10 · cut p.14-15 · battery p.17-18 · fire p.21 · water p.25 · tow p.26
+  Hyundai Tucson Plug-IN Hybrid 2022: headings · identify p.3 · stabilize p.6 · disable p.7-8 · cut p.12-13 · battery p.15-16 · fire p.19 · water p.23 · tow p.24
+  Hyundai Xcient Fuel Cell Truck 2023: headings · identify p.2 · stabilize p.2 · disable p.3 · fire p.4 · water p.4 · tow p.4
+230/533
+  IC Bus ECE undefined-undefined PB10E 2021–2026: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.16-17 · battery p.22-23 · fire p.25 · water p.26 · tow p.27
+  IC Bus ECE undefined-undefined PB11E 2026–present: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.17-18 · battery p.23-24 · fire p.26 · water p.27 · tow p.28
+  International Emv™ 2021–present: headings · identify p.4 · stabilize p.7-8 · disable p.9-10 · cut p.13 · battery p.14 · fire p.15 · water p.16 · tow p.17
+  Kalmar Ottawa OT2 EV 2025: headings · identify p.5 · stabilize p.5 · disable p.6 · cut p.7 · battery p.8-9 · fire p.6 · water p.12 · tow p.13
+240/533
+  Karma GS-6 (PHEV) 2020–2022: headings · identify p.4 · stabilize p.5-6 · disable p.7-8 · cut p.16-17 · battery p.21-22 · fire p.28 · water p.30 · tow p.31
+  Karma Revero 2025–2026: headings · identify p.4 · stabilize p.5-6 · disable p.7-8 · cut p.16-17 · battery p.21-22 · fire p.28 · water p.30 · tow p.31
+  Kenworth K270E 2021–2026: headings · identify p.4 · stabilize p.6-7 · disable p.8 · cut p.9-10 · battery p.12 · fire p.13 · water p.13 · tow p.14
+  Kenworth L770E 2024–2026: headings · identify p.4 · stabilize p.6-7 · disable p.8 · cut p.9-10 · battery p.11 · fire p.12 · water p.12 · tow p.13
+  Kenworth Next Gen T680E (W/O E-Axle) 2025–2026: headings · identify p.4 · stabilize p.8-9 · disable p.8-9 · cut p.10 · battery p.11 · fire p.12 · water p.12 · tow p.13
+  Kenworth T280E 2025–2026: headings · identify p.4 · stabilize p.7-8 · disable p.7-8 · cut p.9-10 · battery p.11 · fire p.12 · water p.12 · tow p.13
+250/533
+  Kenworth T680E (WITH E-Axle) 2022–2026: headings · identify p.4 · stabilize p.7-8 · disable p.9 · cut p.10-11 · battery p.13 · fire p.14 · water p.14 · tow p.15
+  Kia Carnival Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.9-10 · cut p.15-16 · battery p.18-19 · fire p.22 · water p.26 · tow p.27
+  Kia EV3 2027: headings · stabilize p.8-9 · cut p.12-13 · battery p.14-15
+  Kia EV6 2026: headings · identify p.5 · stabilize p.5-6 · disable p.11-12 · cut p.19-20 · battery p.22-23 · fire p.24 · water p.27 · tow p.28
+  Kia EV6 2022: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.17-18 · fire p.21 · water p.25 · tow p.26
+  Kia EV9 2026: headings · identify p.5 · stabilize p.5-6 · disable p.11-12 · cut p.19-20 · battery p.22-23 · fire p.25 · water p.29 · tow p.30
+  Kia Niro EV 2026: headings · identify p.5 · stabilize p.5-6 · disable p.11-12 · cut p.17-18 · battery p.20-21 · fire p.22 · water p.26 · tow p.27
+260/533
+  Kia Niro EV 2019–2022: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.19 · water p.23 · tow p.24
+  Kia Niro Hybrid 2027: headings · cut p.13-14
+  Kia Niro Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.9-10 · cut p.15-16 · battery p.18-19 · fire p.22 · water p.26 · tow p.27
+  Kia Niro Hybrid 2017–2022: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.19 · water p.23 · tow p.24
+  Kia Niro Plug-IN Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.11-12 · cut p.17-18 · battery p.20-21 · fire p.24 · water p.28 · tow p.29
+  Kia Niro Plug-IN Hybrid 2018–2022: headings · identify p.3 · stabilize p.8 · disable p.9-10 · cut p.16-17 · battery p.19-20 · fire p.22 · water p.26 · tow p.27
+  Kia Optima Hybrid 2017–2020: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.14-15 · battery p.17-18 · fire p.20 · water p.24 · tow p.25
+  Kia Optima Hybrid 2011–2016: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.15-16 · battery p.18-19 · fire p.21 · water p.25 · tow p.26
+  Kia Optima Plug-IN Hybrid 2017–2020: headings · identify p.3 · stabilize p.8 · disable p.9-10 · cut p.15-16 · battery p.18-19 · fire p.21 · water p.25 · tow p.26
+  Kia Sorento Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.9-10 · cut p.14-15 · battery p.17-18 · fire p.21 · water p.25 · tow p.26
+270/533
+  Kia Sorento Hybrid 2021: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.20 · water p.24 · tow p.25
+  Kia Sorento Plug-IN Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.10-11 · cut p.15-16 · battery p.18-19 · fire p.22 · water p.26 · tow p.27
+  Kia Sorento Plug-IN Hybrid 2022: headings · identify p.3 · stabilize p.8 · disable p.9-10 · cut p.14-15 · battery p.17-18 · fire p.21 · water p.25 · tow p.26
+  Kia Soul EV 2020: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.19 · water p.23 · tow p.24
+  Kia Soul EV 2015–2019: headings · identify p.3 · stabilize p.8 · disable p.9-10 · cut p.15-16 · battery p.18-19 · fire p.21 · water p.25 · tow p.26
+  Kia Sportage Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.9-10 · cut p.15-16 · battery p.18-19 · fire p.22 · water p.26 · tow p.27
+  Kia Sportage Hybrid 2023: headings · identify p.3 · stabilize p.7 · disable p.8-9 · cut p.13-14 · battery p.16-17 · fire p.20 · water p.24 · tow p.25
+  Kia Sportage Plug-IN Hybrid 2026: headings · identify p.5 · stabilize p.5-6 · disable p.10-11 · cut p.16-17 · battery p.19-20 · fire p.23 · water p.27 · tow p.28
+  Kia Telluride 2027: headings · cut p.13-14
+  Lamborghini Revuelto: headings · identify p.3 · stabilize p.3 · disable p.19-20 · cut p.26-27 · battery p.34-35 · fire p.4 · water p.49 · tow p.4
+280/533
+  Lamborghini Urus SE: headings · identify p.3 · stabilize p.3 · disable p.19-20 · cut p.26-27 · battery p.34-35 · fire p.4 · water p.49 · tow p.4
+  Land Rover Range Rover 2024: headings · identify p.9 · stabilize p.14-15 · disable p.18-19 · cut p.21-22 · battery p.33-34 · fire p.42 · water p.45 · tow p.47
+  Lexus CT200H 2011–2013: headings · stabilize p.34 · cut p.21-22 · water p.30 · tow p.31
+  Lexus ES300H 2013–2015: headings · stabilize p.33 · cut p.20-21 · water p.29 · tow p.30
+  Lexus GS450H 2013–2015: headings · identify p.17 · stabilize p.35 · cut p.22-23 · water p.31 · tow p.32
+  Lexus GS450H 2007–2011: headings · stabilize p.29 · cut p.20-21 · water p.26 · tow p.27
+  Lexus HS250H 2010–2012: headings · identify p.5 · stabilize p.34 · cut p.20-21 · water p.30 · tow p.31
+  Lexus LS600HL 2008–2016: headings · identify p.23 · stabilize p.42 · cut p.28-29 · water p.38 · tow p.39
+290/533
+  Lexus LX700H 2025: headings · identify p.2 · stabilize p.2 · disable p.3 · cut p.3 · battery p.4 · fire p.4 · water p.4 · tow p.4
+  Lexus RX450H 2010–2015: headings · stabilize p.35 · cut p.21-22 · water p.31 · tow p.32
+  Lincoln Corsair 2027: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.16-17 · battery p.26 · fire p.27 · water p.31 · tow p.34
+  Lincoln Corsair 2026: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.18-19 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Lincoln Corsair 2020–2025: headings · identify p.4 · stabilize p.9-10 · disable p.12-13 · cut p.18-19 · battery p.28 · fire p.29 · water p.33 · tow p.34
+300/533
+  Lincoln Nautilus 2027: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.19-20 · battery p.28 · fire p.29 · water p.33 · tow p.36
+  Lincoln Nautilus 2026: headings · identify p.4 · stabilize p.7-8 · disable p.10-11 · cut p.19-20 · battery p.28 · fire p.29 · water p.33 · tow p.34
+  Lincoln Nautilus 2024–2025: headings · identify p.3 · stabilize p.4-5 · disable p.6-7 · cut p.16-17 · battery p.18 · fire p.18 · water p.19 · tow p.20
+  Lotus Evija 2024–2025: headings · identify p.8 · stabilize p.12-13 · disable p.14-15 · cut p.16-17 · battery p.20-21 · fire p.22 · water p.24 · tow p.26
+  Lucid Air 2022–2026: headings · identify p.4 · stabilize p.6-7 · disable p.8-9 · cut p.11-12 · battery p.21-22 · fire p.25 · water p.30 · tow p.19
+310/533
+  Lucid Gravity 2025–2026: headings · identify p.4 · stabilize p.5-6 · disable p.7-8 · cut p.9-10 · battery p.9-10 · fire p.24 · water p.29 · tow p.30
+  Mazda CX-50: headings · stabilize p.10-11 · disable p.16-17 · cut p.32-33 · battery p.42-43 · water p.69 · tow p.70
+  Mazda CX-90 Mhev: headings · stabilize p.12-13 · disable p.18-19 · cut p.35-36 · battery p.45-46 · water p.72 · tow p.73
+  McLaren Artura Coupe: headings · identify p.5 · stabilize p.9 · disable p.11-12 · cut p.10 · battery p.18-19 · fire p.21 · water p.23 · tow p.25
+  McNeilus Volterra ZFL 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · battery p.9 · fire p.10 · water p.11 · tow p.12
+330/533
+  McNeilus Volterra ZSL 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · battery p.9 · fire p.10 · water p.11 · tow p.12
+  Mercedes-Benz Vans AMG C63 S Eperformance 2026: headings · identify p.8 · stabilize p.24-25 · cut p.55 · battery p.72-73 · fire p.96 · water p.110 · tow p.27
+  Mercedes-Benz Vans Esprinter 2024: headings · identify p.8 · stabilize p.24-25 · cut p.55 · battery p.72-73 · fire p.96 · water p.110 · tow p.27
+  Micro Bird G5E: headings · identify p.7 · stabilize p.10-11 · disable p.12-13 · cut p.21 · battery p.22-23 · fire p.24 · water p.25 · tow p.26
+340/533
+  Mitsubishi Eclipse Sportback 2027: headings · identify p.5 · stabilize p.15-16 · disable p.19-20 · cut p.19-20 · battery p.42-43 · fire p.44 · water p.47 · tow p.4
+  Mitsubishi Outlander 2026–present: headings · identify p.5 · stabilize p.9-10 · disable p.12-13 · cut p.18-19 · battery p.22 · fire p.23 · water p.24 · tow p.25
+  Mitsubishi Outlander Phev 2026–present: headings · identify p.5 · stabilize p.10-11 · disable p.13-14 · cut p.24-25 · battery p.28-29 · fire p.30 · water p.35 · tow p.37
+  Mitsubishi Outlander Phev 2023–2025: headings · identify p.5 · stabilize p.10-11 · disable p.13-14 · cut p.23-24 · battery p.27-28 · fire p.29 · water p.34 · tow p.36
+  Motiv Epic F-53 Electric 2020–2023: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9-10 · fire p.12 · water p.13 · tow p.12
+  Motiv Epic S Electric 2023–2024: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9-10 · fire p.12 · water p.13 · tow p.12
+350/533
+  Motiv S 2025–2026: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9-10 · fire p.12 · water p.13 · tow p.12
+  New Flyer Xcelsior Charge Fc™ 35 FT.: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.7
+  New Flyer Xcelsior Charge Fc™ 60 FT.: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.7
+  New Flyer Xcelsior Charge Ng™ 35 FT.: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.8
+360/533
+  New Flyer XDE35 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.7
+  New Flyer XDE60 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.7
+  New Flyer XE35 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.8
+  New Flyer XE60 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.8
+  New Flyer XHE40 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.7
+  New Flyer XHE60 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.2 · battery p.3 · fire p.7 · water p.3 · tow p.7
+  Nikola TRE BEV (CLASS 8 COE 2-DOOR Truck-Tractor) 2022–2024: headings · identify p.4 · stabilize p.5-6 · disable p.7 · cut p.8 · battery p.9 · fire p.10 · water p.11 · tow p.12
+370/533
+  Nikola TRE Fcev (CLASS 8 COE 2-DOOR Truck-Tractor) 2022: headings · identify p.7 · stabilize p.8-9 · disable p.10 · cut p.11 · battery p.12 · fire p.13 · water p.14 · tow p.15
+  Nikola TRE Fcev (CLASS 8 COE 2-DOOR Truck-Tractor) 2022–2025: headings · identify p.7 · stabilize p.9-10 · disable p.11 · cut p.12 · battery p.13 · fire p.14 · water p.15 · tow p.16
+  Nissan Ariya 2026: headings · identify p.5 · stabilize p.18-19 · disable p.22-23 · cut p.35-36 · battery p.45 · fire p.46 · water p.48 · tow p.49
+  Nissan Leaf 2027: headings · identify p.4 · stabilize p.16-17 · disable p.20-21 · cut p.34-35 · battery p.42 · fire p.43 · water p.45 · tow p.46
+380/533
+  Nissan Leaf 2022: headings · identify p.11 · disable p.18-19 · fire p.15 · water p.29
+  Nissan Leaf 2021: headings · identify p.11 · disable p.18-19 · fire p.15 · water p.29
+390/533
+400/533
+  Nissan Rogue 2026: headings · identify p.5 · stabilize p.10-11 · disable p.13-14 · cut p.23-24 · battery p.27-28 · fire p.29 · water p.34 · tow p.36
+  Nova Bus Hybrid 2009–2026: headings · identify p.4 · stabilize p.4 · disable p.4 · cut p.4 · battery p.5-6 · water p.5 · tow p.5
+  Nova Bus Lfse+ 2022–2026: headings · identify p.5 · stabilize p.5 · cut p.5 · water p.6 · tow p.6
+  Ohmio Lift: headings · identify p.4 · stabilize p.6-7 · disable p.8 · cut p.9 · battery p.10 · fire p.11 · water p.12 · tow p.13
+410/533
+  Orange EV E-Triever 2024–present: headings · identify p.4 · stabilize p.5-6 · disable p.7 · cut p.8-9 · battery p.10-11 · fire p.13 · water p.15 · tow p.16
+  Orange EV E-Triever 2021: headings · identify p.6 · stabilize p.8-9 · disable p.10-11 · cut p.12-13 · battery p.14-15 · fire p.17 · water p.19 · tow p.21
+  Orange EV Husk-E 2023–present: headings · identify p.5 · stabilize p.6-7 · disable p.8-9 · cut p.10-11 · battery p.12-13 · fire p.15 · water p.17 · tow p.18
+  Oshkosh Next Generation Delivery Vehicle 2025: headings · identify p.4 · stabilize p.5 · disable p.6-7 · cut p.9 · battery p.10 · fire p.11 · water p.13 · tow p.14
+  Pierce Pierce Volterra 2025: headings · identify p.4 · stabilize p.5-6 · disable p.7-8 · cut p.9-10 · battery p.11 · fire p.12 · water p.13 · tow p.14
+  Pininfarina Battista 2022–2025: headings · identify p.5 · stabilize p.6-7 · disable p.8-9 · cut p.14-15 · battery p.16 · fire p.17 · water p.18 · tow p.19
+  Porsche 911 T-Hybrid 2025: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+430/533
+  Porsche Cayenne Coupe Ehybrid (PHEV) 2023: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Porsche Cayenne Ehybrid (PHEV) 2023: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Porsche Cayenne Electric (BEV) 2026: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Porsche Macan Electric 2024: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Porsche Panamera Ehybrid (PHEV) 2024: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+440/533
+  Porsche Taycan 2024: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Porsche Taycan Cross/sport Turismo 2024: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Porsche Taycan Cross/sport Turismo 2021: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+  Rimac Nevera R 2026: headings · identify p.3 · stabilize p.4-5 · disable p.6-7 · cut p.13-14 · battery p.20-21 · fire p.24 · water p.25 · tow p.26
+  Rivian Commercial Van: headings · identify p.3 · stabilize p.3-4 · disable p.5-6 · fire p.7 · water p.8 · tow p.9
+  Rivian R1S: headings · identify p.3 · stabilize p.4 · disable p.5-6 · fire p.10 · water p.11 · tow p.12
+  Rivian R1T: headings · identify p.3 · stabilize p.4 · disable p.5-6 · fire p.10 · water p.11 · tow p.12
+  Rivian R2: headings · identify p.3 · stabilize p.4-5 · disable p.7-8 · fire p.11 · water p.12 · tow p.13
+  Rizon E16L: headings · identify p.6 · stabilize p.8-9 · disable p.10-11 · cut p.16 · battery p.17-18 · fire p.22 · water p.24 · tow p.25
+460/533
+  SEA Electric Hino 195 EV: headings · identify p.3 · stabilize p.4 · disable p.5 · cut p.6-7 · battery p.8 · fire p.9 · water p.9 · tow p.10
+  Slate SUV 2027: headings · identify p.6 · stabilize p.11-12 · disable p.17-18 · cut p.45-46 · fire p.53 · water p.55 · tow p.56
+  Subaru Crosstrek Hybrid (HEV) 2020: headings · stabilize p.42-43 · cut p.2-3 · water p.63 · tow p.66
+  Subaru Crosstrek Hybrid (HEV) 2019: headings · stabilize p.40-41 · cut p.2-3 · water p.61 · tow p.63
+  Subaru Crosstrek Hybrid (HEV) 2014–2015: headings · stabilize p.30-31 · cut p.2-3 · water p.51 · tow p.53
+470/533
+  Subaru Crosstrek Hybrid (HEV): headings · identify p.5 · stabilize p.9-10 · disable p.14-15 · cut p.25-26 · battery p.35-36 · fire p.46 · water p.48 · tow p.49
+  Subaru Crosstrek Hybrid (HEV): headings · stabilize p.30-31 · cut p.2-3 · water p.51 · tow p.53
+  Subaru Solterra: headings · identify p.8 · stabilize p.19-20 · water p.85 · tow p.86
+  Subaru Trailseeker 2026–2027: headings · identify p.8 · stabilize p.19-20 · water p.85 · tow p.86
+  Subaru Uncharted 2026–2027: headings · identify p.8 · stabilize p.19-20 · water p.85 · tow p.86
+  Tesla Cybercab 2026: headings · identify p.4 · stabilize p.7-8 · disable p.9-10 · cut p.19-20 · battery p.27-28 · fire p.31 · water p.33 · tow p.34
+  Tesla Cybertruck 2023: headings · identify p.5 · stabilize p.8-9 · disable p.10-11 · cut p.17-18 · battery p.25-26 · fire p.29 · water p.31 · tow p.32
+  Tesla Model 3 2024: headings · identify p.4 · stabilize p.7-8 · disable p.9-10 · cut p.17-18 · battery p.24-25 · fire p.28 · water p.30 · tow p.31
+  Tesla Model 3 2020–2024: headings · stabilize p.7-8 · disable p.9-10 · cut p.15-16 · battery p.22-23 · water p.27 · tow p.28
+480/533
+  Tesla Model S 2021: headings · stabilize p.7-8 · disable p.9-10 · cut p.14-15 · battery p.22-23 · water p.28 · tow p.29
+  Tesla Model S 2016: headings · stabilize p.7-8 · disable p.9-10 · cut p.14-15 · battery p.21-22 · water p.27 · tow p.28
+  Tesla Model X 2016: headings · stabilize p.7-8 · disable p.9-10 · cut p.14-15 · battery p.25-26 · water p.31 · tow p.32
+  Tesla Model Y 2025: headings · identify p.4 · stabilize p.7-8 · disable p.9-10 · cut p.17-18 · battery p.24-25 · fire p.28 · water p.30 · tow p.31
+  Tesla Model Y 2020–2024: headings · stabilize p.7-8 · disable p.9-10 · cut p.14-15 · battery p.21-22 · water p.27 · tow p.28
+  Tesla Semi 2026: headings · identify p.4 · stabilize p.8-9 · disable p.6-7 · cut p.17-18 · battery p.25-26 · fire p.29 · water p.31 · tow p.32
+490/533
+  Thomas Built Buses Saf-T-Liner Jouley 2020: headings · identify p.5 · stabilize p.5 · disable p.6 · cut p.7 · battery p.8 · water p.9 · tow p.10
+  Tico Pro-Spotter 2026: headings · identify p.8 · stabilize p.9-10 · disable p.11-12 · cut p.15-16 · battery p.20-21 · fire p.23 · water p.24 · tow p.25
+  Tico Pro-Spotter 2023–2025: headings · identify p.8 · stabilize p.9-10 · disable p.11-12 · cut p.13-14 · battery p.18-19 · fire p.21 · water p.22 · tow p.23
+  Toyota Avalon Hybrid 2015–2019: headings · stabilize p.34 · cut p.20-21 · water p.29 · tow p.30
+  Toyota Lexus-undefined Toyota General: headings · identify p.9 · stabilize p.27-28 · water p.143 · tow p.144
+  Toyota Prius 2025: headings · identify p.2 · stabilize p.2 · disable p.3 · cut p.3 · battery p.4 · fire p.4 · water p.4 · tow p.4
+  Van CON Ford E-450 Motive Electric 20 Passenger 2025: headings · stabilize p.5 · disable p.6-7 · cut p.8 · battery p.9-10 · fire p.11 · water p.12 · tow p.12
+500/533
+  Van Hool CX45E 2020–2025: headings · identify p.3 · stabilize p.6-7 · disable p.8-9 · cut p.13-14 · battery p.17-18 · fire p.23 · water p.25 · tow p.27
+  Van Hool TDX25E 2020–2025: headings · identify p.3 · stabilize p.6-7 · disable p.8-9 · cut p.13-14 · battery p.17-18 · fire p.23 · water p.25 · tow p.27
+  VinFast VF8 EV: headings · identify p.6 · stabilize p.8-9 · disable p.10-11 · cut p.14-15 · battery p.21-22 · fire p.25 · water p.26 · tow p.27
+  VinFast VF9 EV: headings · identify p.6 · stabilize p.9-10 · disable p.11-12 · cut p.15-16 · battery p.24-25 · fire p.28 · water p.29 · tow p.30
+  Volkswagen E-Golf EV: headings · identify p.11 · stabilize p.16 · disable p.20-21 · cut p.35-36 · battery p.4-5 · fire p.4 · water p.4 · tow p.4
+  Volvo Cars EC40 2025: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.4 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars EX30 2024: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.4 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars EX40 2025: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.4 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars EX90 2025: headings · identify p.6 · stabilize p.11-12 · disable p.14-15 · cut p.18-19 · battery p.22-23 · fire p.26 · water p.28 · tow p.29
+  Volvo Cars S60 2018: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars S90 2018: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars V60 2018: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars V90 2018: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+520/533
+  Volvo Cars XC40 2018: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars XC60 2017: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Volvo Cars XC90 2015: headings · identify p.3 · stabilize p.3 · disable p.3 · cut p.22-23 · battery p.4 · fire p.5 · water p.5 · tow p.5
+  Windrose R500: headings · identify p.2 · stabilize p.2 · disable p.2 · cut p.3 · battery p.3 · fire p.4 · water p.4 · tow p.4
+530/533
+  Zeekr RT 2025–present: headings · stabilize p.6-7 · disable p.8-9 · cut p.11-12 · battery p.17-18 · water p.20 · tow p.21
+  Zoox Sedan 2027: headings · identify p.5 · stabilize p.9-10 · disable p.11-12 · cut p.16-17 · battery p.21-22 · fire p.24 · water p.26 · tow p.28
+  Zoox Sedan 2026: headings · identify p.5 · stabilize p.9-10 · disable p.11-12 · cut p.14-15 · battery p.19-20 · fire p.22 · water p.24 · tow p.26
+
+Sorted 352 guides: 352 by ISO headings, 0 by Gemini.
+  Stabilize: 343
+  Disable: 326
+  Cut (access): 333
+  Fire: 304
+  Water: 343
+  Battery: 317
+  Tow: 340
+  ID check: 311
+Next: open out\sections-review.html, drop wrong pages, Save approvals, move sections-approved.json into out\, npm run publish:extras.
+Failed (181):
+  Acura ILX 2013–2014: no standard ISO headings (left for Gemini or by hand)
+  Alfa Romeo Tonale 2023–2024: no standard ISO headings (left for Gemini or by hand)
+  Aston Martin Valhalla 2026: no standard ISO headings (left for Gemini or by hand)
+  Autocar E-Actt 2022: no standard ISO headings (left for Gemini or by hand)
+  Autocar E-Actt: no standard ISO headings (left for Gemini or by hand)
+  Autocar E-Actt: no standard ISO headings (left for Gemini or by hand)
+  Azure Balance: no standard ISO headings (left for Gemini or by hand)
+  Azure Transit Connect Van EV: no standard ISO headings (left for Gemini or by hand)
+  Buick Lacrosse 2012–2016: no standard ISO headings (left for Gemini or by hand)
+  Buick Regal 2012–2016: no standard ISO headings (left for Gemini or by hand)
+  Cadillac ELR 2014–2016: no standard ISO headings (left for Gemini or by hand)
+  Cadillac Escalade 2008–2013: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Equinox Fuel Cell 2007–2008: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Malibu 2007–2009: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Malibu ECO 2013–2015: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Silverado 2009–2013: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Silverado 2004–2007: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Spark EV 2014–2016: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Tahoe 2009–2013: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Tahoe 2008–2013: no standard ISO headings (left for Gemini or by hand)
+  Chevrolet Volt 2011–2015: no standard ISO headings (left for Gemini or by hand)
+  Chrysler Aspen 2009: no standard ISO headings (left for Gemini or by hand)
+  Chrysler Pacifica 2022–2026: no standard ISO headings (left for Gemini or by hand)
+  Chrysler Pacifica 2017–2018: no standard ISO headings (left for Gemini or by hand)
+  Chrysler Pacifica 2017–2021: no standard ISO headings (left for Gemini or by hand)
+  Chrysler Pacifica 2017–2021: no standard ISO headings (left for Gemini or by hand)
+  Dodge Charger Daytona 2 Door 2024–2026: no standard ISO headings (left for Gemini or by hand)
+  Dodge Charger Daytona 4 Door 2025–2026: no standard ISO headings (left for Gemini or by hand)
+  Dodge Durango 2024: no standard ISO headings (left for Gemini or by hand)
+  Dodge Durango 2009: no standard ISO headings (left for Gemini or by hand)
