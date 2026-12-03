@@ -14,7 +14,7 @@ import { C, S } from '../theme';
 
 /** Same tabs on every vehicle, in on-scene order (ISO 17840-3 sections behind them). Notes / Sheets aren't in the bar. */
 export type TabKey = 'Stabilize' | 'Disable' | 'Cut' | 'Fire' | 'Water' | 'Contacts' | 'Battery' | 'Tow' | 'Notes' | 'Sheets';
-export const SCENE_TABS = ['Stabilize', 'Disable', 'Cut', 'Fire', 'Water', 'Contacts', 'Battery', 'Tow'] as const;
+export const SCENE_TABS = ['Cut', 'Stabilize', 'Disable', 'Fire', 'Water', 'Contacts', 'Battery', 'Tow'] as const;
 const TAB_ICON: Record<TabKey, IconName> = {
   Stabilize: 'chock', Disable: 'power', Cut: 'cut', Fire: 'fire', Water: 'water', Contacts: 'phone', Battery: 'batt', Tow: 'truck', Notes: 'doc', Sheets: 'book',
 };

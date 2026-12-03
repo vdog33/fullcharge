@@ -15,7 +15,7 @@ import { downloadGuides, getGuide, guideOnPhone, loadPacks, subscribe } from '..
 import { logView } from '../src/lib/history';
 import { C, S } from '../src/theme';
 
-const TABS = vehicleTabs(SCENE_TABS); // Stabilize · Disable · Cut · Fire · Water · Contacts · Battery · Tow
+const TABS = vehicleTabs(SCENE_TABS); // Cut · Stabilize · Disable · Fire · Water · Contacts · Battery · Tow
 
 /** Page for any NHTSA vehicle — the cut sheets themselves, plus the shared on-scene tools. */
 export default function GuidePage() {
@@ -25,7 +25,7 @@ export default function GuidePage() {
   const [, force] = useReducer((x) => x + 1, 0);
   const [dl, setDl] = useState<{ done: number; total: number } | null>(null);
   const [dlMsg, setDlMsg] = useState('');
-  const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet; tabs stay in on-scene order
+  const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet (Cut = first tab)
   useEffect(() => { loadPacks().then(force); return subscribe(force); }, []);
   const guides = keys.split(',').filter(Boolean).map(getGuide).filter((g): g is NonNullable<typeof g> => !!g)
     .sort((a, b) => Number(b.docType === 'rescue_sheet') - Number(a.docType === 'rescue_sheet') || (b.yearFrom ?? 0) - (a.yearFrom ?? 0));

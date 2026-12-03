@@ -13,13 +13,13 @@ import { getIdHistory, logView, updateIdAttempt } from '../../src/lib/history';
 import { sendFeedback } from '../../src/lib/identify';
 import { C, S } from '../../src/theme';
 
-const TABS = vehicleTabs(SCENE_TABS); // Stabilize · Disable · Cut · Fire · Water · Contacts · Battery · Tow
+const TABS = vehicleTabs(SCENE_TABS); // Cut · Stabilize · Disable · Fire · Water · Contacts · Battery · Tow
 
 export default function VehicleScreen() {
   const { id, idAt } = useLocalSearchParams<{ id: string; idAt?: string }>();
   const r = useRouter();
   const v = getVehicle(id);
-  const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet; tabs stay in on-scene order
+  const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet (Cut = first tab)
   const { height: winH } = useWindowDimensions();
   const pageH = Math.round(winH * 0.62);
   useEffect(() => { if (v) logView('vehicle', v.id); }, [v?.id]);
