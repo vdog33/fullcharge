@@ -7,12 +7,13 @@ export type VinDb = {
   version: string;
   models: string[];                       // "Make|Model"
   elec: string[];                         // electrification labels ("BEV (Battery Electric Vehicle)")
+  fuel?: string[];                        // fuel type labels ("Gasoline", "Compressed Natural Gas (CNG)") — files built since Dec 2026
   wmi: Record<string, [schema: number, from: number, to: number | null][]>;
-  // schema id → [keys, modelIdx | -1, elecIdx | -1]
-  schemas: Record<string, [string, number, number][]>;
+  // schema id → [keys, modelIdx | -1, elecIdx | -1, fuelIdx?, 1 = primary | 2 = secondary]
+  schemas: Record<string, [string, number, number, number?, number?][]>;
 };
 
-export type OfflineDecode = { make: string; models: string[]; electrification?: string; year: number | null };
+export type OfflineDecode = { make: string; models: string[]; electrification?: string; fuelPrimary?: string; fuelSecondary?: string; year: number | null };
 
 /** NHTSA pattern keys → regex over the VIN descriptor "chars 4–8|chars 10–17". "*" = any one character. */
 const cache = new Map<string, RegExp>();
@@ -43,24 +44,27 @@ export function decodeOffline(db: VinDb, vin: string, year: number | null): Offl
   if (!rows) return null;
   const d = descriptor(v);
   const live = rows.filter(([, f, t]) => year == null || (year >= f && (t == null || year <= t)));
-  const hits: { m: number; e: number; s: number }[] = [];
-  for (const [id] of live) for (const [k, m, e] of db.schemas[id] ?? []) if (keyRegex(k).test(d)) hits.push({ m, e, s: specificity(k) });
+  const hits: { m: number; e: number; f: number; slot: number; s: number }[] = [];
+  for (const [id] of live) for (const [k, m, e, f = -1, slot = 0] of db.schemas[id] ?? []) if (keyRegex(k).test(d)) hits.push({ m, e, f, slot, s: specificity(k) });
+  const fuel = (slot: number) => { const h = hits.filter((x) => x.f >= 0 && x.slot === slot).sort((a, b) => b.s - a.s)[0]; return h && db.fuel ? db.fuel[h.f] : undefined; };
   const ms = hits.filter((h) => h.m >= 0);
+  const e = hits.filter((h) => h.e >= 0).sort((a, b) => b.s - a.s)[0];
+  const elec = e ? db.elec[e.e] : undefined;
   if (!ms.length) {
     const any = live.length ? live : rows;
     const make = any.map(([id]) => db.schemas[id]?.find((p) => p[1] >= 0)).find(Boolean);
-    return make ? { make: db.models[make[1]].split('|')[0], models: [], year } : null;
+    return make ? { make: db.models[make[1]].split('|')[0], models: [], electrification: elec, fuelPrimary: fuel(1), fuelSecondary: fuel(2), year } : null;
   }
   // Most specific pattern first, one entry per model.
   ms.sort((a, b) => b.s - a.s);
   const order = [...new Set(ms.map((h) => h.m))];
   const top = ms[0].s;
   const best = order.filter((m) => ms.some((h) => h.m === m && h.s === top));
-  const e = hits.filter((h) => h.e >= 0).sort((a, b) => b.s - a.s)[0];
   return {
     make: db.models[best[0]].split('|')[0],
     models: best.map((m) => db.models[m].split('|')[1]),
-    electrification: e ? db.elec[e.e] : undefined,
+    electrification: elec,
+    fuelPrimary: fuel(1), fuelSecondary: fuel(2),
     year,
   };
 }
