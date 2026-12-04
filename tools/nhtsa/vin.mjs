@@ -11,6 +11,7 @@ import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { decodeOffline } from '../../src/lib/vin-offline-core.ts';
 import { modelYear, normalizeVin } from '../../src/lib/vin-core.ts';
+import { powerFromVin } from '../../src/lib/power-core.ts';
 import { PUBLIC_BASE } from './guides-source.mjs';
 
 const cmd = process.argv[2];
@@ -21,7 +22,7 @@ async function build() {
   const dir = 'out/vpic';
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => /\.sql$/i.test(f)).map((f) => join(dir, f)) : [];
   if (!files.length) { console.error('No .sql file in out\\vpic\\ — download the PostgreSQL standalone database from https://vpic.nhtsa.dot.gov/Downloads and unzip it there.'); process.exit(1); }
-  const WANT = new Set(['wmi', 'wmi_vinschema', 'pattern', 'element', 'make', 'model', 'make_model', 'wmi_make', 'electrificationlevel']);
+  const WANT = new Set(['wmi', 'wmi_vinschema', 'pattern', 'element', 'make', 'model', 'make_model', 'wmi_make', 'electrificationlevel', 'fueltype']);
   const T = Object.fromEntries([...WANT].map((t) => [t, { cols: [], rows: [] }]));
   for (const f of files) {
     console.log(`Reading ${f} (${(statSync(f).size / 1e9).toFixed(2)} GB)…`);
@@ -46,10 +47,13 @@ async function build() {
   const el = rowsOf('element');
   const elId = (name) => el.find((e) => norm(e.name) === norm(name))?.id;
   const MODEL = elId('Model'), ELEC = elId('Electrification Level');
+  const FUEL1 = elId('Fuel Type - Primary'), FUEL2 = elId('Fuel Type - Secondary');
+  if (!FUEL1) console.warn('No "Fuel Type - Primary" element in the dump — fuel will be missing.');
   if (!MODEL) throw new Error('No "Model" element in the dump.');
   const makeName = new Map(rowsOf('make').map((r) => [r.id, r.name]));
   const modelName = new Map(rowsOf('model').map((r) => [r.id, r.name]));
   const elecName = new Map(rowsOf('electrificationlevel').map((r) => [r.id, r.name]));
+  const fuelName = new Map(rowsOf('fueltype').map((r) => [r.id, r.name]));
   const modelMake = new Map(rowsOf('make_model').map((r) => [r.modelid, r.makeid]));
   const wmiMake = new Map(rowsOf('wmi_make').map((r) => [r.wmiid, r.makeid]));
 
@@ -66,8 +70,8 @@ async function build() {
     return !keep || (mk && keep.has(norm(mk)));
   });
   const wmiById = new Map(wmis.map((w) => [w.id, w.wmi]));
-  const db = { version: new Date().toISOString().slice(0, 10), models: [], elec: [], wmi: {}, schemas: {} };
-  const mIdx = new Map(), eIdx = new Map();
+  const db = { version: new Date().toISOString().slice(0, 10), models: [], elec: [], fuel: [], wmi: {}, schemas: {} };
+  const mIdx = new Map(), eIdx = new Map(), fIdx = new Map();
   const idx = (map, arr, k) => { if (!map.has(k)) { map.set(k, arr.length); arr.push(k); } return map.get(k); };
   const schemas = new Set();
   for (const r of rowsOf('wmi_vinschema')) {
@@ -78,13 +82,19 @@ async function build() {
   }
   let n = 0;
   for (const p of rowsOf('pattern')) {
-    if (!schemas.has(p.vinschemaid) || (p.elementid !== MODEL && p.elementid !== ELEC)) continue;
+    const isFuel = p.elementid === FUEL1 || p.elementid === FUEL2;
+    if (!schemas.has(p.vinschemaid) || (p.elementid !== MODEL && p.elementid !== ELEC && !isFuel)) continue;
     const list = (db.schemas[p.vinschemaid] ??= []);
     if (p.elementid === MODEL) {
       const name = modelName.get(p.attributeid);
       if (!name) continue;
       const mk = makeName.get(modelMake.get(p.attributeid)) ?? '';
       list.push([p.keys, idx(mIdx, db.models, `${mk}|${name}`), -1]);
+    } else if (isFuel) {
+      // [keys, -1, -1, fuelIdx, 1 = primary | 2 = secondary] — old apps read only the first three and skip these rows.
+      const name = fuelName.get(p.attributeid) ?? p.attributeid;
+      if (!name || /not applicable/i.test(name)) continue;
+      list.push([p.keys, -1, -1, idx(fIdx, db.fuel, name), p.elementid === FUEL1 ? 1 : 2]);
     } else {
       const name = elecName.get(p.attributeid) ?? p.attributeid;
       if (!name || /not applicable/i.test(name)) continue;
@@ -94,7 +104,7 @@ async function build() {
   }
   const out = JSON.stringify(db);
   writeFileSync('out/vin-db.json', out);
-  console.log(`Built out\\vin-db.json: ${Object.keys(db.wmi).length} WMIs, ${db.models.length} models, ${n} patterns, ${(out.length / 1e6).toFixed(1)} MB.`);
+  console.log(`Built out\\vin-db.json: ${Object.keys(db.wmi).length} WMIs, ${db.models.length} models, ${db.fuel.length} fuel types, ${n} patterns, ${(out.length / 1e6).toFixed(1)} MB.`);
   console.log('Next: put real VINs in vin-samples.txt and run npm run vin:check.');
 }
 
@@ -103,19 +113,26 @@ async function check() {
   const vins = existsSync('vin-samples.txt') ? readFileSync('vin-samples.txt', 'utf8').split(/\s+/).map(normalizeVin).filter((v) => v.length === 17) : [];
   if (!vins.length) { console.error('Put real VINs (one per line) in tools\\nhtsa\\vin-samples.txt first.'); process.exit(1); }
   let ok = 0, multi = 0;
-  const bad = [];
+  const bad = [], powerBad = [];
   for (const v of vins) {
     const r = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${v}?format=json`);
     const on = (await r.json())?.Results?.[0] ?? {};
     const year = on.ModelYear ? Number(on.ModelYear) : modelYear(v);
     const off = decodeOffline(db, v, year);
-    const match = off?.models.some((m) => norm(m) === norm(on.Model));
+    // Online knows only the make too → agree when offline gives the same make and no model.
+    const makeOnly = !norm(on.Model) && off && !off.models.length && norm(off.make) === norm(on.Make);
+    const match = makeOnly || off?.models.some((m) => norm(m) === norm(on.Model));
+    const pOn = powerFromVin({ electrification: on.ElectrificationLevel, fuelPrimary: on.FuelTypePrimary, fuelSecondary: on.FuelTypeSecondary }).kind;
+    const pOff = off ? powerFromVin(off).kind : 'UNKNOWN';
+    if (pOn !== pOff) powerBad.push(`${v}: power online ${pOn} · offline ${pOff}`);
     if (match) { ok++; if (off.models.length > 1) multi++; } else bad.push(`${v}: online "${on.Make} ${on.Model}" · offline ${off ? `"${off.make} ${off.models.join(' / ') || '(make only)'}"` : 'nothing'}`);
     await new Promise((s) => setTimeout(s, 300));
   }
   console.log(`${ok}/${vins.length} agree with NHTSA online (${multi} of those offered more than one model to pick from).`);
   if (bad.length) console.log(`Disagree:\n  ${bad.join('\n  ')}`);
-  console.log(bad.length ? 'Fix or report these before publishing.' : 'All agree — npm run vin:publish.');
+  console.log(`Power source: ${vins.length - powerBad.length}/${vins.length} agree.`);
+  if (powerBad.length) console.log(`Power disagree:\n  ${powerBad.join('\n  ')}`);
+  console.log(bad.length || powerBad.length ? 'Fix or report these before publishing.' : 'All agree — npm run vin:publish.');
 }
 
 async function publish() {

@@ -31,7 +31,7 @@ export async function downloadVinDb(): Promise<{ ok: boolean; msg: string }> {
     await FS.makeDirectoryAsync(DIR, { intermediates: true }).catch(() => {});
     const tmp = `${FILE}.part`;
     const r = await FS.downloadAsync(`${URL_}?t=${Date.now()}`, tmp);
-    if (r.status !== 200) { await FS.deleteAsync(tmp, { idempotent: true }); return { ok: false, msg: r.status === 404 ? 'Offline VIN file not published yet.' : `Download failed (${r.status}).` }; }
+    if (r.status !== 200) { await FS.deleteAsync(tmp, { idempotent: true }); return { ok: false, msg: r.status === 404 || r.status === 400 ? 'Offline VIN decoder isn\'t on the server yet — VIN still reads the make and year offline.' : `Download failed (${r.status}).` }; }
     const next = JSON.parse(await FS.readAsStringAsync(tmp)) as VinDb;
     if (!next?.wmi) throw new Error('bad file');
     await FS.moveAsync({ from: tmp, to: FILE }).catch(async () => { await FS.deleteAsync(FILE, { idempotent: true }); await FS.moveAsync({ from: tmp, to: FILE }); });

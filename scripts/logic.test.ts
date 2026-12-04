@@ -394,3 +394,40 @@ test('a scanned VIN is handed back to Search exactly once', () => {
   assert.equal(takePendingVin(), '5YJ3E1EA7KF317000');
   assert.equal(takePendingVin(), null);
 });
+
+// ---- power source from the VIN: EV / hybrid / alt fuel / plainly not electric ----
+import { powerFromVin } from '../src/lib/power-core.ts';
+test('VIN power source: EVs, hybrids and alt fuels get the right ERG guide', () => {
+  assert.deepEqual(powerFromVin({ electrification: 'BEV (Battery Electric Vehicle)', fuelPrimary: 'Electric' }).guides, ['147']);
+  assert.equal(powerFromVin({ electrification: 'PHEV (Plug-in Hybrid Electric Vehicle)', fuelPrimary: 'Gasoline', fuelSecondary: 'Electric' }).kind, 'PHEV');
+  assert.deepEqual(powerFromVin({ electrification: 'Strong HEV (Hybrid Electric Vehicle)', fuelPrimary: 'Gasoline' }).guides, ['147', '171']);
+  assert.equal(powerFromVin({ electrification: 'Mild HEV (Hybrid Electric Vehicle)', fuelPrimary: 'Gasoline' }).hv, false);
+  const fc = powerFromVin({ electrification: 'FCEV (Fuel Cell Electric Vehicle)', fuelPrimary: 'Hydrogen' });
+  assert.equal(fc.kind, 'FCEV'); assert.deepEqual(fc.guides, ['115', '147']);
+  assert.equal(powerFromVin({ fuelPrimary: 'Compressed Natural Gas (CNG)' }).kind, 'CNG');
+  assert.equal(powerFromVin({ fuelPrimary: 'Liquefied Petroleum Gas (propane or LPG)' }).kind, 'LPG');
+  assert.equal(powerFromVin({ fuelPrimary: 'Liquefied Natural Gas (LNG)' }).kind, 'LNG');
+  assert.deepEqual(powerFromVin({ fuelPrimary: 'Gasoline', fuelSecondary: 'Compressed Natural Gas (CNG)' }).guides, ['115']); // bi-fuel
+});
+
+test('VIN power source: "not electric" only when a fuel is actually listed', () => {
+  const gas = powerFromVin({ fuelPrimary: 'Gasoline' });
+  assert.equal(gas.kind, 'GAS'); assert.equal(gas.hv, false); assert.match(gas.title, /NOT ELECTRIC/);
+  assert.equal(powerFromVin({ fuelPrimary: 'Diesel' }).kind, 'DIESEL');
+  assert.equal(powerFromVin({ fuelPrimary: 'Flexible Fuel Vehicle (FFV)' }).kind, 'FLEX');
+  const unknown = powerFromVin({});
+  assert.equal(unknown.kind, 'UNKNOWN'); assert.equal(unknown.hv, null); assert.doesNotMatch(unknown.title, /NOT ELECTRIC/);
+  assert.equal(powerFromVin({ fuelPrimary: 'Gasoline', fuelSecondary: 'Electric' }).kind, 'HEV'); // electric listed = never "not EV"
+});
+
+test('Offline VIN: fuel type comes through, and old files without fuel still work', () => {
+  const db: VinDb = { version: 't', models: ['Ford|F-150', 'Ford|F-150 Lightning'], elec: ['BEV (Battery Electric Vehicle)'], fuel: ['Gasoline', 'Electric'],
+    wmi: { '1FT': [[1, 2015, null]] },
+    schemas: { '1': [['FW1E*|*', 0, -1], ['FW1E*|*', -1, -1, 0, 1], ['VW1E*|*', 1, -1], ['VW1E*|*', -1, 0], ['VW1E*|*', -1, -1, 1, 1]] } };
+  const gas = decodeOffline(db, '1FTFW1E50PF123456', 2023)!;
+  assert.equal(gas.fuelPrimary, 'Gasoline'); assert.equal(powerFromVin(gas).kind, 'GAS');
+  const ev = decodeOffline(db, '1FTVW1EL0NW123456', 2022)!;
+  assert.equal(powerFromVin(ev).kind, 'BEV');
+  const old: VinDb = { ...db, fuel: undefined, schemas: { '1': [['FW1E*|*', 0, -1]] } };
+  assert.equal(decodeOffline(old, '1FTFW1E50PF123456', 2023)!.fuelPrimary, undefined);
+});

@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useReducer, useState } from 're
 import { ActivityIndicator, Linking, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { takePendingVin } from '../src/lib/nav';
+import { powerFromVin } from '../src/lib/power-core';
+import { PowerBanner } from '../src/components/PowerBanner';
 import { Btn, Card, Chips, H2, Input, Muted, Notice, Row, Screen, Seg, st } from '../src/components/ui';
 import { BrandGrid, BrandItem } from '../src/components/BrandGrid';
 import { MatchPicker } from '../src/components/MatchPicker';
@@ -220,9 +222,10 @@ export default function Search() {
           <Card>
             <Text style={st.label}>Decoded · {res.r.source === 'nhtsa-vpic' ? 'NHTSA vPIC' : res.r.source === 'offline-db' ? 'offline (NHTSA data on phone)' : res.r.source === 'offline-wmi' ? 'offline' : 'mock'}</Text>
             <Text style={[st.body, { fontWeight: '700', fontSize: 20 }]}>{[res.r.decoded.year, res.r.decoded.make, res.r.decoded.model, res.r.decoded.trim].filter(Boolean).join(' ') || 'Unknown'}</Text>
-            {!!res.r.decoded.electrification && <Muted>{res.r.decoded.electrification}</Muted>}
             <Muted>VIN {res.r.vin}</Muted>
           </Card>
+          {/* Power source first: EV / hybrid / hydrogen / CNG / propane, or plainly not electric. */}
+          {res.r.source !== 'mock' && (res.r.decoded.electrification || res.r.decoded.fuelPrimary || res.r.source !== 'offline-wmi') && <PowerBanner p={powerFromVin(res.r.decoded)} />}
           {res.r.warnings.map((w) => <Notice key={w} tone="warn">{w}</Notice>)}
 
           {vinCands.length > 0 && (
@@ -240,8 +243,8 @@ export default function Search() {
           )}
           {!res.r.matches.some((m) => m.strength === 'model') && !res.guides.length && (
             <Card>
-              {/^(ICE|)$/.test(res.r.decoded.electrification ?? '') && res.r.source === 'nhtsa-vpic'
-                ? <Text style={st.body}>No electrification listed for this VIN — likely gas-only. NHTSA cut sheets cover electric-powered vehicles only.</Text>
+              {!powerFromVin(res.r.decoded).alt && powerFromVin(res.r.decoded).kind !== 'UNKNOWN'
+                ? <Text style={st.body}>Manufacturer cut sheets cover electric and alternative-fuel vehicles; this one isn't listed as either.</Text>
                 : <Text style={st.body}>No cut sheet on this phone for this vehicle.</Text>}
               {!index.length && <Btn tone="hazmat" size="sm" icon="dl" label="Download rescue sheets" onPress={() => r.push('/settings/downloads')} />}
               <Btn tone="outline" size="sm" icon="ext" label="NHTSA ERG portal (needs signal)" onPress={() => Linking.openURL(NHTSA_PORTAL)} />
