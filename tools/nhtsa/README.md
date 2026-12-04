@@ -49,18 +49,39 @@ npm run guide:scan            # crops the car off page 1–2 of every guide, lis
 The cropped car pictures then appear FIRST (pre-selected) on the photos review page below. Ticked numbers show on the
 vehicle's **Contacts** tab after `npm run publish`.
 
-## ISO 17840 sections → the app's tabs (Disable · Cut · Fire · Water · Contacts · Battery · Tow)
+## ISO 17840 sections → the app's tabs (Stabilize · Disable · Cut · Fire · Water · Contacts · Battery · Tow)
 Full guides follow ISO 17840-3: the same sections in the same order. This finds each section's key page in every full
 guide (by the standard headings; Gemini sorts the older non-standard ones) and ships it as an offline image:
 Disable = Immobilisation + Disable direct hazards · Cut = Access to occupants · Battery = Stored energy · Fire · Water =
 Submersion · Tow. Identification goes on the "Is this the right car?" check.
+**Rescue sheets (what the app's tabs show):** same steps with `--sheets`:
 ```powershell
-$env:GEMINI_API_KEY = "..."   # only used for guides without the standard headings
-npm run sections:scan          # → out\sections-review.html: click any wrong page to drop it, Save approvals,
-#   move sections-approved.json into out\
-npm run publish:extras         # (or npm run publish on the PC with the scraped out\ folder)
+npm run sections:free -- --sheets tesla   # quick test
+npm run sections:free -- --sheets         # every rescue sheet
+start out\sections-review.html            # shows only rescue sheets on a --sheets run
 ```
-`npm run sections:scan -- tesla` does one make (quick test).
+Each tab = the whole sheet page its section is on. Cut = page 1 (drawing) + the legend page.
+
+Step 1 — free pass (no AI, no Gemini credits):
+```powershell
+npm run sections:free -- tesla   # quick test on one make first
+npm run sections:free            # every guide. Leftovers (no standard headings) → out\sections-failed.txt
+```
+Step 2 — only if you want the leftovers sorted by Gemini (it never writes text, only says which page is which section):
+```powershell
+$env:GEMINI_API_KEY = "..."
+npm run sections:scan            # guides already done are skipped, so this only does the leftovers
+```
+Step 3 — check and approve: open `out\sections-review.html`. Guides marked **CHECK** are at the top.
+A **yellow dashed** page = that section's words weren't found on it: look closely. Click any wrong page to drop it,
+Save approvals, move `sections-approved.json` into `out\`, then:
+```powershell
+npm run publish:extras           # (or npm run publish on the PC with the scraped out\ folder)
+```
+Needs Ghostscript (64-bit, ghostscript.com). Safe to stop and re-run: finished guides are kept.
+After a fix to the heading search, re-sort guides you already did with `--redo` (their old approvals are set aside in
+`out\sections-approved.backup.json`, so the review page shows them fresh): `npm run sections:free -- tesla --redo`.
+Stabilize = ISO "Immobilisation / stabilisation / lifting" · Disable = "Disable direct hazards" (its own tab).
 
 ## Cut sheets inside full guides (E-ONE, Nissan Leaf, buses, work trucks…)
 About 88 models have no separate rescue sheet on NHTSA — their cut sheet is a page inside the full emergency response

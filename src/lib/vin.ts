@@ -42,6 +42,7 @@ export async function lookupVin(input: string): Promise<VinResult> {
       make: titleCase(r.Make), model: r.Model || undefined, trim: r.Trim || r.Series || undefined,
       year: r.ModelYear ? Number(r.ModelYear) : modelYear(vin),
       electrification: r.ElectrificationLevel || undefined,
+      fuelPrimary: r.FuelTypePrimary || undefined, fuelSecondary: r.FuelTypeSecondary || undefined,
     };
     return { vin, decoded, matches: matchCatalog(decoded, VEHICLES), source: 'nhtsa-vpic', warnings };
   } catch {
@@ -50,12 +51,12 @@ export async function lookupVin(input: string): Promise<VinResult> {
     if (off?.models.length) {
       const make = titleCase(off.make);
       warnings.push(off.models.length > 1 ? 'No signal — offline decode found more than one model. Check the badge and pick.' : 'No signal — decoded offline from NHTSA data. Confirm with the car.');
-      const all = off.models.map((model) => ({ make, model, year, electrification: off.electrification }));
+      const all = off.models.map((model) => ({ make, model, year, electrification: off.electrification, fuelPrimary: off.fuelPrimary, fuelSecondary: off.fuelSecondary }));
       const matches = all.flatMap((d) => matchCatalog(d, VEHICLES)).filter((m, i, a) => a.findIndex((x) => x.vehicleId === m.vehicleId) === i);
       return { vin, decoded: all[0], models: off.models, matches, source: 'offline-db', warnings };
     }
     warnings.push(off ? 'No signal — offline decode: make + year only. Pick the model.' : 'No signal — offline decode: make + year only. Get the offline VIN decoder in Downloads.');
-    if (off) { const decoded: Decoded = { make: titleCase(off.make), year }; return { vin, decoded, matches: matchCatalog(decoded, VEHICLES), source: 'offline-wmi', warnings }; }
+    if (off) { const decoded: Decoded = { make: titleCase(off.make), year, electrification: off.electrification, fuelPrimary: off.fuelPrimary, fuelSecondary: off.fuelSecondary }; return { vin, decoded, matches: matchCatalog(decoded, VEHICLES), source: 'offline-wmi', warnings }; }
     const decoded: Decoded = { make: wmiMake(vin) ?? undefined, year: modelYear(vin) };
     return { vin, decoded, matches: matchCatalog(decoded, VEHICLES), source: 'offline-wmi', warnings };
   }

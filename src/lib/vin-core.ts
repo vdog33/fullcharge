@@ -57,6 +57,7 @@ export const wmiMake = (vin: string) => WMI[normalizeVin(vin).slice(0, 3)] ?? nu
 export type Decoded = {
   make?: string; model?: string; year?: number | null; trim?: string;
   electrification?: string; // e.g. "BEV (Battery Electric Vehicle)", "PHEV ..."
+  fuelPrimary?: string; fuelSecondary?: string; // e.g. "Gasoline", "Compressed Natural Gas (CNG)"
 };
 
 export type CatalogMatch = { vehicleId: string; reason: string; strength: 'model' | 'make-only' };

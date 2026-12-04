@@ -12,7 +12,9 @@ export const ERG_DOCS: ErgDoc[] = [
   guide('138', 'Lithium-metal batteries'),
   guide('171', 'Nickel-metal hydride (hybrids)'),
   guide('154', 'Lead-acid (12V)'),
-  guide('115', 'Hydrogen (fuel-cell cars)'),
+  guide('115', 'Flammable gases (hydrogen, CNG, LNG, propane)'),
+  guide('128', 'Gasoline / diesel'),
+  guide('127', 'Ethanol blends (E85 / flex fuel)'),
   guide('125', 'Hydrogen fluoride (Li-ion fire gas)'),
   { key: 'full', title: 'Full ERG 2024 (PHMSA)', url: ERG147.full_erg_2024_pdf_url },
 ];

@@ -1,0 +1,52 @@
+# Builds the offline VIN decoder file from NHTSA's standalone vPIC database, checks it against NHTSA online,
+# and (only when run by hand with publish = yes) uploads it to Supabase storage: packs/vin/vin-db.json.
+# Nothing runs on the owner's PC. Publishing needs the repo secret SUPABASE_SERVICE_ROLE_KEY.
+name: Offline VIN decoder
+on:
+  push:
+    branches: [vin-decoder-ci]
+    paths: [.github/workflows/vin-decoder.yml, tools/nhtsa/vin.mjs, tools/nhtsa/vin-ci-samples.mjs]
+  workflow_dispatch:
+    inputs:
+      publish: { description: 'Upload to the app after the check passes? (yes/no)', default: 'no' }
+      all_makes: { description: 'Every make in the US (yes) or only makes with cut sheets (no)', default: 'yes' }
+  schedule:
+    - cron: '17 9 3 * *' # monthly rebuild + check (no publish) after NHTSA's monthly vPIC release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: tools/nhtsa } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Find and download the vPIC standalone database (PostgreSQL)
+        run: |
+          mkdir -p out/vpic
+          curl -sSL https://vpic.nhtsa.dot.gov/Downloads -o downloads.html || true
+          echo "Zip links on the page:"; grep -oiE 'href="[^"]+\.zip"' downloads.html | head -20 || true
+          LINK=$(grep -oiE 'href="[^"]+\.zip"' downloads.html | grep -iE 'plain|pg|postgres' | head -1 | sed -E 's/href="([^"]+)"/\1/I')
+          if [ -z "$LINK" ]; then echo "::error::No PostgreSQL vPIC zip found on https://vpic.nhtsa.dot.gov/Downloads"; exit 1; fi
+          case "$LINK" in http*) ;; /*) LINK="https://vpic.nhtsa.dot.gov$LINK" ;; *) LINK="https://vpic.nhtsa.dot.gov/Downloads/$LINK" ;; esac
+          echo "Downloading $LINK"
+          curl -sSL "$LINK" -o vpic.zip && ls -la vpic.zip
+          unzip -o -q vpic.zip -d out/vpic && find out/vpic -type f | head
+          # the build reads *.sql at the top of out/vpic
+          find out/vpic -mindepth 2 -name '*.sql' -exec mv {} out/vpic/ \; || true
+          ls -la out/vpic
+      - name: Build out/vin-db.json
+        run: |
+          if [ "${{ inputs.all_makes || 'yes' }}" = "yes" ]; then npm run vin:build -- --all-makes; else npm run vin:build; fi
+          gzip -k -9 out/vin-db.json && ls -la out/vin-db.json out/vin-db.json.gz
+      - name: Check against NHTSA online
+        run: node vin-ci-samples.mjs > vin-samples.txt && cat vin-samples.txt && npm run vin:check | tee check.txt
+      - name: Publish to the app (manual run with publish = yes only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == 'yes' }}
+        env:
+          SUPABASE_URL: https://luuqzmvcoguuqcnhiaze.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if grep -q "Fix or report these" check.txt; then echo "::error::Offline and online disagree — not publishing."; exit 1; fi
+          npm run vin:publish

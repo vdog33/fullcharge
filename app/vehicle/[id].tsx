@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Btn, Bullets, Card, Field, H1, Input, Muted, Notice, Screen, TabBar, st } from '../../src/components/ui';
-import { ChemistryPanel, ContactsPanel, NoSection, SCENE_TABS, SectionPanel, TabKey, TowPanel, vehicleTabs } from '../../src/components/VehicleTabs';
+import { ChemistryPanel, ContactsPanel, ErgPanel, NoSection, SCENE_TABS, SectionPanel, TabKey, TowPanel, vehicleTabs } from '../../src/components/VehicleTabs';
 import { ergFor } from '../../src/lib/chem-guide';
 import { guideIndex } from '../../src/lib/packs';
 import { VerifyPicture } from '../../src/components/VerifyPicture';
@@ -13,13 +13,13 @@ import { getIdHistory, logView, updateIdAttempt } from '../../src/lib/history';
 import { sendFeedback } from '../../src/lib/identify';
 import { C, S } from '../../src/theme';
 
-const TABS = vehicleTabs(SCENE_TABS); // Disable · Cut · Fire · Water · Contacts · Battery · Tow
+const TABS = vehicleTabs(SCENE_TABS); // Cut · Stabilize · Disable · Fire · Water · Contacts · Battery · Tow
 
 export default function VehicleScreen() {
   const { id, idAt } = useLocalSearchParams<{ id: string; idAt?: string }>();
   const r = useRouter();
   const v = getVehicle(id);
-  const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet; tabs stay in on-scene order
+  const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet (Cut = first tab)
   const { height: winH } = useWindowDimensions();
   const pageH = Math.round(winH * 0.62);
   useEffect(() => { if (v) logView('vehicle', v.id); }, [v?.id]);
@@ -34,6 +34,11 @@ export default function VehicleScreen() {
       </View>
       <ShareToZoneBtn vehicleRef={`vehicle:${v.id}`} title={`${v.make} ${v.model}`} />
       <TabBar tabs={TABS} value={tab} onChange={setTab} />
+
+      {tab === 'Stabilize' && (() => {
+        const gs = guideIndex().filter((g) => g.vehicleId === v!.id);
+        return <SectionPanel guides={gs} sec="stabilize" height={pageH} empty={<NoSection guides={gs} what="stabilize" />} />;
+      })()}
 
       {tab === 'Disable' && (() => {
         const gs = guideIndex().filter((g) => g.vehicleId === v!.id);
@@ -67,7 +72,8 @@ export default function VehicleScreen() {
           <VerifyPicture vehicleId={v.id} hero />
           <Btn tone="red" icon="book" label="Manufacturer cut sheet (PDF)" onPress={() => r.push(`/erg-pdf?kind=vehicle&id=${v.id}`)} />
           <Btn icon="pin" label="Isolation zones + map" onPress={() => r.push(`/zones?kind=vehicle&id=${v.id}`)} />
-          <SectionPanel guides={guideIndex().filter((g) => g.vehicleId === v.id)} sec="cut" height={pageH} />
+          {/* Cut = the rescue sheet. Full-guide "Access to occupants" pages only when no sheet picture exists. */}
+          {!guideIndex().some((g) => g.vehicleId === v.id && g.images) && <SectionPanel guides={guideIndex().filter((g) => g.vehicleId === v.id)} sec="cut" height={pageH} />}
           <Btn tone="outline" size="sm" label="Quick sheet — offline" onPress={() => r.push(`/quick?kind=vehicle&id=${v.id}`)} />
           <Btn tone="outline" size="sm" icon="doc" label="Written notes (cut loop, 12V, no-cut)" onPress={() => setTab('Notes')} />
         </>
@@ -88,6 +94,14 @@ export default function VehicleScreen() {
       </>}
 
       {tab === 'Contacts' && <ContactsPanel guides={guideIndex().filter((g) => g.vehicleId === v.id)} />}
+      {tab === 'ERG' && (() => {
+        const gs = guideIndex().filter((g) => g.vehicleId === v!.id);
+        const e = ergFor(v!.type, gs.find((g) => g.battery)?.battery?.chem);
+        return <ErgPanel guides={gs} dot={e.guides}
+          onOpen={(g) => r.push(g.images ? `/sheet?key=${g.key}` : `/erg-pdf?kind=guide&id=${g.key}`)}
+          onDot={(x) => r.push(x === '147' ? `/hazmat?kind=vehicle&id=${v!.id}` : `/pdf?guide=${x}`)}
+          onZones={() => r.push(`/zones?kind=vehicle&id=${v!.id}`)} />;
+      })()}
 
       {tab === 'Notes' && (
         <>
