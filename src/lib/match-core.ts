@@ -30,11 +30,11 @@ export type Guide = {
 };
 
 /** ISO 17840-3 emergency response guide sections, as FULLCHARGE uses them (tabs in on-scene order + the ID check).
- *  disable = Immobilisation + Disable direct hazards · cut = Access to occupants · battery = Stored energy ·
+ *  stabilize = Immobilisation / stabilisation / lifting · disable = Disable direct hazards · cut = Access to occupants · battery = Stored energy ·
  *  fire = In case of fire · water = In case of submersion · tow = Towing / transport / storage · identify = Identification. */
-export type SectionKey = 'disable' | 'cut' | 'fire' | 'water' | 'battery' | 'tow' | 'identify';
+export type SectionKey = 'stabilize' | 'disable' | 'cut' | 'fire' | 'water' | 'battery' | 'tow' | 'identify';
 export const SECTION_ISO: Record<SectionKey, string> = {
-  disable: 'Immobilisation / disable direct hazards', cut: 'Access to occupants', fire: 'In case of fire',
+  stabilize: 'Immobilisation / stabilisation / lifting', disable: 'Disable direct hazards', cut: 'Vehicle drawing + legend', fire: 'In case of fire',
   water: 'In case of submersion', battery: 'Stored energy', tow: 'Towing / transport / storage', identify: 'Identification',
 };
 /** Key page(s) of one section, as images (offline, in the rescue-sheet pack). pages = page numbers in the guide. */
