@@ -17,6 +17,7 @@ export default function Settings() {
   const [code, setCode] = useState('');
   const [sent, setSent] = useState(false);
   const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false); // one request at a time: a double tap sent two sign-ups ("Database error saving new user")
   const [share, setShare] = useState(false);
   useEffect(() => { getSettings().then((s) => setShare(s.sharePhotos)); }, []);
 
@@ -44,10 +45,10 @@ export default function Settings() {
             textContentType="emailAddress" value={email} onChangeText={setEmail} />
           {sent && <Input label="6-digit code" placeholder="123456" keyboardType="number-pad" textContentType="oneTimeCode" maxLength={6} value={code} onChangeText={setCode} />}
           {!sent
-            ? <Btn label="Email me a code" disabled={!email.includes('@')} reason="Type your email first."
-                onPress={async () => { setMsg(''); try { await sendCode(email.trim()); setSent(true); if (USE_MOCKS) setMsg('Mock mode: code is 123456'); } catch (e) { setMsg((e as Error).message); } }} />
-            : <Btn label="Sign in" disabled={code.length < 6} reason="Type the 6-digit code from the email."
-                onPress={async () => { setMsg(''); try { await verifyCode(email.trim(), code.trim()); } catch (e) { setMsg((e as Error).message); } }} />}
+            ? <Btn label={busy ? 'Sending…' : 'Email me a code'} disabled={!email.includes('@') || busy} reason={busy ? 'Sending the code…' : 'Type your email first.'}
+                onPress={async () => { if (busy) return; setBusy(true); setMsg(''); try { await sendCode(email.trim()); setSent(true); if (USE_MOCKS) setMsg('Mock mode: code is 123456'); } catch (e) { setMsg((e as Error).message); } setBusy(false); }} />
+            : <Btn label={busy ? 'Signing in…' : 'Sign in'} disabled={code.length < 6 || busy} reason={busy ? 'Signing in…' : 'Type the 6-digit code from the email.'}
+                onPress={async () => { if (busy) return; setBusy(true); setMsg(''); try { await verifyCode(email.trim(), code.trim()); } catch (e) { setMsg((e as Error).message); } setBusy(false); }} />}
           {!!msg && <Muted>{msg}</Muted>}
         </>
       )}
