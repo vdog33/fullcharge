@@ -240,19 +240,20 @@ grant execute on function public.create_department(text), public.join_department
   public.dept_remove_member(uuid, uuid), public.dept_new_code(uuid), public.dept_rename(uuid, text), public.my_departments(),
   public.zone_department_list(uuid), public.is_dept_member(uuid), public.is_dept_admin(uuid), public.shares_zone_with_dept(uuid) to authenticated;
 
--- ---- Scene alerts reach department members too (same function as 0008, recipients widened) ----
-
+-- ---- Scene alerts reach department members too (same function as 0010 with its custom sounds; recipients widened) ----
 create or replace function public.zone_push() returns trigger
 language plpgsql security definer set search_path = public, extensions as $$
 declare
-  title text; body text; msgs jsonb;
+  title text; body text; snd text; msgs jsonb;
 begin
   if tg_op = 'INSERT' then
+    snd := 'fc_scene.wav';
     title := 'Zone scene: ' || coalesce(nullif(new.unit, ''), 'unit not set');
     body := coalesce(nullif(new.vehicle, ''), 'Vehicle not set')
       || case when new.place <> '' then ' · ' || new.place else '' end
       || case when new.wind_from_deg is not null then ' · wind from ' || (array['N','NE','E','SE','S','SW','W','NW'])[((round(new.wind_from_deg / 45.0)::int % 8) + 1)] else '' end;
   elsif new.status = 'active' and new.wind_from_deg is distinct from old.wind_from_deg and new.wind_from_deg is not null then
+    snd := 'fc_update.wav';
     title := 'Wind changed: ' || coalesce(nullif(new.unit, ''), 'zone scene');
     body := 'Now from ' || (array['N','NE','E','SE','S','SW','W','NW'])[((round(new.wind_from_deg / 45.0)::int % 8) + 1)] || ' · ' || coalesce(nullif(new.vehicle, ''), '');
   else
@@ -260,7 +261,7 @@ begin
   end if;
 
   select jsonb_agg(jsonb_build_object(
-      'to', t.token, 'title', title, 'body', body, 'sound', 'default',
+      'to', t.token, 'title', title, 'body', body, 'sound', snd,
       'priority', 'high', 'interruptionLevel', 'time-sensitive',
       'data', jsonb_build_object('url', '/command?incident=' || new.id::text)))
     into msgs
@@ -281,6 +282,3 @@ exception when others then
   raise warning 'zone_push failed: %', sqlerrm; -- a notification problem must never block a share
   return new;
 end $$;
-
-drop trigger if exists zone_push on public.zone_incidents;
-create trigger zone_push after insert or update on public.zone_incidents for each row execute function public.zone_push();
