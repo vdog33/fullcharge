@@ -17,3 +17,6 @@ tools/bess/node_modules/
 tools/logs/
 .env*.local
 supabase/.temp/
+
+# web admin config is generated at deploy
+admin-web/config.js

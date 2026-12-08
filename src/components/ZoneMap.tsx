@@ -9,7 +9,7 @@ import { ZONES } from '../data/catalog';
 import { LatLng, plumePolygon, regionFor, ringPolygon } from '../lib/geo';
 import { C, F } from '../theme';
 
-export type ZoneMapHandle = { frame: (radiusM: number) => void };
+export type ZoneMapHandle = { frame: (radiusM: number) => void; goTo: (p: LatLng, radiusM: number) => void };
 
 type Props = {
   fire: LatLng;
@@ -22,6 +22,8 @@ type Props = {
   onMoveFire: (p: LatLng) => void;
   /** On: one tap on the map puts the fire there (easier than dragging with gloves). */
   tapToPlace?: boolean;
+  /** Extra map marks drawn on top (e.g. preplan sites and their shut-offs — see PreplanMarks). */
+  children?: React.ReactNode;
 };
 
 const rgba = (hex: string, a: number) => {
@@ -31,11 +33,12 @@ const rgba = (hex: string, a: number) => {
 const ll = (p: LatLng) => ({ latitude: p.lat, longitude: p.lng });
 
 export const ZoneMap = forwardRef<ZoneMapHandle, Props>(function ZoneMap(
-  { fire, you, mapType, plumeHeading, plumeHalfDeg, plumeLenM, height, onMoveFire, tapToPlace }, ref,
+  { fire, you, mapType, plumeHeading, plumeHalfDeg, plumeLenM, height, onMoveFire, tapToPlace, children }, ref,
 ) {
   const map = useRef<MapView>(null);
   useImperativeHandle(ref, () => ({
     frame: (radiusM) => map.current?.animateToRegion(regionFor(fire, radiusM), 450),
+    goTo: (p, radiusM) => map.current?.animateToRegion(regionFor(p, radiusM), 450),
   }), [fire.lat, fire.lng]);
 
   // No signal + map areas saved in setup -> draw our own aerial tiles (Apple's need signal).
@@ -80,6 +83,8 @@ export const ZoneMap = forwardRef<ZoneMapHandle, Props>(function ZoneMap(
             <Text style={{ color: C.text, fontFamily: F.narrowBold, fontSize: 15, backgroundColor: 'rgba(0,0,0,0.7)', paddingHorizontal: 3, marginTop: 2 }}>FIRE</Text>
           </View>
         </Marker>
+
+        {children}
 
         {you && (
           <Marker coordinate={ll(you)} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}>

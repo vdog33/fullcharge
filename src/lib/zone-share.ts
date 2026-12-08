@@ -6,6 +6,7 @@ import { supabase } from './supabase';
 import { BETA } from '../config';
 import { myPushToken } from './push';
 import { checkIn } from './checkins';
+import { myDepartments } from './departments';
 
 /** BETA: one open test zone — no sign-in, no code; everyone on the beta sees and can update every scene in it.
  *  (supabase/migrations/0007_open_test_zone.sql). Invite-only groups still work alongside it for signed-in users. */
@@ -32,8 +33,15 @@ export async function myGroups(): Promise<(ZoneGroup & { unit: string })[]> {
   if (!u.user) return open;
   const { data, error } = await sb.from('zone_members').select('unit, zone_groups(id, name, invite_code, created_by)').eq('user_id', u.user.id);
   msg(error);
-  return [...open, ...(data ?? []).map((r: { unit: string; zone_groups: ZoneGroup | ZoneGroup[] }) => ({ ...(Array.isArray(r.zone_groups) ? r.zone_groups[0] : r.zone_groups), unit: r.unit }))
-    .filter((g) => g.id !== OPEN_ZONE_ID)];
+  const direct = (data ?? []).map((r: { unit: string; zone_groups: ZoneGroup | ZoneGroup[] }) => ({ ...(Array.isArray(r.zone_groups) ? r.zone_groups[0] : r.zone_groups), unit: r.unit }))
+    .filter((g) => g.id !== OPEN_ZONE_ID);
+  // Zones my department is in count as mine too (scenes, alerts, preplans) — no per-person zone join needed.
+  const unit = await getMyUnit();
+  const viaDept = (await myDepartments().catch(() => [])).flatMap((d) => d.zones)
+    .filter((z) => !direct.some((g) => g.id === z.id))
+    .filter((z, i, a) => a.findIndex((x) => x.id === z.id) === i)
+    .map((z) => ({ id: z.id, name: z.name, invite_code: '', created_by: '', unit }));
+  return [...open, ...direct, ...viaDept];
 }
 export async function createZone(name: string, unit: string) {
   const { data, error } = await need().rpc('create_zone', { p_name: name, p_unit: unit }); msg(error);

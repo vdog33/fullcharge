@@ -431,3 +431,80 @@ test('Offline VIN: fuel type comes through, and old files without fuel still wor
   const old: VinDb = { ...db, fuel: undefined, schemas: { '1': [['FW1E*|*', 0, -1]] } };
   assert.equal(decodeOffline(old, '1FTFW1E50PF123456', 2023)!.fuelPrimary, undefined);
 });
+
+// ---- Preplans ----
+import { checkPreplan, matchPreplan, nearbyPreplans, preplanIdFromRef, preplanRef, sortSpots, spotKind, telHref } from '../src/lib/preplans-core.ts';
+
+test('preplan phone links', () => {
+  assert.equal(telHref('(760) 555-0100'), 'tel:7605550100');
+  assert.equal(telHref('+1 760.555.0100'), 'tel:+17605550100');
+  assert.equal(telHref('760-555-0100 x12'), 'tel:7605550100,12');
+  assert.equal(telHref('760 555 0100 ext. 4'), 'tel:7605550100,4');
+  assert.equal(telHref('call the gate'), null);
+  assert.equal(telHref('12'), null);
+});
+
+test('preplan checks before save', () => {
+  const ok = { name: 'SDG&E Melrose', lat: 33.2, lng: -117.24, notes: '', spots: [], contacts: [{ label: 'Control room 24/7', phone: '760-555-0100' }] };
+  assert.deepEqual(checkPreplan(ok), []);
+  assert.ok(checkPreplan({ ...ok, name: ' ' }).some((m) => m.includes('name')));
+  assert.ok(checkPreplan({ ...ok, lat: 0, lng: 0 }).some((m) => m.includes('map')));
+  assert.ok(checkPreplan({ ...ok, contacts: [{ label: 'Gate', phone: 'nope' }] }).some((m) => m.includes('phone')));
+  assert.ok(checkPreplan({ ...ok, spots: [{ id: 'a', kind: 'knox', label: '', lat: 33.2, lng: -117.24 }] }).some((m) => m.includes('label')));
+});
+
+test('preplans near a scene: approved only, closest first, spots count', () => {
+  const at = { lat: 33.2, lng: -117.24 };
+  const far = offsetM(at, 2000, 0);
+  const list = [
+    { id: 'a', status: 'approved' as const, lat: offsetM(at, 250, 0).lat, lng: offsetM(at, 250, 0).lng, spots: [] },
+    { id: 'b', status: 'approved' as const, lat: offsetM(at, 100, 0).lat, lng: offsetM(at, 100, 0).lng, spots: [] },
+    { id: 'c', status: 'draft' as const, lat: at.lat, lng: at.lng, spots: [] },
+    // site pin is far, but its EV-charger shut-off is right here
+    { id: 'd', status: 'approved' as const, lat: far.lat, lng: far.lng, spots: [{ id: 's', kind: 'charger_shutoff' as const, label: 'EPO', lat: at.lat, lng: at.lng }] },
+  ];
+  assert.deepEqual(nearbyPreplans(list, at).map((p) => p.id), ['d', 'b', 'a']);
+  assert.deepEqual(nearbyPreplans(list, at, 150).map((p) => p.id), ['d', 'b']);
+});
+
+test('preplan refs, search, spot order', () => {
+  assert.equal(preplanIdFromRef(preplanRef('abc')), 'abc');
+  assert.equal(preplanIdFromRef('vehicle:model-y'), null);
+  assert.equal(preplanIdFromRef(null), null);
+  assert.ok(matchPreplan({ name: 'SDG&E Melrose', address: 'Melrose Dr, Vista' }, 'melrose vista'));
+  assert.ok(!matchPreplan({ name: 'SDG&E Melrose', address: '' }, 'oceanside'));
+  assert.equal(spotKind('nope').key, 'other');
+  const s = sortSpots([{ id: '1', kind: 'knox', label: 'Knox', lat: 0, lng: 0 }, { id: '2', kind: 'elec_shutoff', label: 'Main', lat: 0, lng: 0 }]);
+  assert.equal(s[0].kind, 'elec_shutoff');
+});
+
+import { prefetchPlan, sizeLabel, staleMedia } from '../src/lib/preplans-core.ts';
+test('preplan files kept on the iPad: own department everything, zone departments photos, drafts nothing', () => {
+  const mk = (id: string, dept: string, status: 'approved' | 'draft', bytes: number[]) => ({
+    id, department_id: dept, kind: 'charging' as const, name: id, address: '', lat: 33.2, lng: -117.2, notes: '', contacts: [], status, updated_at: '',
+    docs: [{ path: `${id}/plan.pdf`, bytes: 5_000_000 }],
+    spots: bytes.map((b, i) => ({ id: `${i}`, kind: 'elec_shutoff' as const, label: 'x', lat: 33.2, lng: -117.2, photo: { path: `${id}/${i}.jpg`, bytes: b } })),
+  });
+  const list = [mk('vista', 'VISTA', 'approved', [200_000]), mk('ocean', 'OCEAN', 'approved', [150_000]), mk('draft', 'VISTA', 'draft', [200_000])];
+  const plan = prefetchPlan(list, ['VISTA'], new Set());
+  assert.deepEqual(plan.get.map((m) => m.path), ['vista/0.jpg', 'vista/plan.pdf', 'ocean/0.jpg']); // own dept first; other dept: photos only
+  assert.equal(plan.keepBytes, 5_350_000);
+  assert.deepEqual(prefetchPlan(list, ['VISTA'], new Set(['vista/0.jpg'])).get.map((m) => m.path), ['vista/plan.pdf', 'ocean/0.jpg']);
+  const tight = prefetchPlan(list, ['VISTA'], new Set(), 400_000);                  // budget: own photo + other photo fit, PDF skipped
+  assert.deepEqual(tight.get.map((m) => m.path), ['vista/0.jpg', 'ocean/0.jpg']);
+  assert.equal(tight.skipped, 1);
+  // ocean/plan.pdf was opened once: kept while the preplan exists; gone preplans and draft photos are cleaned up
+  assert.deepEqual(staleMedia(['vista/0.jpg', 'ocean/plan.pdf', 'gone/1.jpg', 'draft/0.jpg', 'scene/a.pdf'], list, ['VISTA'], ['scene/a.pdf']), ['gone/1.jpg', 'draft/0.jpg']);
+  assert.equal(sizeLabel(180_000), '176 KB');
+  assert.equal(sizeLabel(3_400_000), '3.2 MB');
+});
+
+import * as webKinds from '../admin-web/kinds.js';
+import { PREPLAN_KINDS as APP_PREPLAN_KINDS, SPOT_KINDS as APP_SPOT_KINDS, PHOTO_MAX_W, PHOTO_QUALITY, PDF_MAX_BYTES } from '../src/lib/preplans-core.ts';
+test('computer admin uses the same preplan lists and photo/PDF limits as the app', () => {
+  assert.deepEqual(webKinds.SPOT_KINDS, APP_SPOT_KINDS);
+  assert.deepEqual(webKinds.PREPLAN_KINDS, APP_PREPLAN_KINDS);
+  assert.equal(webKinds.PHOTO_MAX_W, PHOTO_MAX_W);
+  assert.equal(webKinds.PHOTO_QUALITY, PHOTO_QUALITY);
+  assert.equal(webKinds.PDF_MAX_BYTES, PDF_MAX_BYTES);
+});

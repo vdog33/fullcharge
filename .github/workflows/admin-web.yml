@@ -1,0 +1,32 @@
+# Publishes the computer Admin (admin-web/) to GitHub Pages: https://vdog33.github.io/fullcharge/
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+# config.js is written from eas.json's public Supabase URL + publishable key (the same ones the app ships with).
+name: Admin website
+on:
+  push:
+    branches: [main]
+    paths: ['admin-web/**', 'eas.json', '.github/workflows/admin-web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write config.js
+        run: |
+          node -e '
+            const e = require("./eas.json").build.production.env;
+            const url = e.EXPO_PUBLIC_SUPABASE_URL, key = e.EXPO_PUBLIC_SUPABASE_ANON_KEY || e.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+            if (!url || !key) { console.error("Supabase URL/key missing in eas.json build.production.env"); process.exit(1); }
+            require("fs").writeFileSync("admin-web/config.js", "window.FC_CONFIG = " + JSON.stringify({ url, key }) + ";\n");'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: admin-web }
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -13,7 +13,7 @@ import { C, F, R } from '../src/theme';
 // Corner menu: set-up and extras — not on-scene buttons.
 const MENU: [string, string, IconName][] = [
   ['Isolation zones + map', '/zones', 'pin'], ['Recents', '/recents', 'clock'], ['Scene-ready setup', '/setup', 'check'], ['Quick guide', '/welcome?page=guide', 'book'], ['Watch the intro', '/intro?replay=1', 'eye'],
-  ['Zone sharing', '/zone', 'users'], ['Downloads', '/settings/downloads', 'dl'], ['ID History', '/history', 'id'], ['Settings', '/settings', 'gear'],
+  ['Zone sharing', '/zone', 'users'], ['Preplans', '/preplan', 'doc'], ['Admin (chiefs)', '/admin', 'gear'], ['Downloads', '/settings/downloads', 'dl'], ['ID History', '/history', 'id'], ['Settings', '/settings', 'gear'],
 ];
 
 export default function Home() {
@@ -73,7 +73,7 @@ function Big({ title, sub, icon, tone, hot, h, onPress }: { title: string; sub?:
         borderColor: red ? C.red : hot ? C.redText : C.line, backgroundColor: red ? C.red : C.surface, opacity: pressed ? 0.85 : 1 })}>
       <Icon name={icon} size={52} />
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.text, fontFamily: F.black, fontSize: 40, letterSpacing: 1 }} adjustsFontSizeToFit numberOfLines={1}>{title}</Text>
+        <Text style={{ color: C.text, fontFamily: F.black, fontSize: 40, letterSpacing: 1 }} adjustsFontSizeToFit minimumFontScale={0.4} numberOfLines={1}>{title}</Text>
         {!!sub && <Text style={{ color: hot ? C.redText : C.muted, fontFamily: F.display, fontSize: 19 }}>{sub}</Text>}
       </View>
       <Icon name="chev" size={32} />
