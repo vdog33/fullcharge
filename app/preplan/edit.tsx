@@ -1,16 +1,18 @@
-// Chief's preplan editor — built so a chief can do it without calling anyone:
-// 1) name it, 2) tap the map where the site is, 3) pick a kind of spot and tap the map to drop it (drag to fine-tune),
+// Chief's preplan editor — built so a chief can do it without calling anyone, at the desk or walking the site:
+// 1) name it, 2) put the site on the map, 3) mark spots — tap the map, OR stand at the spot and tap
+//    "Mark where I'm standing" (GPS) and take the photo right there (e.g. the high-energy shut-off),
 // 4) add contacts and notes, 5) Save. Saved preplans are drafts until a chief taps Approve on the preplan page.
-// Primary action: Save draft.
+// Primary action: Save draft. Field marking (yellow) is secondary.
 import React, { useEffect, useRef, useState } from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import MapView from 'react-native-maps';
 import { Btn, Chips, H2, Input, Muted, Notice } from '../../src/components/ui';
 import { SitePin, SpotPin } from '../../src/components/PreplanMarks';
 import { getPreplan, savePreplan } from '../../src/lib/preplans';
-import { checkPreplan, Contact, newSpotId, PREPLAN_KINDS, PreplanKind, Spot, SPOT_KINDS, SpotKind, spotKind } from '../../src/lib/preplans-core';
-import { lastFix, quickFix } from '../../src/lib/here';
+import { checkPreplan, Contact, Media, newSpotId, PREPLAN_KINDS, PreplanKind, Spot, SPOT_KINDS, SpotKind, spotKind } from '../../src/lib/preplans-core';
+import { lastFix, quickFix, sharpen } from '../../src/lib/here';
+import { addSpotPhoto, localUri, removeMedia } from '../../src/lib/preplan-media';
 import { LatLng, regionFor } from '../../src/lib/geo';
 import { C, F, S } from '../../src/theme';
 
@@ -36,12 +38,16 @@ export default function PreplanEdit() {
   const [problems, setProblems] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(!id);
+  const [pid, setPid] = useState<string | undefined>(id); // set after the first save (photos need it)
+  const [docs, setDocs] = useState<Media[]>([]);
+  const [gps, setGps] = useState('');
+  const [photoBusy, setPhotoBusy] = useState<string | null>(null);
 
   useEffect(() => {
     if (id) getPreplan(id).then((p) => {
       if (p) {
         setGroupId(p.group_id); setName(p.name); setKind(p.kind); setAddress(p.address); setSite({ lat: p.lat, lng: p.lng });
-        setSpots(p.spots); setContacts(p.contacts); setNotes(p.notes); setStart({ lat: p.lat, lng: p.lng }); setMode('elec_shutoff');
+        setSpots(p.spots); setContacts(p.contacts); setNotes(p.notes); setDocs(p.docs ?? []); setStart({ lat: p.lat, lng: p.lng }); setMode('elec_shutoff');
       }
       setLoaded(true);
     });
@@ -56,16 +62,54 @@ export default function PreplanEdit() {
   const setSpot = (sid: string, p: Partial<Spot>) => setSpots((l) => l.map((s) => (s.id === sid ? { ...s, ...p } : s)));
   const setContact = (i: number, p: Partial<Contact>) => setContacts((l) => l.map((c, j) => (j === i ? { ...c, ...p } : c)));
 
-  async function save() {
-    const draft = { name, kind, address, lat: site?.lat ?? 0, lng: site?.lng ?? 0, notes, spots, contacts };
+  /** Save the draft (quietly, without leaving) — photos need the preplan to exist first. */
+  async function saveDraft(overrides: { spots?: Spot[]; site?: LatLng } = {}): Promise<string | null> {
+    const at = overrides.site ?? site;
+    const draft = { name, kind, address, lat: at?.lat ?? 0, lng: at?.lng ?? 0, notes, spots: overrides.spots ?? spots, contacts, docs };
     const bad = checkPreplan(draft);
     setProblems(bad);
-    if (bad.length) return;
-    if (!groupId) return setProblems(['No zone picked — open Preplans from the menu and tap Add.']);
+    if (bad.length) return null;
+    if (!groupId) { setProblems(['No zone picked — open Preplans from the menu and tap Add.']); return null; }
+    const p = await savePreplan({ ...draft, id: pid, group_id: groupId });
+    setPid(p.id);
+    return p.id;
+  }
+  async function save() {
     setBusy(true);
-    try { const p = await savePreplan({ ...draft, id, group_id: groupId }); r.replace(`/preplan/${p.id}`); }
+    try { const done = await saveDraft(); if (done) r.replace(`/preplan/${done}`); }
     catch (e) { setProblems([(e as Error).message]); }
     setBusy(false);
+  }
+
+  // ---- In the field: stand at the spot, mark it by GPS, take its photo ----
+  async function markHere() {
+    setGps('Getting a GPS fix — hold still…');
+    const f = await sharpen(12000).catch(() => null);
+    if (!f) { setGps('No GPS fix — step outside or tap the map instead.'); return; }
+    setGps(f.acc ? `Marked · GPS ±${Math.round(f.acc * 3.28084)} ft${f.acc > 15 ? ' — drag the pin if it is off' : ''}` : 'Marked');
+    const at = { lat: f.lat, lng: f.lng };
+    map.current?.animateToRegion(regionFor(at, 40), 400);
+    if (mode === 'site' || !site) { setSite(at); setMode('elec_shutoff'); return; }
+    const spot: Spot = { id: newSpotId(), kind: mode, label: spotKind(mode).label, lat: at.lat, lng: at.lng };
+    const next = [...spots, spot];
+    setSpots(next);
+    await takePhoto(spot.id, true, next);
+  }
+  async function takePhoto(spotId: string, fromCamera: boolean, list = spots) {
+    setPhotoBusy(spotId);
+    try {
+      const preplanId = pid ?? (await saveDraft({ spots: list }));
+      if (!preplanId) { setPhotoBusy(null); return; }
+      const m = await addSpotPhoto(preplanId, spotId, fromCamera);
+      if (m) {
+        const old = list.find((s) => s.id === spotId)?.photo;
+        const withPhoto = list.map((s) => (s.id === spotId ? { ...s, photo: m } : s));
+        setSpots(withPhoto);
+        await saveDraft({ spots: withPhoto }); // the photo is saved with the preplan straight away
+        if (old) removeMedia(old.path);
+      }
+    } catch (e) { setProblems([(e as Error).message]); }
+    setPhotoBusy(null);
   }
 
   if (!loaded) return <View style={{ flex: 1, backgroundColor: C.bg, padding: S.md }}><Muted>Loading…</Muted></View>;
@@ -88,7 +132,10 @@ export default function PreplanEdit() {
     <View style={{ gap: S.sm }}>
       <Chips label="What does a tap put on the map?" square value={mode} onChange={(k) => setMode(k as Mode)}
         options={[{ key: 'site', label: site ? 'Move the site pin' : 'The site' }, ...SPOT_KINDS.map((k) => ({ key: k.key, label: k.short === k.label ? k.label : `${k.short} · ${k.label}` }))]} />
-      <Muted>Drag a pin to fine-tune it.</Muted>
+      <Btn tone="hazmat" icon="loc" label={mode === 'site' || !site ? "Mark the site where I'm standing" : `Mark ${spotKind(mode).short} where I'm standing`}
+        sub={mode === 'site' || !site ? 'Uses GPS' : 'Uses GPS, then opens the camera for its photo'} onPress={markHere} />
+      {!!gps && <Text style={{ color: C.hazmat, fontWeight: '700', fontSize: 17 }}>{gps}</Text>}
+      <Muted>At the desk: tap the map instead. Drag a pin to fine-tune it.</Muted>
     </View>
   );
 
@@ -104,7 +151,17 @@ export default function PreplanEdit() {
           <Text style={{ color: spotKind(s.kind).color, fontFamily: F.narrowBold, fontSize: 17 }}>{i + 1}. {spotKind(s.kind).label}</Text>
           <Input label="Label" value={s.label} onChangeText={(t) => setSpot(s.id, { label: t })} placeholder="e.g. Main disconnect — east wall" />
           <Input label="Note (optional)" value={s.note ?? ''} onChangeText={(t) => setSpot(s.id, { note: t })} placeholder="e.g. Key in Knox box" />
-          <Btn tone="danger" size="sm" icon="x" label="Remove this spot" onPress={() => setSpots((l) => l.filter((x) => x.id !== s.id))} />
+          {s.photo && <Image source={{ uri: localUri(s.photo.path) }} style={{ width: '100%', height: 180, borderRadius: 8, backgroundColor: '#000' }} resizeMode="contain" accessibilityLabel={`Photo: ${s.label}`} />}
+          <View style={{ flexDirection: 'row', gap: S.sm, flexWrap: 'wrap' }}>
+            <View style={{ flexGrow: 1, flexBasis: 160 }}>
+              <Btn tone="neutral" accent="yellow" icon="cam" label={photoBusy === s.id ? 'Saving photo…' : s.photo ? 'Retake photo' : 'Take photo'} disabled={!!photoBusy} reason="Saving the last photo…"
+                onPress={() => takePhoto(s.id, true)} />
+            </View>
+            <View style={{ flexGrow: 1, flexBasis: 160 }}>
+              <Btn tone="outline" icon="img" label="From library" disabled={!!photoBusy} reason="Saving the last photo…" onPress={() => takePhoto(s.id, false)} />
+            </View>
+          </View>
+          <Btn tone="danger" size="sm" icon="x" label="Remove this spot" onPress={() => { if (s.photo) removeMedia(s.photo.path); setSpots((l) => l.filter((x) => x.id !== s.id)); }} />
         </View>
       ))}
 
@@ -129,7 +186,7 @@ export default function PreplanEdit() {
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <Stack.Screen options={{ title: id ? 'Edit preplan' : 'New preplan' }} />
+      <Stack.Screen options={{ title: pid ? 'Edit preplan' : 'New preplan' }} />
       {wide ? (
         <View style={{ flex: 1, flexDirection: 'row', gap: S.md, padding: S.md }}>
           <View style={{ flex: 1, gap: S.sm }}>{mapBox}{marking}</View>

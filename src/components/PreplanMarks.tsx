@@ -4,6 +4,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { Marker } from 'react-native-maps';
 import { Preplan, spotKind, Spot } from '../lib/preplans-core';
+import { Icon } from './Icon';
 import { C, F } from '../theme';
 
 export function SpotPin({ spot, big, onPress, draggable, onDragEnd }: {
@@ -14,10 +15,13 @@ export function SpotPin({ spot, big, onPress, draggable, onDragEnd }: {
     <Marker coordinate={{ latitude: spot.lat, longitude: spot.lng }} anchor={{ x: 0.5, y: 1 }} tracksViewChanges={false}
       onPress={onPress} draggable={draggable}
       onDragEnd={onDragEnd ? (e) => { const c = e.nativeEvent.coordinate; onDragEnd(c.latitude, c.longitude); } : undefined}
-      accessibilityLabel={`${k.label}: ${spot.label}`}>
+      accessibilityLabel={`${k.label}: ${spot.label}${spot.photo ? ' — tap for photo' : ''}`}>
       <View style={{ alignItems: 'center' }}>
         <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, backgroundColor: '#000', borderWidth: 2, borderColor: k.color }}>
-          <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: big ? 17 : 15 }}>{k.short}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: big ? 17 : 15 }}>{k.short}</Text>
+            {!!spot.photo && <Icon name="cam" size={14} color={k.color} />}
+          </View>
           {big && !!spot.label && <Text style={{ color: C.text, fontSize: 15, maxWidth: 160 }} numberOfLines={1}>{spot.label}</Text>}
         </View>
         <View style={{ width: 2, height: 8, backgroundColor: k.color }} />
@@ -44,13 +48,13 @@ export function SitePin({ p, onPress }: { p: Pick<Preplan, 'lat' | 'lng' | 'name
 }
 
 /** Everything for a list of preplans. `detail` = show each spot's label too (the preplan you're working). */
-export function PreplanMarks({ list, detailId, onOpen }: { list: Preplan[]; detailId?: string | null; onOpen?: (p: Preplan) => void }) {
+export function PreplanMarks({ list, detailId, onOpen, onSpot }: { list: Preplan[]; detailId?: string | null; onOpen?: (p: Preplan) => void; onSpot?: (s: Spot, p: Preplan) => void }) {
   return (
     <>
       {list.map((p) => (
         <React.Fragment key={p.id}>
           <SitePin p={p} onPress={onOpen ? () => onOpen(p) : undefined} />
-          {p.spots.map((s) => <SpotPin key={`${p.id}-${s.id}`} spot={s} big={p.id === detailId} />)}
+          {p.spots.map((s) => <SpotPin key={`${p.id}-${s.id}`} spot={s} big={p.id === detailId} onPress={onSpot ? () => onSpot(s, p) : undefined} />)}
         </React.Fragment>
       ))}
     </>

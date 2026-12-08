@@ -7,9 +7,10 @@ import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-rou
 import MapView from 'react-native-maps';
 import { Btn, Muted, Notice } from '../../src/components/ui';
 import { PreplanPanel } from '../../src/components/PreplanPanel';
+import { SpotPhoto } from '../../src/components/SpotPhoto';
 import { SitePin, SpotPin } from '../../src/components/PreplanMarks';
 import { approvePreplan, canEditZone, deletePreplan, getPreplan } from '../../src/lib/preplans';
-import { Preplan } from '../../src/lib/preplans-core';
+import { Preplan, Spot } from '../../src/lib/preplans-core';
 import { regionFor } from '../../src/lib/geo';
 import { C, S } from '../../src/theme';
 
@@ -22,6 +23,7 @@ export default function PreplanPage() {
   const [chief, setChief] = useState(false);
   const [err, setErr] = useState('');
   const map = useRef<MapView>(null);
+  const [photo, setPhoto] = useState<Spot | null>(null);
 
   useFocusEffect(useCallback(() => {
     getPreplan(id).then((x) => { setP(x); if (x) canEditZone(x.group_id).then(setChief).catch(() => {}); });
@@ -36,8 +38,9 @@ export default function PreplanPage() {
       <MapView ref={map} style={{ flex: 1 }} mapType="hybrid" initialRegion={regionFor(p, 150)} rotateEnabled={false} pitchEnabled={false}
         showsPointsOfInterest={false} userInterfaceStyle="dark" showsUserLocation>
         <SitePin p={p} />
-        {p.spots.map((s) => <SpotPin key={s.id} spot={s} big />)}
+        {p.spots.map((s) => <SpotPin key={s.id} spot={s} big onPress={() => setPhoto(s)} />)}
       </MapView>
+      <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
     </View>
   );
   const actions = (

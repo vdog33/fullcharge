@@ -8,11 +8,13 @@ export type SpotKind =
   | 'elec_shutoff' | 'charger_shutoff' | 'battery' | 'charger' | 'gas_shutoff' | 'water_shutoff'
   | 'knox' | 'fdc' | 'hydrant' | 'entrance' | 'staging' | 'hazard' | 'other';
 
-export type Spot = { id: string; kind: SpotKind; label: string; lat: number; lng: number; note?: string };
+/** A file in the preplan-media bucket: <preplan id>/<name>. bytes lets the app plan storage before downloading. */
+export type Media = { path: string; bytes: number; label?: string };
+export type Spot = { id: string; kind: SpotKind; label: string; lat: number; lng: number; note?: string; photo?: Media };
 export type Contact = { label: string; phone: string };
 export type Preplan = {
   id: string; group_id: string; kind: PreplanKind; name: string; address: string; lat: number; lng: number;
-  notes: string; spots: Spot[]; contacts: Contact[]; status: 'draft' | 'approved';
+  notes: string; spots: Spot[]; contacts: Contact[]; docs?: Media[]; status: 'draft' | 'approved';
   approved_at?: string | null; updated_at: string;
 };
 
@@ -56,8 +58,9 @@ export function telHref(phone: string): string | null {
 }
 
 /** What's wrong before saving — empty list = OK. Plain words, shown as-is. */
-export function checkPreplan(p: Pick<Preplan, 'name' | 'lat' | 'lng' | 'spots' | 'contacts' | 'notes'>): string[] {
+export function checkPreplan(p: Pick<Preplan, 'name' | 'lat' | 'lng' | 'spots' | 'contacts' | 'notes'> & { docs?: Media[] }): string[] {
   const out: string[] = [];
+  if ((p.docs?.length ?? 0) > 6) out.push('Too many PDFs (6 max).');
   if (p.name.trim().length < 2) out.push('Give it a name.');
   if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng) || (p.lat === 0 && p.lng === 0)) out.push('Put the site on the map.');
   if (p.notes.length > 4000) out.push('Notes are too long (4,000 characters max).');
@@ -95,3 +98,47 @@ export function matchPreplan(p: Pick<Preplan, 'name' | 'address'>, q: string): b
 }
 
 export const newSpotId = () => Math.random().toString(36).slice(2, 10);
+
+// ---- Offline photos / PDFs: keep the iPad small ----
+// Text and pins (a few KB each) are always kept. Files are the heavy part, so:
+//  * spot PHOTOS are saved ahead of time only for approved preplans inside the map areas the crew saved in setup
+//    (their response area + neighbours), up to a budget;
+//  * PDFs are never saved ahead — they download when opened, or when that preplan is on your scene;
+//  * the preplan on your scene gets everything (photos + PDFs) right away.
+export type Box = { n: number; s: number; e: number; w: number };
+export const MEDIA_BUDGET_BYTES = 200 * 1024 * 1024;
+export const PHOTO_MAX_W = 1280;     // px — enough to read a breaker label
+export const PHOTO_QUALITY = 0.55;   // JPEG — ~150–250 KB a photo
+export const PDF_MAX_BYTES = 15 * 1024 * 1024;
+
+const inBox = (b: Box, lat: number, lng: number) => lat <= b.n && lat >= b.s && lng <= b.e && lng >= b.w;
+export const preplanInAreas = (p: Pick<Preplan, 'lat' | 'lng' | 'spots'>, areas: Box[]) =>
+  areas.some((b) => inBox(b, p.lat, p.lng) || p.spots.some((s) => inBox(b, s.lat, s.lng)));
+
+export const photosOf = (p: Pick<Preplan, 'spots'>) => p.spots.flatMap((s) => (s.photo ? [s.photo] : []));
+export const allMediaOf = (p: Pick<Preplan, 'spots' | 'docs'>) => [...photosOf(p), ...(p.docs ?? [])];
+
+/** Which photos to save ahead of time, smallest set first, never over budget. `have` = paths already on the iPad. */
+export function prefetchPlan(list: Preplan[], areas: Box[], have: Set<string>, budget = MEDIA_BUDGET_BYTES): { get: Media[]; keepBytes: number; skipped: number } {
+  const want = list.filter((p) => p.status === 'approved' && preplanInAreas(p, areas)).flatMap(photosOf);
+  let used = 0, skipped = 0;
+  const get: Media[] = [];
+  const seen = new Set<string>();
+  for (const m of want) {
+    if (seen.has(m.path)) continue;
+    seen.add(m.path);
+    if (used + m.bytes > budget) { skipped++; continue; }
+    used += m.bytes;
+    if (!have.has(m.path)) get.push(m);
+  }
+  return { get, keepBytes: used, skipped };
+}
+
+/** Saved files no longer needed (preplan gone, photo replaced, or outside the areas) — safe to delete. */
+export function staleMedia(have: string[], list: Preplan[], areas: Box[], keepAlso: string[] = []): string[] {
+  const keep = new Set([...keepAlso, ...list.filter((p) => p.status === 'approved' && preplanInAreas(p, areas)).flatMap((p) => photosOf(p).map((m) => m.path))]);
+  return have.filter((h) => !keep.has(h));
+}
+
+/** "180 KB", "3.2 MB" */
+export const sizeLabel = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);

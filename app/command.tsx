@@ -16,8 +16,10 @@ import { Checkin, checkIn, CheckStatus, deviceId, listCheckins, watchCheckins } 
 import { ShareToZoneBtn } from '../src/components/ShareToZoneBtn';
 import { PreplanMarks } from '../src/components/PreplanMarks';
 import { PreplanPanel } from '../src/components/PreplanPanel';
+import { SpotPhoto } from '../src/components/SpotPhoto';
+import { ensureAllFor } from '../src/lib/preplan-media';
 import { cachedPreplans, getPreplan, refreshPreplans } from '../src/lib/preplans';
-import { nearbyPreplans, Preplan, preplanIdFromRef, preplanRef } from '../src/lib/preplans-core';
+import { nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
 import { useFacing } from '../src/lib/facing';
 import { GUIDE_147_SECTIONS } from '../src/data/content';
 import { ZONES } from '../src/data/catalog';
@@ -164,6 +166,9 @@ export default function Command() {
   useEffect(() => { cachedPreplans().then(setPreplans); refreshPreplans().then((x) => setPreplans(x.list)).catch(() => {}); }, []);
   // A shared scene that points at a preplan: everyone in the zone opens the same preplan.
   const refPreplan = preplanIdFromRef(focus.ref);
+  const [photo, setPhoto] = useState<Spot | null>(null);
+  // The preplan on my scene: pull all its photos and PDFs now, while there's still signal.
+  useEffect(() => { if (focus.preplan) ensureAllFor(focus.preplan).catch(() => {}); }, [focus.preplan?.id, focus.preplan?.updated_at]);
   useEffect(() => {
     if (!refPreplan || focus.preplan?.id === refPreplan) return;
     getPreplan(refPreplan).then((p) => { if (p) { setFocus((f) => ({ ...f, preplan: p })); setPane((x) => (x === 'Map' ? x : 'Preplan')); } });
@@ -395,8 +400,9 @@ export default function Command() {
       <ZoneMap ref={mapRef} key={live?.id ?? 'mine'} fire={focus.at} you={lastFix()} mapType="satellite" height={mapH}
         plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? ZONES.plume_day_spread_deg : 0}
         plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing}>
-        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} />
+        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => setPhoto(sp)} />
       </ZoneMap>
+      <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
       {/* Map buttons: move the fire (tap where it is) and jump back to the scene. */}
       <View style={{ position: 'absolute', left: 8, bottom: 8, flexDirection: 'row', gap: 8 }} pointerEvents="box-none">
         {(!live || canEdit) && (

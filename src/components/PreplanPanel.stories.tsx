@@ -24,3 +24,7 @@ const sample: Preplan = {
 export const Approved: S = { render: () => <View style={{ maxWidth: 560 }}><PreplanPanel p={sample} /></View> };
 export const Draft: S = { render: () => <View style={{ maxWidth: 560 }}><PreplanPanel p={{ ...sample, status: 'draft' }} /></View> };
 export const Empty: S = { render: () => <View style={{ maxWidth: 560 }}><PreplanPanel p={{ ...sample, contacts: [], spots: [], notes: '' }} /></View> };
+
+// Spot photo viewer, "no photo" state (the photo states need a device / storage).
+import { SpotPhoto } from './SpotPhoto';
+export const SpotPhotoNone: S = { name: 'Spot photo — no photo', render: () => <SpotPhoto spot={sample.spots[0]} onClose={() => {}} /> };

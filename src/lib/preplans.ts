@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { myGroups, OPEN_ZONE_ID } from './zone-share';
 import type { Preplan } from './preplans-core';
+import { syncPreplanMedia } from './preplan-media';
 
 const CACHE_KEY = 'fullcharge.preplans.v1';
 let mem: Preplan[] | null = null;
@@ -29,6 +30,7 @@ export async function refreshPreplans(): Promise<{ list: Preplan[]; offline: boo
     msg(error);
     mem = (data ?? []) as Preplan[];
     await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(mem)).catch(() => {});
+    syncPreplanMedia(mem).catch(() => {}); // photos for my map areas, in the background
     return { list: mem, offline: false };
   } catch {
     return { list: await cachedPreplans(), offline: true };
@@ -44,7 +46,7 @@ export async function getPreplan(id: string): Promise<Preplan | null> {
   } catch { return local; }
 }
 
-type Draft = Omit<Preplan, 'id' | 'status' | 'updated_at' | 'approved_at'> & { id?: string };
+export type Draft = Omit<Preplan, 'id' | 'status' | 'updated_at' | 'approved_at'> & { id?: string };
 
 /** Save as a draft (new or edited). Drafts never show on scene. */
 export async function savePreplan(p: Draft): Promise<Preplan> {
@@ -52,13 +54,13 @@ export async function savePreplan(p: Draft): Promise<Preplan> {
   const { data: u } = await sb.auth.getUser();
   if (!u.user && p.group_id !== OPEN_ZONE_ID) throw new Error('Sign in first (Settings) — only zone chiefs can add preplans.');
   const row = { group_id: p.group_id, kind: p.kind, name: p.name.trim(), address: p.address.trim(), lat: p.lat, lng: p.lng,
-    notes: p.notes, spots: p.spots, contacts: p.contacts.map((c) => ({ label: c.label.trim(), phone: c.phone.trim() })) };
+    notes: p.notes, spots: p.spots, docs: p.docs ?? [], contacts: p.contacts.map((c) => ({ label: c.label.trim(), phone: c.phone.trim() })) };
   const q = p.id
     ? sb.from('preplans').update({ ...row, status: 'draft' }).eq('id', p.id).select('*').single()
     : sb.from('preplans').insert({ ...row, created_by: u.user?.id ?? null }).select('*').single();
   const { data, error } = await q;
   msg(error);
-  await refreshPreplans();
+  refreshPreplans().catch(() => {});
   return data as Preplan;
 }
 
