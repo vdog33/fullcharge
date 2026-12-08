@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
-import { ActivityIndicator, Linking, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { takePendingVin } from '../src/lib/nav';
 import { powerFromVin } from '../src/lib/power-core';
@@ -40,6 +40,7 @@ export default function Search() {
   const [q, setQ] = useState('');
   const [chip, setChip] = useState<string | undefined>();
   const [openMake, setOpenMake] = useState<string | undefined>(); // brand whose models are dropped down in the grid
+  const [openModel, setOpenModel] = useState<string | undefined>(); // model whose generations are showing
   const [body, setBody] = useState<Body | undefined>(); // Cars · SUVs · Trucks · Vans · Heavy
   const [vin, setVin] = useState('');
   const [busy, setBusy] = useState(false);
@@ -86,19 +87,40 @@ export default function Search() {
     return [...m.entries()].map(([mk, set]) => ({ make: mk, models: set.size })).sort((a, b) => a.make.localeCompare(b.make));
   }, [index.length]);
   const filtering = q.trim().length >= 2 || !!make || !!body;
-  // Drop-down under a tapped brand: its models, newest first, one tap to the vehicle. "Show all" = the old full list.
+  // Drop-down under a tapped brand: brand -> model -> generation, with the side-view picture big at each step so the
+  // crew can match it to the car in front of them. A model with one sheet skips the generation step.
   const dropDown = (mk: string) => {
     const seed = searchVehicles('', mk).filter((v) => !body || seedBody(v.id) === body);
     const groups = groupGuides(smartSearchGuides('', body ? index.filter((g) => g.body === body) : index, mk, 5000));
+    const gens = (gs: Guide[]) => {
+      const m = new Map<string, Guide[]>();
+      gs.forEach((g) => m.set(g.years || 'Years not listed', [...(m.get(g.years || 'Years not listed') ?? []), g]));
+      return [...m.entries()].sort((a, b) => (b[1][0].yearFrom ?? 0) - (a[1][0].yearFrom ?? 0)); // newest first
+    };
     return (
-      <View style={{ backgroundColor: C.surface, borderColor: C.hazmat, borderWidth: 2, borderRadius: 14, padding: S.sm, gap: 2 }}
+      <View style={{ backgroundColor: C.surface, borderColor: C.hazmat, borderWidth: 2, borderRadius: 14, padding: S.sm, gap: S.sm }}
         accessibilityLabel={`${mk} models`}>
-        {seed.map((v) => <Row key={v.id} title={v.model} meta={`${v.years} · ${v.type}`} onPress={() => r.push(`/vehicle/${v.id}`)} />)}
+        {seed.map((v) => <Row key={v.id} lead={<SheetThumb vehicleId={v.id} width={DD_W} height={DD_H} />} title={v.model} meta={`${v.years} · ${v.type}`} onPress={() => r.push(`/vehicle/${v.id}`)} />)}
         {groups.slice(0, 40).map((gs) => {
           const label = `${gs[0].make} ${cleanModel(gs[0].model)}`;
-          const years = [...new Set(gs.map((g) => g.years))].join(' · ');
-          const pt = gs[0].powertrain ?? '';
-          return <Row key={label} lead={<SheetThumb guides={gs} width={THUMB_W} height={THUMB_H} remote={false} />} title={cleanModel(gs[0].model)} meta={`${years}${pt ? ` · ${pt}` : ''}`} onPress={() => r.push(guideHref(gs, label))} />;
+          const gg = gens(gs);
+          const one = gg.length === 1;
+          const isOpen = openModel === label;
+          return (
+            <View key={label} style={{ gap: S.sm }}>
+              <Row lead={<SheetThumb guides={gs} width={DD_W} height={DD_H} />} title={cleanModel(gs[0].model)}
+                meta={one ? gg[0][0] : `${gg.length} generations — tap to pick the year`}
+                onPress={() => (one ? r.push(guideHref(gs, label)) : setOpenModel(isOpen ? undefined : label))} />
+              {isOpen && gg.map(([years, g2]) => (
+                <Pressable key={years} onPress={() => r.push(guideHref(g2, `${label} ${years}`))} accessibilityRole="button"
+                  accessibilityLabel={`${label}, ${years}`}
+                  style={({ pressed }) => ({ marginLeft: S.md, borderRadius: 12, borderWidth: 2, borderColor: C.line, backgroundColor: pressed ? C.surface2 : C.bg, padding: S.sm, gap: 6 })}>
+                  <SheetThumb guides={g2} width={GEN_W} height={GEN_H} />
+                  <Text style={[st.body, { fontWeight: '800', fontSize: 19 }]}>{years}</Text>
+                </Pressable>
+              ))}
+            </View>
+          );
         })}
         {!seed.length && !groups.length && <Muted>No models on file yet — the list loads with signal.</Muted>}
         {groups.length > 40 && <Btn size="sm" tone="outline" icon="search" label={`Show all ${groups.length} ${mk} models`} onPress={() => { setChip(mk); setOpenMake(undefined); setQ(''); }} />}
@@ -179,12 +201,12 @@ export default function Search() {
           {brandHits && brandHits.length > 0 && (
             <>
               <H2>{brandHits.length === 1 ? 'Brand — tap it' : `Brands (${brandHits.length})`}</H2>
-              <BrandGrid brands={brandHits.slice(0, 8)} open={openMake} renderOpen={dropDown} onPick={(mk) => setOpenMake(openMake === mk ? undefined : mk)} />
+              <BrandGrid brands={brandHits.slice(0, 8)} open={openMake} renderOpen={dropDown} onPick={(mk) => { setOpenModel(undefined); setOpenMake(openMake === mk ? undefined : mk); }} />
             </>
           )}
           {!filtering && !q.trim() && (
             <>
-              <BrandGrid brands={brands} open={openMake} renderOpen={dropDown} onPick={(mk) => setOpenMake(openMake === mk ? undefined : mk)} />
+              <BrandGrid brands={brands} open={openMake} renderOpen={dropDown} onPick={(mk) => { setOpenModel(undefined); setOpenMake(openMake === mk ? undefined : mk); }} />
               {!index.length && (
                 <Card>
                   <Text style={st.body}>Only the 20 FULLCHARGE vehicles until the vehicle list loads (needs signal once).</Text>
@@ -278,4 +300,6 @@ export default function Search() {
 
 // Car drawing in each row: the top of the rescue sheet (side view), wide band.
 const THUMB_W = 104;
+const GEN_W = 300, GEN_H = 120;
+const DD_W = 150, DD_H = 64; // model rows in the drop-down: side view readable at arm's length // generation buttons: side view big enough to match against the car
 const THUMB_H = 44;
