@@ -291,7 +291,7 @@ export function TabBar<T extends string>({ tabs, value, onChange, label = 'Secti
                 <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={t.label}
                   style={({ pressed }) => [st.segBtn, { flexDirection: 'column', minHeight: 64, gap: 2 }, on ? { backgroundColor: '#FFF' } : pressed && { backgroundColor: C.surface2 }]}>
                   <Icon name={t.icon} size={22} color={on ? C.hazmatText : C.text} />
-                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[st.segText, { fontSize: 14 }, on && { color: C.hazmatText }]}>{t.label}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[st.segText, { fontSize: 15 }, on && { color: C.hazmatText }]}>{t.label}</Text>
                 </Pressable>
               );
             })}
@@ -512,5 +512,5 @@ export const st = StyleSheet.create({
   toast: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF', borderRadius: 12, paddingVertical: 6, paddingLeft: 14, paddingRight: 6 },
   toastBtn: { minHeight: 48, paddingHorizontal: 16, borderRadius: 10, borderWidth: 2, borderColor: C.hazmatText, justifyContent: 'center' },
   back: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingLeft: 6, paddingRight: 12, borderRadius: 12, borderWidth: 1.5, borderColor: C.line },
-  mock: { color: C.muted, borderColor: C.line, borderWidth: 1, textAlign: 'center', fontSize: 13, padding: 4, letterSpacing: 1 },
+  mock: { color: C.muted, borderColor: C.line, borderWidth: 1, textAlign: 'center', fontSize: 15, padding: 4, letterSpacing: 1 },
 });

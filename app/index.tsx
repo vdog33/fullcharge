@@ -39,7 +39,7 @@ export default function Home() {
         <Pressable onPress={() => setMenu(!menu)} accessibilityRole="button" accessibilityState={{ expanded: menu }} accessibilityLabel="Menu"
           style={({ pressed }) => ({ alignItems: 'center', justifyContent: 'center', minWidth: 64, minHeight: 56, paddingHorizontal: 8, borderRadius: R.card, borderWidth: 2, borderColor: menu ? C.text : C.line, backgroundColor: pressed || menu ? C.surface2 : 'transparent' })}>
           <Icon name={menu ? 'x' : 'menu'} size={24} />
-          <Text style={{ color: C.text, fontWeight: '700', fontSize: 14 }}>{menu ? 'Close' : 'Menu'}</Text>
+          <Text style={{ color: C.text, fontWeight: '700', fontSize: 15 }}>{menu ? 'Close' : 'Menu'}</Text>
         </Pressable>
       </View>
 

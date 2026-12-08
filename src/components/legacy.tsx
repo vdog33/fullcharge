@@ -50,10 +50,10 @@ export function Btn({ label, onPress, tone = 'neutral', big, sub, disabled }: {
 
 export const st = StyleSheet.create({
   body: { color: LC.text, fontSize: 16, lineHeight: 22 },
-  muted: { color: LC.muted, fontSize: 13, lineHeight: 18 },
+  muted: { color: LC.muted, fontSize: 15, lineHeight: 18 },
   card: { backgroundColor: LC.surface, borderColor: LC.border, borderWidth: 1, borderRadius: 10, padding: LS.md, gap: LS.sm },
   btn: { borderRadius: 10, paddingHorizontal: LS.lg, alignItems: 'center', justifyContent: 'center' },
   btnText: { fontFamily: narrowBold, letterSpacing: 0.6, textAlign: 'center' },
-  mock: { color: LC.muted, borderColor: LC.border, borderWidth: 1, textAlign: 'center', fontSize: 11, padding: 4, marginBottom: LS.sm, letterSpacing: 1 },
+  mock: { color: LC.muted, borderColor: LC.border, borderWidth: 1, textAlign: 'center', fontSize: 15, padding: 4, marginBottom: LS.sm, letterSpacing: 1 },
 });
 export const LS_ = LS;

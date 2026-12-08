@@ -101,8 +101,8 @@ export default function CameraId() {
       {phase === 'working' && (
         <View style={{ alignItems: 'center', gap: S.md, alignSelf: 'stretch' }}>
           <View style={{ flexDirection: 'row', gap: 8, alignSelf: 'stretch' }}>
-            {uri && <Image source={{ uri }} style={{ flex: 1, height: 220, borderRadius: 14 }} />}
-            {uri2 && <Image source={{ uri: uri2 }} style={{ flex: 1, height: 220, borderRadius: 14 }} />}
+            {uri && <Image source={{ uri }} style={{ flex: 1, height: 220, borderRadius: 14 }} accessible accessibilityLabel="Your photo" />}
+            {uri2 && <Image source={{ uri: uri2 }} style={{ flex: 1, height: 220, borderRadius: 14 }} accessible accessibilityLabel="Your second photo" />}
           </View>
           <ActivityIndicator color={C.text} size="large" />
           <Muted>Identifying…</Muted>

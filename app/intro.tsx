@@ -60,6 +60,9 @@ export default function Intro() {
         <WebView source={{ uri: page }} originWhitelist={['*']} allowFileAccess allowingReadAccessToURL={DIR}
           allowsInlineMediaPlayback mediaPlaybackRequiresUserAction={false} scrollEnabled={false} bounces={false}
           style={{ flex: 1, backgroundColor: '#000' }} containerStyle={{ backgroundColor: '#000' }}
+          // Text alternative for the video (WCAG 1.2): what it shows, for VoiceOver users. Skip is always on screen.
+          accessible accessibilityRole="image"
+          accessibilityLabel={'Intro video, about one minute, no speech. A crew reaches a crash and gets everyone out of the rig. The captain photographs the car with the iPad, FULLCHARGE identifies it and shows where to cut, and the scene is shared with the zone. A second engine opens it on the way in. Both crews free the driver just before the battery catches fire, then put the fire out. Use Skip to continue.'}
           onMessage={(e) => { const m = e.nativeEvent.data; if (m === 'ended' || m === 'error') finish(); if (m === 'muted') setMuted(true); }}
           onError={finish} />
       )}

@@ -68,7 +68,7 @@ export function ZoneDiagram({ fire, you, plumeHeading, plumeHalfDeg, plumeLenM, 
         <Svg width={w} height={height}>
           <Rect x={0} y={0} width={w} height={height} fill={C.surface} />
           <G>
-            <Path d={wedgePath(fpos.x, fpos.y, plumeHeading, plumeHalfDeg, px(plumeLenM))} fill={C.plume} fillOpacity={0.6} stroke={C.hot} strokeWidth={1} />
+            <Path d={wedgePath(fpos.x, fpos.y, plumeHeading, plumeHalfDeg, px(plumeLenM))} fill={C.plume} fillOpacity={0.6} stroke={C.hot} strokeWidth={2} />
             <Circle cx={fpos.x} cy={fpos.y} r={px(ZONES.cold_m)} stroke={C.cold} strokeWidth={2.5} fill="none" />
             <Circle cx={fpos.x} cy={fpos.y} r={px(ZONES.warm_m)} stroke={C.warm} strokeWidth={2.5} fill={C.warm} fillOpacity={0.06} />
             <Circle cx={fpos.x} cy={fpos.y} r={px(ZONES.hot_m)} stroke={C.hot} strokeWidth={3} fill={C.hot} fillOpacity={0.15} />

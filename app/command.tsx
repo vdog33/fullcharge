@@ -233,11 +233,11 @@ export default function Command() {
           </View>
         ))}
         {!showWho && responding.length > (wide ? 6 : 3) && <Text style={{ color: C.muted }}>+{responding.length - (wide ? 6 : 3)}</Text>}
-        <Text style={{ color: C.muted, fontSize: 13 }}>(not dispatch)</Text>
+        <Text style={{ color: C.muted, fontSize: 15 }}>(not dispatch)</Text>
       </Pressable>
       <Pressable onPress={() => choose(mine.status === 'responding' ? 'watching' : 'responding')} accessibilityRole="button"
         style={{ paddingHorizontal: 10, minHeight: 36, justifyContent: 'center', borderRadius: 6, borderWidth: 1, borderColor: C.line }}>
-        <Text style={{ color: C.text, fontSize: 14, fontWeight: '700' }}>You: {mine.status === 'responding' ? 'Coming' : 'Just looking'} · change</Text>
+        <Text style={{ color: C.text, fontSize: 15, fontWeight: '700' }}>You: {mine.status === 'responding' ? 'Coming' : 'Just looking'} · change</Text>
       </Pressable>
     </>
   ) : null;
@@ -250,10 +250,10 @@ export default function Command() {
       </Pressable>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8, backgroundColor: live ? '#2A0B08' : C.surface }}>
         <Icon name={live ? 'users' : 'pin'} size={16} color={live ? C.redText : C.muted} />
-        <Text style={{ color: live ? C.redText : C.muted, fontFamily: F.display, fontSize: 14 }}>{!live ? (wide ? 'MY SCENE — NOT SHARED' : 'NOT SHARED') : live.status === 'active' ? (wide ? 'SHARED — LIVE' : 'LIVE') : 'ENDED'}</Text>
+        <Text style={{ color: live ? C.redText : C.muted, fontFamily: F.display, fontSize: 15 }}>{!live ? (wide ? 'MY SCENE — NOT SHARED' : 'NOT SHARED') : live.status === 'active' ? (wide ? 'SHARED — LIVE' : 'LIVE') : 'ENDED'}</Text>
       </View>
       <Text style={{ color: C.text, fontWeight: '700', fontSize: 16, flexShrink: 1 }} numberOfLines={1}>{focus.label}</Text>
-      {live && wide && <Text style={{ color: C.muted, fontSize: 14 }}>shared {ago(live.created_at)}{live && !canEdit ? ` · ${live.status === 'active' ? 'view only' : 'ended'}` : ''}</Text>}
+      {live && wide && <Text style={{ color: C.muted, fontSize: 15 }}>shared {ago(live.created_at)}{live && !canEdit ? ` · ${live.status === 'active' ? 'view only' : 'ended'}` : ''}</Text>}
       {wide && whoChips}
       {live && canEdit && (
         <Pressable onPress={() => (sureEnd ? doEnd() : (setSureEnd(true), setTimeout(() => setSureEnd(false), 4000)))} accessibilityRole="button"
@@ -459,7 +459,7 @@ function Tile({ label, value, unit, on, mono, onPress, compact }: { label: strin
         borderColor: on ? '#FFF' : onPress ? C.hazmat : C.border, backgroundColor: on ? '#FFF' : pressed ? C.surface2 : C.warnBg })}>
       <Text style={{ color: on ? C.hazmatText : C.hazmat, fontFamily: F.display, fontSize: compact ? 11 : 12, letterSpacing: 0.6 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{label.toUpperCase()}</Text>
       <Text style={{ color: fg, fontFamily: F.black, fontSize: compact ? 18 : 20, fontVariant: mono ? ['tabular-nums'] : undefined }} numberOfLines={1} adjustsFontSizeToFit>
-        {value}{unit && value !== '—' ? <Text style={{ fontSize: 13, fontFamily: F.display }}> {unit}</Text> : null}
+        {value}{unit && value !== '—' ? <Text style={{ fontSize: 15, fontFamily: F.display }}> {unit}</Text> : null}
       </Text>
     </Pressable>
   );

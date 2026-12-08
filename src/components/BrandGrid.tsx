@@ -9,15 +9,23 @@ export const brandSlug = (make: string) => make.toLowerCase().replace(/&/g, 'and
 
 export type BrandItem = { make: string; models: number };
 
-export function BrandGrid({ brands, onPick }: { brands: BrandItem[]; onPick: (make: string) => void }) {
+/** open + renderOpen: the tapped brand's models drop down right under its row (no jump to another list). */
+export function BrandGrid({ brands, onPick, open, renderOpen }: {
+  brands: BrandItem[]; onPick: (make: string) => void; open?: string; renderOpen?: (make: string) => React.ReactNode;
+}) {
+  const rows: BrandItem[][] = [];
+  for (let i = 0; i < brands.length; i += 2) rows.push(brands.slice(i, i + 2));
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: S.sm }}>
-      {brands.map((b) => {
+    <View style={{ gap: S.sm }}>
+      {rows.map((row) => (
+      <View key={row[0].make} style={{ gap: S.sm }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      {row.map((b) => {
         const logo = BRAND_LOGOS[brandSlug(b.make)];
         return (
-          <Pressable key={b.make} onPress={() => onPick(b.make)} accessibilityRole="button" accessibilityLabel={`${b.make}, ${b.models} models`}
+          <Pressable key={b.make} onPress={() => onPick(b.make)} accessibilityRole="button" accessibilityState={{ expanded: open === b.make }} accessibilityLabel={`${b.make}, ${b.models} models`}
             style={({ pressed }) => ({
-              width: '48.5%', aspectRatio: 1.1, backgroundColor: pressed ? C.surface2 : C.surface, borderColor: C.line, borderWidth: 2, borderRadius: 14,
+              width: '48.5%', aspectRatio: 1.1, backgroundColor: pressed ? C.surface2 : C.surface, borderColor: open === b.make ? C.hazmat : C.line, borderWidth: open === b.make ? 3 : 2, borderRadius: 14,
               alignItems: 'center', justifyContent: 'center', padding: S.md,
             })}>
             {/* Rounded white plate, wide enough for word-only logos (Lucid, Aston Martin, Tesla…) to read. */}
@@ -33,6 +41,10 @@ export function BrandGrid({ brands, onPick }: { brands: BrandItem[]; onPick: (ma
           </Pressable>
         );
       })}
+      </View>
+      {open && renderOpen && row.some((b) => b.make === open) && renderOpen(open)}
+      </View>
+      ))}
     </View>
   );
 }

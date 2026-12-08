@@ -395,7 +395,7 @@ const s = StyleSheet.create({
   padRow: { flexDirection: 'row', gap: 4 },
   padGap: { width: 52, height: 52 },
   padBtn: { width: 52, height: 52, borderRadius: 12, borderWidth: 2, borderColor: 'rgba(255,255,255,0.75)', backgroundColor: 'rgba(0,0,0,0.8)', alignItems: 'center', justifyContent: 'center' },
-  padHint: { color: '#FFF', fontSize: 13, fontWeight: '700' },
+  padHint: { color: '#FFF', fontSize: 15, fontWeight: '700' },
   zoomBtn: { flex: 1, minHeight: TARGET.min, borderRadius: R.inner, borderWidth: 2, borderColor: 'rgba(255,255,255,0.75)', backgroundColor: 'rgba(0,0,0,0.8)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   zoomText: { color: '#FFF', fontFamily: F.display, fontSize: 16 },
   compass: { width: 3 * 48 + 2 * 5, flexDirection: 'row', flexWrap: 'wrap', gap: 5 },

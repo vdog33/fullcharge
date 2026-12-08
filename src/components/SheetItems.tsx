@@ -36,7 +36,7 @@ export function SheetItems({ guides }: { guides: Guide[] }) {
             <Pressable key={x} onPress={() => setKind(x)} accessibilityRole="tab" accessibilityState={{ selected: on }}
               style={[st.segBtn, { flexDirection: 'column', minHeight: 60, gap: 2 }, on && { backgroundColor: '#FFF' }]}>
               <Icon name={ICON[x]} size={20} color={on ? C.hazmatText : KIND_COLOR[x]} />
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[st.segText, { fontSize: 14 }, on && { color: C.hazmatText }]}>{KINDS[x].short}</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[st.segText, { fontSize: 15 }, on && { color: C.hazmatText }]}>{KINDS[x].short}</Text>
             </Pressable>
           );
         })}

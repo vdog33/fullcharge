@@ -25,7 +25,7 @@ export const C = {
   gold: '#F59E0B',     // quarantine (dashed)
   warm: '#F5C518',
   cold: '#4FC3F7',
-  plume: '#9B1C1C',
+  plume: '#C62828',  // 3.5:1 on the map background; edge drawn in C.hot (2px) so the zone reads even through the fill
   you: '#34D399',
 } as const;
 

@@ -157,7 +157,7 @@ function Terms({ rm, onAgree }: { rm: boolean; onAgree: () => void }) {
               <Text style={{ color: C.muted, fontSize: 16, lineHeight: 23 }}>{t.p}</Text>
             </View>
           ))}
-          <Text style={{ color: C.muted, fontSize: 14 }}>Version {TERMS_VERSION}</Text>
+          <Text style={{ color: C.muted, fontSize: 15 }}>Version {TERMS_VERSION}</Text>
         </ScrollView>
       </View>
       {!read && <Text style={{ color: C.muted, fontSize: 15, textAlign: 'center' }}>Scroll to the end to continue ↓</Text>}
@@ -287,7 +287,7 @@ function ArtTabs({ rm }: { rm: boolean }) {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
         {tabs.map((t, k) => (
           <View key={t} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 2, borderColor: k === at ? '#FFF' : C.line, backgroundColor: k === at ? '#FFF' : 'transparent' }}>
-            <Text style={{ color: k === at ? C.hazmatText : C.text, fontWeight: '800', fontSize: 14 }}>{t}</Text>
+            <Text style={{ color: k === at ? C.hazmatText : C.text, fontWeight: '800', fontSize: 15 }}>{t}</Text>
           </View>
         ))}
       </View>

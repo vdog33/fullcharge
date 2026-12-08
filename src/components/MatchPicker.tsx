@@ -136,5 +136,5 @@ const cs = StyleSheet.create({
   name: { color: C.text, fontFamily: F.display, fontSize: 23, lineHeight: 27 },
   nameBig: { color: C.text, fontFamily: F.black, fontSize: 30, lineHeight: 33 },
   pct: { fontFamily: F.black, fontSize: 32, lineHeight: 34 },
-  credit: { position: 'absolute', right: 6, bottom: 4, color: '#FFF', fontSize: 12, backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 5, borderRadius: 4 },
+  credit: { position: 'absolute', right: 6, bottom: 4, color: '#FFF', fontSize: 15, backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 5, borderRadius: 4 },
 });

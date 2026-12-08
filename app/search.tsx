@@ -18,7 +18,7 @@ import { BODIES, Body, cleanModel, Guide, matchGuess, matchMakes, namedMake, sma
 import { allReady, guideIndex, loadPacks, subscribe } from '../src/lib/packs';
 import { logIdAttempt, updateIdAttempt } from '../src/lib/history';
 import { NHTSA_PORTAL } from '../src/config';
-import { S } from '../src/theme';
+import { C, S } from '../src/theme';
 
 type Mode = 'name' | 'vin';
 const SEED = VEHICLES.map((v) => ({ id: v.id, make: v.make, model: v.model, years: v.years, type: v.type }));
@@ -39,6 +39,7 @@ export default function Search() {
   const [mode, setMode] = useState<Mode>('name');
   const [q, setQ] = useState('');
   const [chip, setChip] = useState<string | undefined>();
+  const [openMake, setOpenMake] = useState<string | undefined>(); // brand whose models are dropped down in the grid
   const [body, setBody] = useState<Body | undefined>(); // Cars · SUVs · Trucks · Vans · Heavy
   const [vin, setVin] = useState('');
   const [busy, setBusy] = useState(false);
@@ -85,6 +86,25 @@ export default function Search() {
     return [...m.entries()].map(([mk, set]) => ({ make: mk, models: set.size })).sort((a, b) => a.make.localeCompare(b.make));
   }, [index.length]);
   const filtering = q.trim().length >= 2 || !!make || !!body;
+  // Drop-down under a tapped brand: its models, newest first, one tap to the vehicle. "Show all" = the old full list.
+  const dropDown = (mk: string) => {
+    const seed = searchVehicles('', mk).filter((v) => !body || seedBody(v.id) === body);
+    const groups = groupGuides(smartSearchGuides('', body ? index.filter((g) => g.body === body) : index, mk, 5000));
+    return (
+      <View style={{ backgroundColor: C.surface, borderColor: C.hazmat, borderWidth: 2, borderRadius: 14, padding: S.sm, gap: 2 }}
+        accessibilityLabel={`${mk} models`}>
+        {seed.map((v) => <Row key={v.id} title={v.model} meta={`${v.years} · ${v.type}`} onPress={() => r.push(`/vehicle/${v.id}`)} />)}
+        {groups.slice(0, 40).map((gs) => {
+          const label = `${gs[0].make} ${cleanModel(gs[0].model)}`;
+          const years = [...new Set(gs.map((g) => g.years))].join(' · ');
+          const pt = gs[0].powertrain ?? '';
+          return <Row key={label} lead={<SheetThumb guides={gs} width={THUMB_W} height={THUMB_H} remote={false} />} title={cleanModel(gs[0].model)} meta={`${years}${pt ? ` · ${pt}` : ''}`} onPress={() => r.push(guideHref(gs, label))} />;
+        })}
+        {!seed.length && !groups.length && <Muted>No models on file yet — the list loads with signal.</Muted>}
+        {groups.length > 40 && <Btn size="sm" tone="outline" icon="search" label={`Show all ${groups.length} ${mk} models`} onPress={() => { setChip(mk); setOpenMake(undefined); setQ(''); }} />}
+      </View>
+    );
+  };
   // A body type alone lists every model of that type (not just the first 200 sheets).
   const bodyOnly = !!body && !make && !textQ.trim();
   const guideGroups = useMemo(() => (filtering
@@ -159,12 +179,12 @@ export default function Search() {
           {brandHits && brandHits.length > 0 && (
             <>
               <H2>{brandHits.length === 1 ? 'Brand — tap it' : `Brands (${brandHits.length})`}</H2>
-              <BrandGrid brands={brandHits.slice(0, 8)} onPick={(mk) => { setChip(mk); setQ(''); }} />
+              <BrandGrid brands={brandHits.slice(0, 8)} open={openMake} renderOpen={dropDown} onPick={(mk) => setOpenMake(openMake === mk ? undefined : mk)} />
             </>
           )}
           {!filtering && !q.trim() && (
             <>
-              <BrandGrid brands={brands} onPick={(mk) => { setChip(mk); setQ(''); }} />
+              <BrandGrid brands={brands} open={openMake} renderOpen={dropDown} onPick={(mk) => setOpenMake(openMake === mk ? undefined : mk)} />
               {!index.length && (
                 <Card>
                   <Text style={st.body}>Only the 20 FULLCHARGE vehicles until the vehicle list loads (needs signal once).</Text>
