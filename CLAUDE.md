@@ -79,6 +79,9 @@ This section is the design system. When the owner asks to "update the design gui
 - Store no patient information and no names. Shared scenes and check-ins are deleted within 24 hours.
 - Personal phones never show a unit on shared scenes — only an anonymous per-department count ("Vista 2").
 - Scene check-ins are not dispatch / Tablet Command data; never word them as if they were.
+- Preplans (target hazards, charging sites, BESS) are the chief's own words and marks: never AI-written or AI-edited.
+  Drafts never show on scene; any edit to an approved preplan sends it back to draft until a chief approves it again.
+  Contacts are roles ("Control room 24/7"), not personal names.
 
 ## Testing
 

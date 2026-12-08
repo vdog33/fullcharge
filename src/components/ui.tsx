@@ -365,7 +365,7 @@ export function Input({ label, icon, value, onChangeText, onClear, ...rest }: Te
         {icon && <Icon name={icon} size={22} color={C.muted} />}
         <TextInput {...rest} value={value} onChangeText={onChangeText} accessibilityLabel={label}
           placeholderTextColor="#A0A0A0" onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
-          style={{ flex: 1, minWidth: 0, color: C.text, fontSize: 19, height: 54 }} />
+          style={{ flex: 1, minWidth: 0, color: C.text, fontSize: 19, ...(rest.multiline ? { minHeight: 150, paddingTop: 12, paddingBottom: 12, textAlignVertical: 'top' as const } : { height: 54 }) }} />
         {!!value && (onClear || onChangeText) && (
           <Pressable onPress={() => (onClear ? onClear() : onChangeText?.(''))} accessibilityRole="button" accessibilityLabel={`Clear ${label}`} style={st.clear}>
             <Icon name="x" size={18} />

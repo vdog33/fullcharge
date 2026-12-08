@@ -75,6 +75,9 @@ export default function Root() {
           <Stack.Screen name="zone/share" options={{ title: 'Share to zone' }} />
           <Stack.Screen name="zone/pick" options={{ title: 'Which vehicle?' }} />
           <Stack.Screen name="zone/[id]" options={{ title: 'Shared scene' }} />
+          <Stack.Screen name="preplan/index" options={{ title: 'Preplans' }} />
+          <Stack.Screen name="preplan/[id]" options={{ title: 'Preplan' }} />
+          <Stack.Screen name="preplan/edit" options={{ title: 'Preplan' }} />
           <Stack.Screen name="command" options={{ title: 'Command', headerShown: false }} />
           <Stack.Screen name="pdf" options={{ title: 'ERG Guide' }} />
           <Stack.Screen name="start" options={{ title: 'Start new' }} />

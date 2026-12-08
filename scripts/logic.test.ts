@@ -431,3 +431,49 @@ test('Offline VIN: fuel type comes through, and old files without fuel still wor
   const old: VinDb = { ...db, fuel: undefined, schemas: { '1': [['FW1E*|*', 0, -1]] } };
   assert.equal(decodeOffline(old, '1FTFW1E50PF123456', 2023)!.fuelPrimary, undefined);
 });
+
+// ---- Preplans ----
+import { checkPreplan, matchPreplan, nearbyPreplans, preplanIdFromRef, preplanRef, sortSpots, spotKind, telHref } from '../src/lib/preplans-core.ts';
+
+test('preplan phone links', () => {
+  assert.equal(telHref('(760) 555-0100'), 'tel:7605550100');
+  assert.equal(telHref('+1 760.555.0100'), 'tel:+17605550100');
+  assert.equal(telHref('760-555-0100 x12'), 'tel:7605550100,12');
+  assert.equal(telHref('760 555 0100 ext. 4'), 'tel:7605550100,4');
+  assert.equal(telHref('call the gate'), null);
+  assert.equal(telHref('12'), null);
+});
+
+test('preplan checks before save', () => {
+  const ok = { name: 'SDG&E Melrose', lat: 33.2, lng: -117.24, notes: '', spots: [], contacts: [{ label: 'Control room 24/7', phone: '760-555-0100' }] };
+  assert.deepEqual(checkPreplan(ok), []);
+  assert.ok(checkPreplan({ ...ok, name: ' ' }).some((m) => m.includes('name')));
+  assert.ok(checkPreplan({ ...ok, lat: 0, lng: 0 }).some((m) => m.includes('map')));
+  assert.ok(checkPreplan({ ...ok, contacts: [{ label: 'Gate', phone: 'nope' }] }).some((m) => m.includes('phone')));
+  assert.ok(checkPreplan({ ...ok, spots: [{ id: 'a', kind: 'knox', label: '', lat: 33.2, lng: -117.24 }] }).some((m) => m.includes('label')));
+});
+
+test('preplans near a scene: approved only, closest first, spots count', () => {
+  const at = { lat: 33.2, lng: -117.24 };
+  const far = offsetM(at, 2000, 0);
+  const list = [
+    { id: 'a', status: 'approved' as const, lat: offsetM(at, 250, 0).lat, lng: offsetM(at, 250, 0).lng, spots: [] },
+    { id: 'b', status: 'approved' as const, lat: offsetM(at, 100, 0).lat, lng: offsetM(at, 100, 0).lng, spots: [] },
+    { id: 'c', status: 'draft' as const, lat: at.lat, lng: at.lng, spots: [] },
+    // site pin is far, but its EV-charger shut-off is right here
+    { id: 'd', status: 'approved' as const, lat: far.lat, lng: far.lng, spots: [{ id: 's', kind: 'charger_shutoff' as const, label: 'EPO', lat: at.lat, lng: at.lng }] },
+  ];
+  assert.deepEqual(nearbyPreplans(list, at).map((p) => p.id), ['d', 'b', 'a']);
+  assert.deepEqual(nearbyPreplans(list, at, 150).map((p) => p.id), ['d', 'b']);
+});
+
+test('preplan refs, search, spot order', () => {
+  assert.equal(preplanIdFromRef(preplanRef('abc')), 'abc');
+  assert.equal(preplanIdFromRef('vehicle:model-y'), null);
+  assert.equal(preplanIdFromRef(null), null);
+  assert.ok(matchPreplan({ name: 'SDG&E Melrose', address: 'Melrose Dr, Vista' }, 'melrose vista'));
+  assert.ok(!matchPreplan({ name: 'SDG&E Melrose', address: '' }, 'oceanside'));
+  assert.equal(spotKind('nope').key, 'other');
+  const s = sortSpots([{ id: '1', kind: 'knox', label: 'Knox', lat: 0, lng: 0 }, { id: '2', kind: 'elec_shutoff', label: 'Main', lat: 0, lng: 0 }]);
+  assert.equal(s[0].kind, 'elec_shutoff');
+});
