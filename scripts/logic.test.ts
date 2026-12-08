@@ -478,21 +478,23 @@ test('preplan refs, search, spot order', () => {
   assert.equal(s[0].kind, 'elec_shutoff');
 });
 
-import { prefetchPlan, preplanInAreas, sizeLabel, staleMedia } from '../src/lib/preplans-core.ts';
-test('preplan photos saved ahead: only in my map areas, approved, under budget; PDFs never ahead', () => {
-  const box = { n: 33.3, s: 33.1, e: -117.1, w: -117.3 };
-  const mk = (id: string, lat: number, status: 'approved' | 'draft', bytes: number[]) => ({
-    id, group_id: 'g', kind: 'charging' as const, name: id, address: '', lat, lng: -117.2, notes: '', contacts: [], status, updated_at: '',
+import { prefetchPlan, sizeLabel, staleMedia } from '../src/lib/preplans-core.ts';
+test('preplan files kept on the iPad: own department everything, zone departments photos, drafts nothing', () => {
+  const mk = (id: string, dept: string, status: 'approved' | 'draft', bytes: number[]) => ({
+    id, department_id: dept, kind: 'charging' as const, name: id, address: '', lat: 33.2, lng: -117.2, notes: '', contacts: [], status, updated_at: '',
     docs: [{ path: `${id}/plan.pdf`, bytes: 5_000_000 }],
-    spots: bytes.map((b, i) => ({ id: `${i}`, kind: 'elec_shutoff' as const, label: 'x', lat, lng: -117.2, photo: { path: `${id}/${i}.jpg`, bytes: b } })),
+    spots: bytes.map((b, i) => ({ id: `${i}`, kind: 'elec_shutoff' as const, label: 'x', lat: 33.2, lng: -117.2, photo: { path: `${id}/${i}.jpg`, bytes: b } })),
   });
-  const list = [mk('in', 33.2, 'approved', [200_000, 150_000]), mk('out', 34.0, 'approved', [200_000]), mk('draft', 33.2, 'draft', [200_000])];
-  assert.ok(preplanInAreas(list[0], [box]) && !preplanInAreas(list[1], [box]));
-  const plan = prefetchPlan(list, [box], new Set(['in/0.jpg']));
-  assert.deepEqual(plan.get.map((m) => m.path), ['in/1.jpg']);            // already have in/0; no PDFs; nothing outside / draft
-  assert.equal(plan.keepBytes, 350_000);
-  assert.equal(prefetchPlan(list, [box], new Set(), 250_000).skipped, 1);   // budget holds
-  assert.deepEqual(staleMedia(['in/0.jpg', 'out/0.jpg', 'gone/1.jpg', 'scene/a.pdf'], list, [box], ['scene/a.pdf']), ['out/0.jpg', 'gone/1.jpg']);
+  const list = [mk('vista', 'VISTA', 'approved', [200_000]), mk('ocean', 'OCEAN', 'approved', [150_000]), mk('draft', 'VISTA', 'draft', [200_000])];
+  const plan = prefetchPlan(list, ['VISTA'], new Set());
+  assert.deepEqual(plan.get.map((m) => m.path), ['vista/0.jpg', 'vista/plan.pdf', 'ocean/0.jpg']); // own dept first; other dept: photos only
+  assert.equal(plan.keepBytes, 5_350_000);
+  assert.deepEqual(prefetchPlan(list, ['VISTA'], new Set(['vista/0.jpg'])).get.map((m) => m.path), ['vista/plan.pdf', 'ocean/0.jpg']);
+  const tight = prefetchPlan(list, ['VISTA'], new Set(), 400_000);                  // budget: own photo + other photo fit, PDF skipped
+  assert.deepEqual(tight.get.map((m) => m.path), ['vista/0.jpg', 'ocean/0.jpg']);
+  assert.equal(tight.skipped, 1);
+  // ocean/plan.pdf was opened once: kept while the preplan exists; gone preplans and draft photos are cleaned up
+  assert.deepEqual(staleMedia(['vista/0.jpg', 'ocean/plan.pdf', 'gone/1.jpg', 'draft/0.jpg', 'scene/a.pdf'], list, ['VISTA'], ['scene/a.pdf']), ['gone/1.jpg', 'draft/0.jpg']);
   assert.equal(sizeLabel(180_000), '176 KB');
   assert.equal(sizeLabel(3_400_000), '3.2 MB');
 });

@@ -7,6 +7,8 @@ import { getSettings, setSettings } from '../../src/lib/history';
 import { DATA_VERSION } from '../../src/data/catalog';
 import { USE_MOCKS, BACKEND_READY } from '../../src/config';
 import { commandOn, getSetup, setSetup, SetupState } from '../../src/lib/setup';
+import { Department, joinDepartment, leaveDepartment, myDepartments } from '../../src/lib/departments';
+import { refreshPreplans } from '../../src/lib/preplans';
 
 export default function Settings() {
   const r = useRouter();
@@ -50,6 +52,8 @@ export default function Settings() {
         </>
       )}
 
+      {user && <DepartmentRow />}
+
       <H2>About</H2>
       <Muted>Data {DATA_VERSION} · {USE_MOCKS ? 'mock mode' : BACKEND_READY ? 'live backend' : 'offline only'}</Muted>
     </Screen>
@@ -63,4 +67,34 @@ function CommandRow() {
   if (!s) return null;
   return <Toggle label="Command view" sub="Home button: map + cut sheet / ERG side by side on iPad, zone scenes on top."
     value={commandOn(s)} onChange={async (v) => { await setSetup({ commandView: v }); setS(await getSetup()); }} />;
+}
+
+/** Your department: join with the code your chief gives you (rig iPads and personal phones alike). It brings your
+ *  department's zones (scenes, alerts) and preplans onto this device. */
+function DepartmentRow() {
+  const [list, setList] = useState<Department[] | null>(null);
+  const [code, setCode] = useState('');
+  const [msg, setMsg] = useState('');
+  const load = () => myDepartments().then(setList).catch(() => setList([]));
+  useEffect(() => { load(); }, []);
+  return (
+    <>
+      <H2 sub="Brings your department's zones and preplans onto this device.">Department</H2>
+      {list?.map((d) => (
+        <Card key={d.id}>
+          <Text style={[st.body, { fontWeight: '700' }]}>{d.name}{d.is_admin ? ' · Admin' : ''}</Text>
+          <Muted>{d.zones.length ? `Zones: ${d.zones.map((z) => z.name).join(', ')}` : 'Not in a zone yet'}</Muted>
+          <Btn tone="danger" size="sm" label="Leave department" onPress={async () => { try { await leaveDepartment(d.id); await load(); } catch (e) { setMsg((e as Error).message); } }} />
+        </Card>
+      ))}
+      {list && !list.length && (
+        <>
+          <Input label="Department code" placeholder="6 letters from your chief" autoCapitalize="characters" maxLength={6} value={code} onChangeText={setCode} />
+          <Btn label="Join my department" disabled={code.trim().length < 6} reason="Type the 6-letter code."
+            onPress={async () => { setMsg(''); try { await joinDepartment(code); setCode(''); await load(); refreshPreplans().catch(() => {}); } catch (e) { setMsg((e as Error).message); } }} />
+        </>
+      )}
+      {!!msg && <Muted>{msg}</Muted>}
+    </>
+  );
 }

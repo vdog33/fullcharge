@@ -366,7 +366,7 @@ export default function Command() {
   ) : null;
 
   // Preplans: marks within 2 km of the scene on the map; a banner when the scene is at a preplanned site.
-  const near = focus.at ? nearbyPreplans(preplans, focus.at, 300) : [];
+  const near = focus.at ? nearbyPreplans<Preplan>(preplans, focus.at, 300) : [];
   const offer = !focus.preplan ? near[0] : undefined;
   const onMap = focus.at ? preplans.filter((p) => p.status === 'approved' && distanceM(focus.at!, p) < 2000) : [];
   if (focus.preplan && !onMap.some((p) => p.id === focus.preplan!.id)) onMap.push(focus.preplan);

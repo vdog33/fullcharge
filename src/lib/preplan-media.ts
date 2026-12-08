@@ -1,10 +1,10 @@
-// Preplan photos + PDFs on the device. Rules live in preplans-core (prefetchPlan / staleMedia):
-// photos saved ahead only for preplans inside your saved map areas; PDFs when opened or on your scene.
+// Preplan photos + PDFs on the device. Rules live in preplans-core (wantedMedia / prefetchPlan / staleMedia):
+// own department: everything saved ahead; other departments in my zones: photos ahead, PDFs when opened.
 import * as FS from 'expo-file-system/legacy';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { supabase } from './supabase';
-import { getAreas, loadAreas } from './tiles';
+import { cachedDepartments } from './departments';
 import { allMediaOf, Media, PHOTO_MAX_W, PHOTO_QUALITY, Preplan, prefetchPlan, staleMedia } from './preplans-core';
 
 const ROOT = `${FS.documentDirectory}preplan-media/`;
@@ -46,17 +46,13 @@ async function listHave(dir = ROOT, prefix = ''): Promise<string[]> {
   return out;
 }
 
-/** After a preplan refresh: fetch the photos for my areas, drop what's no longer needed. Quiet; never blocks. */
+/** After a preplan refresh: fetch what this iPad should keep (own department: photos + PDFs; zone departments:
+ *  photos), drop what's no longer needed. Quiet; never blocks. */
 export async function syncPreplanMedia(list: Preplan[], keepPaths: string[] = []) {
-  await loadAreas().catch(() => {});
-  const areas = getAreas().map((a) => a.box);
+  const mine = (await cachedDepartments()).map((d) => d.id);
   const have = await listHave();
-  for (const path of staleMedia(have, list, areas, keepPaths)) {
-    // keep PDFs someone opened: they're only removed when their preplan is gone
-    if (path.endsWith('.pdf') && list.some((p) => p.docs?.some((d) => d.path === path))) continue;
-    await FS.deleteAsync(localUri(path), { idempotent: true }).catch(() => {});
-  }
-  const plan = prefetchPlan(list, areas, new Set(have));
+  for (const path of staleMedia(have, list, mine, keepPaths)) await FS.deleteAsync(localUri(path), { idempotent: true }).catch(() => {});
+  const plan = prefetchPlan(list, mine, new Set(have));
   for (const m of plan.get) await ensureMedia(m);
   return plan;
 }

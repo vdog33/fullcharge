@@ -13,10 +13,13 @@ export type Media = { path: string; bytes: number; label?: string };
 export type Spot = { id: string; kind: SpotKind; label: string; lat: number; lng: number; note?: string; photo?: Media };
 export type Contact = { label: string; phone: string };
 export type Preplan = {
-  id: string; group_id: string; kind: PreplanKind; name: string; address: string; lat: number; lng: number;
+  id: string; department_id?: string | null; group_id?: string | null; kind: PreplanKind; name: string; address: string; lat: number; lng: number;
   notes: string; spots: Spot[]; contacts: Contact[]; docs?: Media[]; status: 'draft' | 'approved';
   approved_at?: string | null; updated_at: string;
+  /** Owning department's name (joined in by the query). */
+  departments?: { name: string } | null;
 };
+export const ownerName = (p: Pick<Preplan, 'departments'>) => p.departments?.name ?? '';
 
 export const PREPLAN_KINDS: { key: PreplanKind; label: string }[] = [
   { key: 'target_hazard', label: 'Target hazard' },
@@ -99,14 +102,14 @@ export function matchPreplan(p: Pick<Preplan, 'name' | 'address'>, q: string): b
 
 export const newSpotId = () => Math.random().toString(36).slice(2, 10);
 
-// ---- Offline photos / PDFs: keep the iPad small ----
-// Text and pins (a few KB each) are always kept. Files are the heavy part, so:
-//  * spot PHOTOS are saved ahead of time only for approved preplans inside the map areas the crew saved in setup
-//    (their response area + neighbours), up to a budget;
-//  * PDFs are never saved ahead — they download when opened, or when that preplan is on your scene;
-//  * the preplan on your scene gets everything (photos + PDFs) right away.
+// ---- Offline photos / PDFs ----
+// Text and pins (a few KB each) are always kept for every preplan you can see. Files:
+//  * your OWN department's approved preplans: every photo and every PDF, saved ahead;
+//  * preplans from other departments in your zones: every photo saved ahead; PDFs when opened;
+//  * the preplan on your scene: everything, right away (preplan-media.ensureAllFor).
+// All under one budget so an iPad can't fill up; your own department goes first.
 export type Box = { n: number; s: number; e: number; w: number };
-export const MEDIA_BUDGET_BYTES = 200 * 1024 * 1024;
+export const MEDIA_BUDGET_BYTES = 300 * 1024 * 1024;
 export const PHOTO_MAX_W = 1280;     // px — enough to read a breaker label
 export const PHOTO_QUALITY = 0.55;   // JPEG — ~150–250 KB a photo
 export const PDF_MAX_BYTES = 15 * 1024 * 1024;
@@ -117,14 +120,20 @@ export const preplanInAreas = (p: Pick<Preplan, 'lat' | 'lng' | 'spots'>, areas:
 
 export const photosOf = (p: Pick<Preplan, 'spots'>) => p.spots.flatMap((s) => (s.photo ? [s.photo] : []));
 export const allMediaOf = (p: Pick<Preplan, 'spots' | 'docs'>) => [...photosOf(p), ...(p.docs ?? [])];
+const isMine = (p: Pick<Preplan, 'department_id'>, myDepts: string[]) => !!p.department_id && myDepts.includes(p.department_id);
 
-/** Which photos to save ahead of time, smallest set first, never over budget. `have` = paths already on the iPad. */
-export function prefetchPlan(list: Preplan[], areas: Box[], have: Set<string>, budget = MEDIA_BUDGET_BYTES): { get: Media[]; keepBytes: number; skipped: number } {
-  const want = list.filter((p) => p.status === 'approved' && preplanInAreas(p, areas)).flatMap(photosOf);
+/** Files to keep on this iPad, in priority order: own department (photos + PDFs), then zone departments' photos. */
+export function wantedMedia(list: Preplan[], myDepts: string[]): Media[] {
+  const ok = list.filter((p) => p.status === 'approved');
+  return [...ok.filter((p) => isMine(p, myDepts)).flatMap(allMediaOf), ...ok.filter((p) => !isMine(p, myDepts)).flatMap(photosOf)];
+}
+
+/** Which files to download now, never over budget. `have` = paths already on the iPad. */
+export function prefetchPlan(list: Preplan[], myDepts: string[], have: Set<string>, budget = MEDIA_BUDGET_BYTES): { get: Media[]; keepBytes: number; skipped: number } {
   let used = 0, skipped = 0;
   const get: Media[] = [];
   const seen = new Set<string>();
-  for (const m of want) {
+  for (const m of wantedMedia(list, myDepts)) {
     if (seen.has(m.path)) continue;
     seen.add(m.path);
     if (used + m.bytes > budget) { skipped++; continue; }
@@ -134,9 +143,10 @@ export function prefetchPlan(list: Preplan[], areas: Box[], have: Set<string>, b
   return { get, keepBytes: used, skipped };
 }
 
-/** Saved files no longer needed (preplan gone, photo replaced, or outside the areas) — safe to delete. */
-export function staleMedia(have: string[], list: Preplan[], areas: Box[], keepAlso: string[] = []): string[] {
-  const keep = new Set([...keepAlso, ...list.filter((p) => p.status === 'approved' && preplanInAreas(p, areas)).flatMap((p) => photosOf(p).map((m) => m.path))]);
+/** Saved files no longer needed (preplan gone or no longer visible, photo replaced). PDFs someone opened are kept
+ *  while their preplan still exists. */
+export function staleMedia(have: string[], list: Preplan[], myDepts: string[], keepAlso: string[] = []): string[] {
+  const keep = new Set([...keepAlso, ...wantedMedia(list, myDepts).map((m) => m.path), ...list.flatMap((p) => (p.docs ?? []).map((d) => d.path))]);
   return have.filter((h) => !keep.has(h));
 }
 

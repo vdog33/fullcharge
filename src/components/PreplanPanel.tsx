@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Linking, Pressable, Text, View } from 'react-native';
 import { Btn, Muted, Notice, Pill, TabBar, st } from './ui';
-import { kindLabel, Preplan, sizeLabel, sortSpots, Spot, spotKind, telHref } from '../lib/preplans-core';
+import { kindLabel, ownerName, Preplan, sizeLabel, sortSpots, Spot, spotKind, telHref } from '../lib/preplans-core';
 import { SpotPhoto } from './SpotPhoto';
 import { Icon } from './Icon';
 import { C, F, S } from '../theme';
@@ -25,7 +25,7 @@ export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number,
           {p.status === 'approved' ? <Pill tone="ok" label="Chief approved" icon="check" /> : <Pill tone="recall" label="Draft — not shown on scene" icon="warn" />}
         </View>
         <Text style={{ color: C.text, fontFamily: F.display, fontSize: 24 }}>{p.name}</Text>
-        {!!p.address && <Muted>{p.address}</Muted>}
+        {!!(p.address || ownerName(p)) && <Muted>{[p.address, ownerName(p) && `Preplan by ${ownerName(p)}`].filter(Boolean).join(' · ')}</Muted>}
       </View>
 
       <TabBar label="Preplan" value={tab} onChange={setTab} tabs={[

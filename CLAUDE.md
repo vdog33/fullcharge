@@ -82,6 +82,10 @@ This section is the design system. When the owner asks to "update the design gui
 - Preplans (target hazards, charging sites, BESS) are the chief's own words and marks: never AI-written or AI-edited.
   Drafts never show on scene; any edit to an approved preplan sends it back to draft until a chief approves it again.
   Contacts are roles ("Control room 24/7"), not personal names.
+- Departments own their preplans (department admins = chiefs add / approve). Approved preplans go to the department's
+  devices and to every zone the department is in. Crews join their department with its code (Settings → Department);
+  a department joins zones with the zone's invite code (Admin). Own department: photos + PDFs saved ahead; other
+  departments in my zones: photos ahead, PDFs when opened (`wantedMedia` in `src/lib/preplans-core.ts`).
 
 ## Testing
 

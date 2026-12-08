@@ -36,7 +36,8 @@ if (!cfg.url || !cfg.key) {
 const sb = createClient(cfg.url, cfg.key);
 
 // ---------- state ----------
-const S = { user: null, zones: [], zone: null, tab: 'preplans', preplans: [], sel: null, filter: 'all', msg: '' };
+// scope = what I'm managing: a department ({ kind: 'dept' }) or a zone ({ kind: 'zone' }).
+const S = { user: null, depts: [], zones: [], scope: null, tab: 'preplans', preplans: [], sel: null, filter: 'all', msg: '' };
 
 // ---------- sign in (email code, same as the app) ----------
 async function start() {
@@ -80,9 +81,10 @@ function signIn() {
   clear(app).append(box);
 }
 
-// ---------- zones I'm in, and which I admin ----------
+// ---------- departments and zones I'm in, and which I admin ----------
 async function loadZones() {
   const zones = [];
+  let depts = [];
   if (S.user) {
     const { data, error } = await sb.from('zone_members').select('is_admin, zone_groups(id, name, invite_code)').eq('user_id', S.user.id);
     if (error) throw error;
@@ -90,12 +92,20 @@ async function loadZones() {
       const g = Array.isArray(r.zone_groups) ? r.zone_groups[0] : r.zone_groups;
       if (g && g.id !== OPEN_ZONE_ID) zones.push({ ...g, is_admin: !!r.is_admin });
     }
+    const d = await sb.rpc('my_departments');
+    if (d.error) throw d.error;
+    depts = d.data || [];
   }
   zones.push({ id: OPEN_ZONE_ID, name: 'Beta test zone (open)', invite_code: '', is_admin: true });
-  S.zones = zones;
-  if (!S.zone || !zones.some((z) => z.id === S.zone.id)) S.zone = zones.find((z) => z.is_admin) || zones[0];
-  else S.zone = zones.find((z) => z.id === S.zone.id);
+  S.zones = zones; S.depts = depts;
+  const scopes = allScopes();
+  const keep = S.scope && scopes.find((x) => x.kind === S.scope.kind && x.id === S.scope.id);
+  S.scope = keep || scopes.find((x) => x.is_admin) || scopes[0];
 }
+const allScopes = () => [
+  ...S.depts.map((d) => ({ ...d, kind: 'dept' })),
+  ...S.zones.map((z) => ({ ...z, kind: 'zone' })),
+];
 
 async function boot() {
   renderWho();
@@ -105,24 +115,56 @@ async function boot() {
 }
 
 function render() {
-  const zonePick = h('select', { onchange: (e) => { S.zone = S.zones.find((z) => z.id === e.target.value); S.sel = null; render(); } },
-    ...S.zones.map((z) => { const o = h('option', { value: z.id }, `${z.name}${z.is_admin ? '' : ' (not admin)'}`); if (z.id === S.zone.id) o.selected = true; return o; }));
+  const scopes = allScopes();
+  const opt = (kind, x) => { const o = h('option', { value: `${kind}:${x.id}` }, `${x.name}${x.is_admin ? '' : ' (not admin)'}`); if (S.scope.kind === kind && S.scope.id === x.id) o.selected = true; return o; };
+  const sel = h('select', { onchange: (e) => { const [k, id] = e.target.value.split(':'); S.scope = scopes.find((x) => x.kind === k && x.id === id); S.sel = null; S.tab = 'preplans'; render(); } },
+    S.depts.length ? h('optgroup', { label: 'Departments' }, ...S.depts.map((d) => opt('dept', d))) : null,
+    h('optgroup', { label: 'Zones' }, ...S.zones.map((z) => opt('zone', z))));
   const tab = (k, label) => h('button', { class: S.tab === k ? 'on' : '', onclick: () => { S.tab = k; render(); } }, label);
+  const isDept = S.scope.kind === 'dept';
+  const openZone = !isDept && S.scope.id === OPEN_ZONE_ID;
+  if (!isDept && !openZone && ['preplans', 'code'].includes(S.tab)) S.tab = 'invite';
+  if (isDept && ['invite', 'zdepts'].includes(S.tab)) S.tab = 'preplans';
+  const tabs = isDept ? [tab('preplans', 'Preplans'), tab('code', 'Code & zones'), tab('members', 'Members')]
+    : openZone ? [tab('preplans', 'Preplans (beta test)')] : [tab('invite', 'Invite code & name'), tab('zdepts', 'Departments'), tab('members', 'Members')];
   const body = h('div');
   clear(app).append(
-    h('div.row', {}, h('h1.grow', {}, 'Admin'), h('div', { style: 'min-width:280px' }, h('label', {}, 'Zone'), zonePick)),
-    !S.zone.is_admin ? h('div.notice', {}, "You're a member of this zone but not an admin. A zone admin can make you one.") : null,
-    h('div.tabs', {}, tab('preplans', 'Preplans'), S.zone.id !== OPEN_ZONE_ID ? [tab('members', 'Members'), tab('invite', 'Invite code & name')] : null),
+    h('div.row', {}, h('h1.grow', {}, 'Admin'), h('div', { style: 'min-width:320px' }, h('label', {}, 'Department or zone'), sel)),
+    !S.depts.length ? newDept() : null,
+    !S.scope.is_admin ? h('div.notice', {}, "You're a member but not an admin here. An admin can make you one.") : null,
+    h('div.tabs', {}, ...tabs),
     body,
   );
-  if (S.tab === 'members' && S.zone.id !== OPEN_ZONE_ID) members(body);
-  else if (S.tab === 'invite' && S.zone.id !== OPEN_ZONE_ID) invite(body);
-  else preplans(body);
+  if (S.tab === 'preplans') preplans(body);
+  else if (S.tab === 'code') deptCode(body);
+  else if (S.tab === 'members') (isDept ? deptMembers : members)(body);
+  else if (S.tab === 'zdepts') zoneDepts(body);
+  else invite(body);
+}
+
+/** No department yet: start one (you become admin) or join yours with its code. */
+function newDept() {
+  const name = h('input', { placeholder: 'e.g. Vista Fire' });
+  const code = h('input', { placeholder: '6-letter code', maxlength: 6 });
+  return h('div.card', { style: 'margin-bottom:16px' },
+    h('h3', {}, 'Your department'),
+    h('p.muted', {}, 'A department owns its preplans. They go to its people and to every zone it joins.'),
+    h('div.row', {}, h('div.grow', {}, h('label', {}, 'Start a department'), name),
+      h('button.primary', { style: 'align-self:end', onclick: async () => {
+        const { error } = await sb.rpc('create_department', { p_name: name.value }); if (error) return alert(errText(error));
+        await loadZones(); S.scope = allScopes().find((x) => x.kind === 'dept') || S.scope; render();
+      } }, 'Start department')),
+    h('div.row', {}, h('div.grow', {}, h('label', {}, 'Or join yours'), code),
+      h('button.outline', { style: 'align-self:end', onclick: async () => {
+        const { error } = await sb.rpc('join_department', { p_code: code.value }); if (error) return alert(errText(error));
+        await loadZones(); render();
+      } }, 'Join')));
 }
 
 // ---------- Preplans ----------
 async function preplans(body) {
-  const { data, error } = await sb.from('preplans').select('*').eq('group_id', S.zone.id).order('name');
+  const q = sb.from('preplans').select('*').order('name');
+  const { data, error } = await (S.scope.kind === 'dept' ? q.eq('department_id', S.scope.id) : q.eq('group_id', S.scope.id));
   if (error) return body.append(h('div.notice.err', {}, errText(error)));
   S.preplans = data || [];
   const drafts = S.preplans.filter((p) => p.status === 'draft').length;
@@ -132,7 +174,7 @@ async function preplans(body) {
     p.name, p.status === 'draft' ? h('span.pill.draft', {}, 'Draft') : h('span.pill.ok', {}, 'Approved'), h('div.muted', {}, p.address || '')));
   if (!shown.length) list.append(h('p.muted', {}, S.filter === 'all' ? 'No preplans in this zone yet.' : 'Nothing waiting for approval.'));
   const left = h('div', {},
-    S.zone.is_admin ? h('button.primary', { style: 'width:100%;margin-bottom:12px', onclick: () => { S.sel = blank(); render(); } }, '+ Add a preplan') : null,
+    S.scope.is_admin ? h('button.primary', { style: 'width:100%;margin-bottom:12px', onclick: () => { S.sel = blank(); render(); } }, '+ Add a preplan') : null,
     h('div.chips', { style: 'margin-bottom:10px' },
       h('button', { class: S.filter === 'all' ? 'on' : '', onclick: () => { S.filter = 'all'; render(); } }, `All ${S.preplans.length}`),
       h('button', { class: S.filter === 'drafts' ? 'on' : '', onclick: () => { S.filter = 'drafts'; render(); } }, `Waiting for approval ${drafts}`)),
@@ -143,7 +185,8 @@ async function preplans(body) {
 }
 
 function blank() {
-  return { id: null, group_id: S.zone.id, kind: 'target_hazard', name: '', address: '', lat: null, lng: null, notes: '', spots: [], contacts: [], docs: [], status: 'draft' };
+  const dept = S.scope.kind === 'dept';
+  return { id: null, department_id: dept ? S.scope.id : null, group_id: dept ? null : S.scope.id, kind: 'target_hazard', name: '', address: '', lat: null, lng: null, notes: '', spots: [], contacts: [], docs: [], status: 'draft' };
 }
 
 function check(p) {
@@ -163,7 +206,7 @@ function check(p) {
 async function saveDraft(p) {
   const bad = check(p);
   if (bad.length) throw new Error(bad.join(' '));
-  const row = { group_id: p.group_id, kind: p.kind, name: p.name.trim(), address: (p.address || '').trim(), lat: p.lat, lng: p.lng,
+  const row = { department_id: p.department_id || null, group_id: p.department_id ? null : p.group_id, kind: p.kind, name: p.name.trim(), address: (p.address || '').trim(), lat: p.lat, lng: p.lng,
     notes: p.notes, spots: p.spots, contacts: p.contacts.map((c) => ({ label: c.label.trim(), phone: c.phone.trim() })), docs: p.docs || [] };
   const q = p.id
     ? sb.from('preplans').update({ ...row, status: 'draft' }).eq('id', p.id).select('*').single()
@@ -176,7 +219,7 @@ async function saveDraft(p) {
 let map = null;
 function editor(right) {
   const p = S.sel;
-  const can = S.zone.is_admin;
+  const can = S.scope.is_admin;
   let mode = p.lat == null ? 'site' : 'elec_shutoff';
   const say = h('div');
   const msg = (t, err) => { clear(say).append(h(err ? 'div.notice.err' : 'div.notice', {}, t)); };
@@ -218,7 +261,7 @@ function editor(right) {
         try { const saved = await saveDraft(p); S.sel = saved; msg('Saved as a draft. It shows on scene once a chief approves it.'); render(); } catch (e) { msg(errText(e), true); }
       } }, 'Save draft'),
       p.id && p.status === 'draft' ? h('button.secondary', { onclick: async () => {
-        if (!confirm(`Approve "${p.name}"? It will show on the map and in command view for the whole zone.`)) return;
+        if (!confirm(`Approve "${p.name}"? It will show on the map and in command view for your department and every zone it's in.`)) return;
         try { const saved = await saveDraft(p); const { error } = await sb.from('preplans').update({ status: 'approved' }).eq('id', saved.id); if (error) throw error;
           S.sel = null; render(); } catch (e) { msg(errText(e), true); }
       } }, 'Save & approve') : null,
@@ -352,8 +395,8 @@ async function shrink(file) {
 
 // ---------- Members ----------
 async function members(body) {
-  if (!S.zone.is_admin) return body.append(h('p.muted', {}, 'Only zone admins can see the member list.'));
-  const { data, error } = await sb.rpc('zone_admin_members', { p_group: S.zone.id });
+  if (!S.scope.is_admin) return body.append(h('p.muted', {}, 'Only zone admins can see the member list.'));
+  const { data, error } = await sb.rpc('zone_admin_members', { p_group: S.scope.id });
   if (error) return body.append(h('div.notice.err', {}, errText(error)));
   const admins = data.filter((m) => m.is_admin).length;
   const rpc = async (fn, args) => { const { error: e } = await sb.rpc(fn, args); if (e) alert(errText(e)); render(); };
@@ -364,33 +407,90 @@ async function members(body) {
         h('td', {}, m.is_admin ? h('span.pill.ok', {}, 'Admin') : 'Member'),
         h('td', {}, h('div.row', {},
           h('button.outline.small', { disabled: m.is_admin && admins <= 1, title: m.is_admin && admins <= 1 ? 'A zone needs at least one admin' : '',
-            onclick: () => rpc('zone_set_admin', { p_group: S.zone.id, p_user: m.user_id, p_admin: !m.is_admin }) }, m.is_admin ? 'Remove admin' : 'Make admin'),
-          m.user_id !== S.user.id ? h('button.danger.small', { onclick: () => { if (confirm(`Remove ${m.unit || m.email} from the zone?`)) rpc('zone_remove_member', { p_group: S.zone.id, p_user: m.user_id }); } }, 'Remove') : null))))));
+            onclick: () => rpc('zone_set_admin', { p_group: S.scope.id, p_user: m.user_id, p_admin: !m.is_admin }) }, m.is_admin ? 'Remove admin' : 'Make admin'),
+          m.user_id !== S.user.id ? h('button.danger.small', { onclick: () => { if (confirm(`Remove ${m.unit || m.email} from the zone?`)) rpc('zone_remove_member', { p_group: S.scope.id, p_user: m.user_id }); } }, 'Remove') : null))))));
 }
 
 // ---------- Invite code & name ----------
 function invite(body) {
-  if (!S.zone.is_admin) return body.append(h('p.muted', {}, 'Only zone admins can manage the invite code.'));
-  const name = h('input', { value: S.zone.name });
+  if (!S.scope.is_admin) return body.append(h('p.muted', {}, 'Only zone admins can manage the invite code.'));
+  const name = h('input', { value: S.scope.name });
   body.append(
     h('div.card', { style: 'max-width:640px' },
       h('h3', {}, 'Invite code'), h('p.muted', {}, 'In the app: Menu → Zone sharing → Join, then this code.'),
-      h('div.code', {}, S.zone.invite_code || '—'),
+      h('div.code', {}, S.scope.invite_code || '—'),
       h('div.row', {},
-        h('button.outline', { onclick: () => navigator.clipboard.writeText(S.zone.invite_code).then(() => alert('Copied')) }, 'Copy code'),
+        h('button.outline', { onclick: () => navigator.clipboard.writeText(S.scope.invite_code).then(() => alert('Copied')) }, 'Copy code'),
         h('button.danger', { onclick: async () => {
           if (!confirm('Make a new code? The old one stops working. People already in the zone stay in.')) return;
-          const { data, error } = await sb.rpc('zone_new_invite', { p_group: S.zone.id });
+          const { data, error } = await sb.rpc('zone_new_invite', { p_group: S.scope.id });
           if (error) return alert(errText(error));
-          S.zone.invite_code = data; render();
+          S.scope.invite_code = data; render();
         } }, 'New code'))),
     h('div.card', { style: 'max-width:640px;margin-top:16px' },
       h('h3', {}, 'Zone name'), name,
       h('button.outline', { style: 'margin-top:10px', onclick: async () => {
-        const { error } = await sb.rpc('zone_rename', { p_group: S.zone.id, p_name: name.value });
+        const { error } = await sb.rpc('zone_rename', { p_group: S.scope.id, p_name: name.value });
         if (error) return alert(errText(error));
         await loadZones(); render();
       } }, 'Save name')));
+}
+
+// ---------- Department: code & zones ----------
+function deptCode(body) {
+  const d = S.scope;
+  if (!d.is_admin) return body.append(h('p.muted', {}, 'Only department admins can see the code.'));
+  const zc = h('input', { placeholder: "6-letter code from the zone's chief", maxlength: 6 });
+  const name = h('input', { value: d.name });
+  const rpc = async (fn, args) => { const { error } = await sb.rpc(fn, args); if (error) return alert(errText(error)); await loadZones(); render(); };
+  body.append(
+    h('div.card', { style: 'max-width:720px' }, h('h3', {}, 'Department code'),
+      h('p.muted', {}, 'Crews join with it in the app: Settings → Department. Rig iPads and personal phones alike.'),
+      h('div.code', {}, d.join_code || '—'),
+      h('div.row', {},
+        h('button.outline', { onclick: () => navigator.clipboard.writeText(d.join_code).then(() => alert('Copied')) }, 'Copy code'),
+        h('button.danger', { onclick: () => { if (confirm('Make a new code? The old one stops working. People already in stay in.')) rpc('dept_new_code', { p_department: d.id }); } }, 'New code'))),
+    h('div.card', { style: 'max-width:720px;margin-top:16px' }, h('h3', {}, 'Zones'),
+      h('p.muted', {}, "Everyone in these zones gets your approved preplans; your people get the zone's scenes and the other departments' preplans."),
+      ...(d.zones || []).map((z) => h('div.row', { style: 'margin:6px 0' }, h('strong.grow', {}, z.name),
+        h('button.danger.small', { onclick: () => { if (confirm(`Take ${d.name} out of ${z.name}?`)) rpc('department_leave_zone', { p_department: d.id, p_zone: z.id }); } }, 'Leave zone'))),
+      !(d.zones || []).length ? h('p.muted', {}, 'Not in a zone yet.') : null,
+      h('label', {}, 'Join a zone with its invite code'), zc,
+      h('button.outline', { style: 'margin-top:10px', onclick: () => rpc('department_join_zone', { p_department: d.id, p_zone_code: zc.value }) }, 'Put department in this zone')),
+    h('div.card', { style: 'max-width:720px;margin-top:16px' }, h('h3', {}, 'Department name'), name,
+      h('button.outline', { style: 'margin-top:10px', onclick: () => rpc('dept_rename', { p_department: d.id, p_name: name.value }) }, 'Save name')));
+}
+
+// ---------- Department: members ----------
+async function deptMembers(body) {
+  const d = S.scope;
+  if (!d.is_admin) return body.append(h('p.muted', {}, 'Only department admins can see the member list.'));
+  const { data, error } = await sb.rpc('dept_admin_members', { p_department: d.id });
+  if (error) return body.append(h('div.notice.err', {}, errText(error)));
+  const admins = data.filter((m) => m.is_admin).length;
+  const rpc = async (fn, args) => { const { error: e } = await sb.rpc(fn, args); if (e) alert(errText(e)); render(); };
+  body.append(h('p.muted', {}, 'Admins (chiefs) add and approve preplans and manage the code, zones and this list.'),
+    h('table', {}, h('tr', {}, h('th', {}, 'Email'), h('th', {}, 'Joined'), h('th', {}, 'Role'), h('th', {}, '')),
+      ...data.map((m) => h('tr', {},
+        h('td', {}, m.email), h('td', {}, new Date(m.joined_at).toLocaleDateString()),
+        h('td', {}, m.is_admin ? h('span.pill.ok', {}, 'Admin') : 'Member'),
+        h('td', {}, h('div.row', {},
+          h('button.outline.small', { disabled: m.is_admin && admins <= 1, onclick: () => rpc('dept_set_admin', { p_department: d.id, p_user: m.user_id, p_admin: !m.is_admin }) }, m.is_admin ? 'Remove admin' : 'Make admin'),
+          m.user_id !== S.user.id ? h('button.danger.small', { onclick: () => { if (confirm(`Remove ${m.email} from ${d.name}?`)) rpc('dept_remove_member', { p_department: d.id, p_user: m.user_id }); } }, 'Remove') : null))))));
+}
+
+// ---------- Zone: departments in it ----------
+async function zoneDepts(body) {
+  const z = S.scope;
+  const { data, error } = await sb.rpc('zone_department_list', { p_zone: z.id });
+  if (error) return body.append(h('div.notice.err', {}, errText(error)));
+  body.append(h('p.muted', {}, "Department chiefs add their department with this zone's invite code (Admin → Code & zones)."),
+    h('table', {}, h('tr', {}, h('th', {}, 'Department'), h('th', {}, '')),
+      ...data.map((d) => h('tr', {}, h('td', {}, d.name), h('td', {}, z.is_admin ? h('button.danger.small', { onclick: async () => {
+        if (!confirm(`Remove ${d.name} from ${z.name}?`)) return;
+        const { error: e } = await sb.rpc('department_leave_zone', { p_department: d.id, p_zone: z.id }); if (e) alert(errText(e)); render();
+      } }, 'Remove') : null)))),
+    !data.length ? h('p.muted', {}, 'No departments in this zone yet.') : null);
 }
 
 start();

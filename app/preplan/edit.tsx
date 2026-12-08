@@ -20,12 +20,14 @@ type Mode = 'site' | SpotKind;
 
 export default function PreplanEdit() {
   const r = useRouter();
-  const { id, group } = useLocalSearchParams<{ id?: string; group?: string }>();
+  // owner = "department:<id>" (normal) or "zone:<id>" (open beta zone only)
+  const { id, owner } = useLocalSearchParams<{ id?: string; owner?: string }>();
   const { width, height } = useWindowDimensions();
   const wide = width >= 700 && width > height;
   const map = useRef<MapView>(null);
 
-  const [groupId, setGroupId] = useState(group ?? '');
+  const [deptId, setDeptId] = useState<string | null>(owner?.startsWith('department:') ? owner.slice(11) : null);
+  const [groupId, setGroupId] = useState<string | null>(owner?.startsWith('zone:') ? owner.slice(5) : null);
   const [name, setName] = useState('');
   const [kind, setKind] = useState<PreplanKind>('target_hazard');
   const [address, setAddress] = useState('');
@@ -46,7 +48,7 @@ export default function PreplanEdit() {
   useEffect(() => {
     if (id) getPreplan(id).then((p) => {
       if (p) {
-        setGroupId(p.group_id); setName(p.name); setKind(p.kind); setAddress(p.address); setSite({ lat: p.lat, lng: p.lng });
+        setDeptId(p.department_id ?? null); setGroupId(p.group_id ?? null); setName(p.name); setKind(p.kind); setAddress(p.address); setSite({ lat: p.lat, lng: p.lng });
         setSpots(p.spots); setContacts(p.contacts); setNotes(p.notes); setDocs(p.docs ?? []); setStart({ lat: p.lat, lng: p.lng }); setMode('elec_shutoff');
       }
       setLoaded(true);
@@ -69,8 +71,8 @@ export default function PreplanEdit() {
     const bad = checkPreplan(draft);
     setProblems(bad);
     if (bad.length) return null;
-    if (!groupId) { setProblems(['No zone picked — open Preplans from the menu and tap Add.']); return null; }
-    const p = await savePreplan({ ...draft, id: pid, group_id: groupId });
+    if (!deptId && !groupId) { setProblems(['No department picked — open Preplans from the menu and tap Add.']); return null; }
+    const p = await savePreplan({ ...draft, id: pid, department_id: deptId, group_id: groupId });
     setPid(p.id);
     return p.id;
   }

@@ -9,7 +9,7 @@ import { Btn, Muted, Notice } from '../../src/components/ui';
 import { PreplanPanel } from '../../src/components/PreplanPanel';
 import { SpotPhoto } from '../../src/components/SpotPhoto';
 import { SitePin, SpotPin } from '../../src/components/PreplanMarks';
-import { approvePreplan, canEditZone, deletePreplan, getPreplan } from '../../src/lib/preplans';
+import { approvePreplan, canEditPreplan, deletePreplan, getPreplan } from '../../src/lib/preplans';
 import { Preplan, Spot } from '../../src/lib/preplans-core';
 import { regionFor } from '../../src/lib/geo';
 import { C, S } from '../../src/theme';
@@ -26,7 +26,7 @@ export default function PreplanPage() {
   const [photo, setPhoto] = useState<Spot | null>(null);
 
   useFocusEffect(useCallback(() => {
-    getPreplan(id).then((x) => { setP(x); if (x) canEditZone(x.group_id).then(setChief).catch(() => {}); });
+    getPreplan(id).then((x) => { setP(x); if (x) canEditPreplan(x).then(setChief).catch(() => {}); });
   }, [id]));
 
   if (p === undefined) return <View style={{ flex: 1, backgroundColor: C.bg, padding: S.md }}><Muted>Loading…</Muted></View>;
