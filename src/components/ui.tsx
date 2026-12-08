@@ -291,7 +291,7 @@ export function TabBar<T extends string>({ tabs, value, onChange, label = 'Secti
                 <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={t.label}
                   style={({ pressed }) => [st.segBtn, { flexDirection: 'column', minHeight: 64, gap: 2 }, on ? { backgroundColor: '#FFF' } : pressed && { backgroundColor: C.surface2 }]}>
                   <Icon name={t.icon} size={22} color={on ? C.hazmatText : C.text} />
-                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[st.segText, { fontSize: 15 }, on && { color: C.hazmatText }]}>{t.label}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[st.segText, { fontSize: 17 }, on && { color: C.hazmatText }]}>{t.label}</Text>
                 </Pressable>
               );
             })}

@@ -33,7 +33,7 @@ export function BrandGrid({ brands, onPick, open, renderOpen }: {
             <View style={{ width: '92%', maxWidth: 150, height: 84, borderRadius: 12, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: 8 }}>
               {logo
                 ? <Image source={logo} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
-                : <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}
+                : <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.65}
                     style={{ color: '#0B0B0B', fontFamily: F.display, fontSize: 24, textAlign: 'center', textTransform: 'uppercase', letterSpacing: 0.5 }}>{b.make}</Text>}
             </View>
             <Text style={{ color: C.text, fontFamily: F.display, fontSize: 18, marginTop: S.sm, textAlign: 'center' }} numberOfLines={2}>{b.make}</Text>

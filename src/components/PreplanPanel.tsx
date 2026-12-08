@@ -44,8 +44,9 @@ export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number,
       {tab === 'spots' && (spots.length ? spots.map((s) => {
         const k = spotKind(s.kind);
         return (
-          <Pressable key={s.id} onPress={() => setPhoto(s)} accessibilityRole="button" accessibilityLabel={`${s.label}${s.photo ? ', show photo' : ''}`}
-            style={({ pressed }) => ({ flexDirection: 'row', gap: 10, alignItems: 'center', borderWidth: 2, borderColor: C.line, borderRadius: 10, padding: 10, backgroundColor: pressed ? C.surface2 : 'transparent' })}>
+          <View key={s.id} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', borderWidth: 2, borderColor: C.line, borderRadius: 10, padding: 10 }}>
+            <Pressable onPress={() => setPhoto(s)} accessibilityRole="button" accessibilityLabel={`${spotKind(s.kind).label}: ${s.label}${s.note ? `, ${s.note}` : ''}${s.photo ? '. Show photo' : '. No photo'}`}
+              style={({ pressed }) => ({ flex: 1, minHeight: 56, flexDirection: 'row', gap: 10, alignItems: 'center', borderRadius: 8, backgroundColor: pressed ? C.surface2 : 'transparent' })}>
             <View style={{ minWidth: 76, alignItems: 'center', paddingVertical: 4, borderRadius: 6, borderWidth: 2, borderColor: k.color, backgroundColor: '#000' }}>
               <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: 15 }}>{k.short}</Text>
             </View>
@@ -54,8 +55,9 @@ export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number,
               <Muted>{k.label}{s.note ? ` · ${s.note}` : ''}</Muted>
             </View>
             {!!s.photo && <Icon name="cam" size={24} />}
+            </Pressable>
             {onSpot && <Btn size="sm" tone="outline" icon="target" label="Map" onPress={() => onSpot(s.lat, s.lng)} />}
-          </Pressable>
+          </View>
         );
       }) : <Muted>No spots marked yet.</Muted>)}
 

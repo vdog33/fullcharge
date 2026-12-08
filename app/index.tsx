@@ -73,7 +73,7 @@ function Big({ title, sub, icon, tone, hot, h, onPress }: { title: string; sub?:
         borderColor: red ? C.red : hot ? C.redText : C.line, backgroundColor: red ? C.red : C.surface, opacity: pressed ? 0.85 : 1 })}>
       <Icon name={icon} size={52} />
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.text, fontFamily: F.black, fontSize: 40, letterSpacing: 1 }} adjustsFontSizeToFit numberOfLines={1}>{title}</Text>
+        <Text style={{ color: C.text, fontFamily: F.black, fontSize: 40, letterSpacing: 1 }} adjustsFontSizeToFit minimumFontScale={0.4} numberOfLines={1}>{title}</Text>
         {!!sub && <Text style={{ color: hot ? C.redText : C.muted, fontFamily: F.display, fontSize: 19 }}>{sub}</Text>}
       </View>
       <Icon name="chev" size={32} />

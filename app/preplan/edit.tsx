@@ -4,7 +4,7 @@
 // 4) add contacts and notes, 5) Save. Saved preplans are drafts until a chief taps Approve on the preplan page.
 // Primary action: Save draft. Field marking (yellow) is secondary.
 import React, { useEffect, useRef, useState } from 'react';
-import { Image, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import MapView from 'react-native-maps';
 import { Btn, Chips, H2, Input, Muted, Notice } from '../../src/components/ui';
@@ -118,7 +118,7 @@ export default function PreplanEdit() {
 
   const hint = mode === 'site' ? 'Tap the map where the site is' : `Tap the map to drop: ${spotKind(mode).label}`;
   const mapBox = start || site ? (
-    <View style={{ height: wide ? undefined : Math.max(300, height * 0.42), flex: wide ? 1 : undefined, borderRadius: 10, overflow: 'hidden' }}>
+    <View style={{ height: wide ? undefined : Math.max(220, height * 0.36), flex: wide ? 1 : undefined, borderRadius: 10, overflow: 'hidden' }}>
       <MapView ref={map} style={{ flex: 1 }} mapType="hybrid" initialRegion={regionFor((site ?? start)!, 150)} rotateEnabled={false} pitchEnabled={false}
         showsPointsOfInterest={false} userInterfaceStyle="dark" showsUserLocation onPress={(e) => tapMap(e.nativeEvent.coordinate)}>
         {site && <SitePin p={{ ...site, name: name || 'Site' }} />}
@@ -135,9 +135,9 @@ export default function PreplanEdit() {
       <Chips label="What does a tap put on the map?" square value={mode} onChange={(k) => setMode(k as Mode)}
         options={[{ key: 'site', label: site ? 'Move the site pin' : 'The site' }, ...SPOT_KINDS.map((k) => ({ key: k.key, label: k.short === k.label ? k.label : `${k.short} · ${k.label}` }))]} />
       <Btn tone="hazmat" icon="loc" label={mode === 'site' || !site ? "Mark the site where I'm standing" : `Mark ${spotKind(mode).short} where I'm standing`}
-        sub={mode === 'site' || !site ? 'Uses GPS' : 'Uses GPS, then opens the camera for its photo'} onPress={markHere} />
+        sub={!wide ? undefined : mode === 'site' || !site ? 'Uses GPS' : 'Uses GPS, then opens the camera for its photo'} onPress={markHere} />
       {!!gps && <Text style={{ color: C.hazmat, fontWeight: '700', fontSize: 17 }}>{gps}</Text>}
-      <Muted>At the desk: tap the map instead. Drag a pin to fine-tune it.</Muted>
+      {wide && <Muted>At the desk: tap the map instead. Drag a pin to fine-tune it.</Muted>}
     </View>
   );
 
@@ -195,9 +195,14 @@ export default function PreplanEdit() {
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 60 }} keyboardShouldPersistTaps="handled">{form}</ScrollView>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ gap: S.block, padding: S.md, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
-          {mapBox}{marking}{form}
-        </ScrollView>
+        // iPhone: map + "Mark where I'm standing" stay pinned at the top (walking the site, one hand);
+        // the form scrolls underneath, and the keyboard never covers the field you're typing in.
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
+          <View style={{ paddingHorizontal: S.md, paddingTop: S.sm, gap: S.sm }}>{mapBox}{marking}</View>
+          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: S.block, padding: S.md, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+            {form}
+          </ScrollView>
+        </KeyboardAvoidingView>
       )}
     </View>
   );

@@ -97,6 +97,9 @@ Every change keeps the tests green, and new work comes with tests.
     so it can be tested without a phone.
   - Any change to matching, VIN decoding, ERG guide choice, zones, navigation helpers or other logic adds or updates a test.
   - A bug fix comes with a test that would have caught it.
+- **Accessibility tests** — `scripts/a11y.test.ts` (part of `npm test`): WCAG 2.2 AA colour contrast for the theme and
+  preplan pin colours, no `fontSize` below 15, and no `adjustsFontSizeToFit` text that can shrink below 15
+  (set `minimumFontScale` so size × scale ≥ 15). A new colour pair or text style that fails here gets fixed, not skipped.
 - **Storybook + Chromatic** — visual (pixel) tests.
   - Every shared UI component in `src/components/` has a story in a `*.stories.tsx` file next to it, covering its
     states (each button level, disabled, long text, phone and iPad widths).

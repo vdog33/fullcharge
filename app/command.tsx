@@ -517,8 +517,8 @@ function Tile({ label, value, unit, on, mono, onPress, compact }: { label: strin
       style={({ pressed }) => ({ flexGrow: 1, flexBasis: compact ? 60 : 100, minWidth: 0, minHeight: compact ? 52 : 48, flexDirection: compact ? 'column' : 'row', alignItems: compact ? 'flex-start' : 'center', justifyContent: 'center',
         gap: compact ? 0 : 8, paddingHorizontal: compact ? 8 : 10, borderRadius: 8, borderWidth: 1.5,
         borderColor: on ? '#FFF' : onPress ? C.hazmat : C.border, backgroundColor: on ? '#FFF' : pressed ? C.surface2 : C.warnBg })}>
-      <Text style={{ color: on ? C.hazmatText : C.hazmat, fontFamily: F.display, fontSize: compact ? 11 : 12, letterSpacing: 0.6 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{label.toUpperCase()}</Text>
-      <Text style={{ color: fg, fontFamily: F.black, fontSize: compact ? 18 : 20, fontVariant: mono ? ['tabular-nums'] : undefined }} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={{ color: on ? C.hazmatText : C.hazmat, fontFamily: F.display, fontSize: 15, letterSpacing: 0.4 }} numberOfLines={2}>{label.toUpperCase()}</Text>
+      <Text style={{ color: fg, fontFamily: F.black, fontSize: compact ? 18 : 20, fontVariant: mono ? ['tabular-nums'] : undefined }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
         {value}{unit && value !== '—' ? <Text style={{ fontSize: 15, fontFamily: F.display }}> {unit}</Text> : null}
       </Text>
     </Pressable>

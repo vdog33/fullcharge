@@ -29,7 +29,7 @@ export default function StartNew() {
             borderColor: o.red ? C.red : C.line, backgroundColor: o.red ? C.red : C.surface, opacity: pressed ? 0.85 : 1 })}>
           <Icon name={o.icon} size={48} />
           <View style={{ flex: 1 }}>
-            <Text style={{ color: C.text, fontFamily: F.black, fontSize: 32 }} adjustsFontSizeToFit numberOfLines={1}>{o.title}</Text>
+            <Text style={{ color: C.text, fontFamily: F.black, fontSize: 32 }} adjustsFontSizeToFit minimumFontScale={0.5} numberOfLines={1}>{o.title}</Text>
             <Text style={{ color: o.red ? '#FFF' : C.muted, fontSize: 18 }}>{o.sub}</Text>
           </View>
           <Icon name="chev" size={30} />
