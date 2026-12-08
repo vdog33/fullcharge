@@ -496,3 +496,13 @@ test('preplan photos saved ahead: only in my map areas, approved, under budget; 
   assert.equal(sizeLabel(180_000), '176 KB');
   assert.equal(sizeLabel(3_400_000), '3.2 MB');
 });
+
+import * as webKinds from '../admin-web/kinds.js';
+import { PREPLAN_KINDS as APP_PREPLAN_KINDS, SPOT_KINDS as APP_SPOT_KINDS, PHOTO_MAX_W, PHOTO_QUALITY, PDF_MAX_BYTES } from '../src/lib/preplans-core.ts';
+test('computer admin uses the same preplan lists and photo/PDF limits as the app', () => {
+  assert.deepEqual(webKinds.SPOT_KINDS, APP_SPOT_KINDS);
+  assert.deepEqual(webKinds.PREPLAN_KINDS, APP_PREPLAN_KINDS);
+  assert.equal(webKinds.PHOTO_MAX_W, PHOTO_MAX_W);
+  assert.equal(webKinds.PHOTO_QUALITY, PHOTO_QUALITY);
+  assert.equal(webKinds.PDF_MAX_BYTES, PDF_MAX_BYTES);
+});

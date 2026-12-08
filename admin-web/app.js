@@ -1,0 +1,396 @@
+// FULLCHARGE Admin — the computer version of Menu → Admin. Same Supabase project, same sign-in, same rules
+// (the database checks every change: only zone admins can add, edit or approve). No build step: plain modules.
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { OPEN_ZONE_ID, PDF_MAX_BYTES, PHOTO_MAX_W, PHOTO_QUALITY, PREPLAN_KINDS, SPOT_KINDS } from './kinds.js';
+
+const cfg = window.FC_CONFIG || {};
+const app = document.getElementById('app');
+const who = document.getElementById('who');
+const BUCKET = 'preplan-media';
+
+// ---------- tiny DOM helper: h('div.card', {onclick}, ...children). Text is always set as text (never HTML). ----------
+function h(tag, props = {}, ...kids) {
+  const [name, ...cls] = tag.split('.');
+  const el = document.createElement(name || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked' || k === 'disabled') el[k] = !!v;
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
+const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
+const spotKind = (k) => SPOT_KINDS.find((s) => s.key === k) || SPOT_KINDS[SPOT_KINDS.length - 1];
+const newId = () => Math.random().toString(36).slice(2, 10);
+const size = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
+const errText = (e) => (e && e.message ? e.message.replace(/^.*?: /, '') : 'Something went wrong — try again.');
+
+if (!cfg.url || !cfg.key) {
+  clear(app).append(h('div.notice.err', {}, 'This page is missing its config (config.js). See admin-web/README.md.'));
+  throw new Error('no config');
+}
+const sb = createClient(cfg.url, cfg.key);
+
+// ---------- state ----------
+const S = { user: null, zones: [], zone: null, tab: 'preplans', preplans: [], sel: null, filter: 'all', msg: '' };
+
+// ---------- sign in (email code, same as the app) ----------
+async function start() {
+  const { data } = await sb.auth.getSession();
+  S.user = data.session?.user ?? null;
+  sb.auth.onAuthStateChange((_e, s) => { const was = S.user?.id; S.user = s?.user ?? null; if (was !== S.user?.id) boot(); });
+  boot();
+}
+
+function renderWho() {
+  clear(who);
+  if (S.user) who.append(h('span.muted', {}, S.user.email, ' '), h('button.outline.small', { onclick: () => sb.auth.signOut() }, 'Sign out'));
+}
+
+function signIn() {
+  let email = '', sent = false;
+  const box = h('div.card', { style: 'max-width:520px' });
+  const draw = (m = '') => {
+    clear(box).append(
+      h('h1', {}, 'Admin sign-in'),
+      h('p.muted', {}, 'For zone chiefs. Use the same email you sign in with in the app.'),
+      h('label', { for: 'em' }, 'Email'),
+      h('input', { id: 'em', type: 'email', value: email, autocomplete: 'email', oninput: (e) => { email = e.target.value; } }),
+      sent ? [h('label', { for: 'cd' }, '6-digit code from the email'), h('input', { id: 'cd', inputmode: 'numeric', maxlength: 6, autocomplete: 'one-time-code' })] : null,
+      h('div', { style: 'margin-top:14px' }, sent
+        ? h('button.primary', { onclick: async () => {
+            const code = box.querySelector('#cd').value.trim();
+            const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code, type: 'email' });
+            if (error) draw(errText(error));
+          } }, 'Sign in')
+        : h('button.primary', { onclick: async () => {
+            if (!email.includes('@')) return draw('Type your email first.');
+            const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
+            if (error) return draw(errText(error));
+            sent = true; draw('Code sent — check your email.');
+          } }, 'Email me a code')),
+      m ? h('p', { class: m.startsWith('Code sent') ? 'muted' : 'notice err' }, m) : null,
+    );
+  };
+  draw();
+  clear(app).append(box);
+}
+
+// ---------- zones I'm in, and which I admin ----------
+async function loadZones() {
+  const zones = [];
+  if (S.user) {
+    const { data, error } = await sb.from('zone_members').select('is_admin, zone_groups(id, name, invite_code)').eq('user_id', S.user.id);
+    if (error) throw error;
+    for (const r of data || []) {
+      const g = Array.isArray(r.zone_groups) ? r.zone_groups[0] : r.zone_groups;
+      if (g && g.id !== OPEN_ZONE_ID) zones.push({ ...g, is_admin: !!r.is_admin });
+    }
+  }
+  zones.push({ id: OPEN_ZONE_ID, name: 'Beta test zone (open)', invite_code: '', is_admin: true });
+  S.zones = zones;
+  if (!S.zone || !zones.some((z) => z.id === S.zone.id)) S.zone = zones.find((z) => z.is_admin) || zones[0];
+  else S.zone = zones.find((z) => z.id === S.zone.id);
+}
+
+async function boot() {
+  renderWho();
+  if (!S.user) return signIn();
+  try { await loadZones(); } catch (e) { clear(app).append(h('div.notice.err', {}, errText(e))); return; }
+  render();
+}
+
+function render() {
+  const zonePick = h('select', { onchange: (e) => { S.zone = S.zones.find((z) => z.id === e.target.value); S.sel = null; render(); } },
+    ...S.zones.map((z) => { const o = h('option', { value: z.id }, `${z.name}${z.is_admin ? '' : ' (not admin)'}`); if (z.id === S.zone.id) o.selected = true; return o; }));
+  const tab = (k, label) => h('button', { class: S.tab === k ? 'on' : '', onclick: () => { S.tab = k; render(); } }, label);
+  const body = h('div');
+  clear(app).append(
+    h('div.row', {}, h('h1.grow', {}, 'Admin'), h('div', { style: 'min-width:280px' }, h('label', {}, 'Zone'), zonePick)),
+    !S.zone.is_admin ? h('div.notice', {}, "You're a member of this zone but not an admin. A zone admin can make you one.") : null,
+    h('div.tabs', {}, tab('preplans', 'Preplans'), S.zone.id !== OPEN_ZONE_ID ? [tab('members', 'Members'), tab('invite', 'Invite code & name')] : null),
+    body,
+  );
+  if (S.tab === 'members' && S.zone.id !== OPEN_ZONE_ID) members(body);
+  else if (S.tab === 'invite' && S.zone.id !== OPEN_ZONE_ID) invite(body);
+  else preplans(body);
+}
+
+// ---------- Preplans ----------
+async function preplans(body) {
+  const { data, error } = await sb.from('preplans').select('*').eq('group_id', S.zone.id).order('name');
+  if (error) return body.append(h('div.notice.err', {}, errText(error)));
+  S.preplans = data || [];
+  const drafts = S.preplans.filter((p) => p.status === 'draft').length;
+  const list = h('div.list');
+  const shown = S.preplans.filter((p) => S.filter === 'all' || p.status === 'draft');
+  for (const p of shown) list.append(h('button.item', { class: `item ${S.sel && S.sel.id === p.id ? 'sel' : ''}`, onclick: () => { S.sel = JSON.parse(JSON.stringify(p)); render(); } },
+    p.name, p.status === 'draft' ? h('span.pill.draft', {}, 'Draft') : h('span.pill.ok', {}, 'Approved'), h('div.muted', {}, p.address || '')));
+  if (!shown.length) list.append(h('p.muted', {}, S.filter === 'all' ? 'No preplans in this zone yet.' : 'Nothing waiting for approval.'));
+  const left = h('div', {},
+    S.zone.is_admin ? h('button.primary', { style: 'width:100%;margin-bottom:12px', onclick: () => { S.sel = blank(); render(); } }, '+ Add a preplan') : null,
+    h('div.chips', { style: 'margin-bottom:10px' },
+      h('button', { class: S.filter === 'all' ? 'on' : '', onclick: () => { S.filter = 'all'; render(); } }, `All ${S.preplans.length}`),
+      h('button', { class: S.filter === 'drafts' ? 'on' : '', onclick: () => { S.filter = 'drafts'; render(); } }, `Waiting for approval ${drafts}`)),
+    list);
+  const right = h('div');
+  body.append(h('div.split', {}, left, right));
+  if (S.sel) editor(right); else right.append(h('div.card', {}, h('p.muted', {}, 'Pick a preplan on the left, or add one. Preplans show on the map and in command view once a chief approves them.')));
+}
+
+function blank() {
+  return { id: null, group_id: S.zone.id, kind: 'target_hazard', name: '', address: '', lat: null, lng: null, notes: '', spots: [], contacts: [], docs: [], status: 'draft' };
+}
+
+function check(p) {
+  const out = [];
+  if ((p.name || '').trim().length < 2) out.push('Give it a name.');
+  if (p.lat == null || p.lng == null) out.push('Put the site on the map (click "The site", then click the map).');
+  p.spots.forEach((s, i) => { if (!s.label.trim()) out.push(`Spot ${i + 1} needs a label.`); });
+  p.contacts.forEach((c, i) => {
+    if (!c.label.trim()) out.push(`Contact ${i + 1} needs a label.`);
+    if (c.phone.replace(/\D/g, '').length < 3) out.push(`Contact ${i + 1}: phone number doesn't look right.`);
+  });
+  if (p.notes.length > 4000) out.push('Notes are too long (4,000 characters max).');
+  return out;
+}
+
+/** Save the draft; returns the saved row (and keeps editing it). */
+async function saveDraft(p) {
+  const bad = check(p);
+  if (bad.length) throw new Error(bad.join(' '));
+  const row = { group_id: p.group_id, kind: p.kind, name: p.name.trim(), address: (p.address || '').trim(), lat: p.lat, lng: p.lng,
+    notes: p.notes, spots: p.spots, contacts: p.contacts.map((c) => ({ label: c.label.trim(), phone: c.phone.trim() })), docs: p.docs || [] };
+  const q = p.id
+    ? sb.from('preplans').update({ ...row, status: 'draft' }).eq('id', p.id).select('*').single()
+    : sb.from('preplans').insert({ ...row, created_by: S.user?.id ?? null }).select('*').single();
+  const { data, error } = await q;
+  if (error) throw error;
+  return data;
+}
+
+let map = null;
+function editor(right) {
+  const p = S.sel;
+  const can = S.zone.is_admin;
+  let mode = p.lat == null ? 'site' : 'elec_shutoff';
+  const say = h('div');
+  const msg = (t, err) => { clear(say).append(h(err ? 'div.notice.err' : 'div.notice', {}, t)); };
+
+  // ----- map (satellite + labels) -----
+  const mapEl = h('div', { id: 'map' });
+  const hint = h('div.hint');
+  const modeChips = h('div.chips');
+  const drawChips = () => {
+    clear(modeChips).append(
+      h('button', { class: mode === 'site' ? 'on' : '', onclick: () => { mode = 'site'; drawChips(); } }, p.lat == null ? 'The site' : 'Move the site pin'),
+      ...SPOT_KINDS.map((k) => h('button', { class: mode === k.key ? 'on' : '', onclick: () => { mode = k.key; drawChips(); } }, k.short === k.label ? k.label : `${k.short} · ${k.label}`)));
+    hint.textContent = mode === 'site' ? 'Click the map where the site is' : `Click the map to drop: ${spotKind(mode).label}`;
+  };
+  drawChips();
+
+  const spotsBox = h('div');
+  const contactsBox = h('div');
+  const docsBox = h('div');
+
+  // ----- form -----
+  const kindSel = h('select', { onchange: (e) => { p.kind = e.target.value; } },
+    ...PREPLAN_KINDS.map((k) => { const o = h('option', { value: k.key }, k.label); if (k.key === p.kind) o.selected = true; return o; }));
+  const form = h('div', {},
+    h('div.row', {}, h('h2.grow', { style: 'margin:0' }, p.id ? p.name || 'Preplan' : 'New preplan'),
+      p.id ? (p.status === 'draft' ? h('span.pill.draft', {}, 'Draft — not shown on scene') : h('span.pill.ok', {}, 'Approved')) : null),
+    h('label', {}, 'Name'), h('input', { value: p.name, placeholder: 'e.g. SDG&E Melrose', oninput: (e) => { p.name = e.target.value; } }),
+    h('label', {}, 'Kind'), kindSel,
+    h('label', {}, 'Address (optional)'), h('input', { value: p.address, placeholder: 'Street, city', oninput: (e) => { p.address = e.target.value; } }),
+    h('h2', {}, 'Spots'), h('p.muted', {}, 'Pick a kind above the map, then click the map. Drag a pin to fine-tune. Add the photo your crew took of each one.'), spotsBox,
+    h('h2', {}, 'Contacts'), h('p.muted', {}, "Roles, not personal names — e.g. 'Control room 24/7'."), contactsBox,
+    h('button.outline', { onclick: () => { p.contacts.push({ label: '', phone: '' }); drawContacts(); } }, '+ Add a contact'),
+    h('h2', {}, 'Notes'), h('p.muted', {}, 'What crews need on arrival. Your words — shown in the app as written.'),
+    h('textarea', { value: p.notes, maxlength: 4000, oninput: (e) => { p.notes = e.target.value; } }),
+    h('h2', {}, 'PDFs'), h('p.muted', {}, `Your existing preplan or site plan (up to 6, ${size(PDF_MAX_BYTES)} each). Opened on the iPad when needed, not stored ahead.`), docsBox,
+    say,
+    can ? h('div.row', { style: 'margin-top:16px' },
+      h('button.primary', { onclick: async () => {
+        try { const saved = await saveDraft(p); S.sel = saved; msg('Saved as a draft. It shows on scene once a chief approves it.'); render(); } catch (e) { msg(errText(e), true); }
+      } }, 'Save draft'),
+      p.id && p.status === 'draft' ? h('button.secondary', { onclick: async () => {
+        if (!confirm(`Approve "${p.name}"? It will show on the map and in command view for the whole zone.`)) return;
+        try { const saved = await saveDraft(p); const { error } = await sb.from('preplans').update({ status: 'approved' }).eq('id', saved.id); if (error) throw error;
+          S.sel = null; render(); } catch (e) { msg(errText(e), true); }
+      } }, 'Save & approve') : null,
+      p.id ? h('button.danger', { onclick: async () => {
+        if (!confirm(`Delete "${p.name}"? It comes off every device in the zone.`)) return;
+        const paths = [...p.spots.filter((s) => s.photo).map((s) => s.photo.path), ...(p.docs || []).map((d) => d.path)];
+        if (paths.length) await sb.storage.from(BUCKET).remove(paths); // files first: storage access follows the preplan row
+        const { error } = await sb.from('preplans').delete().eq('id', p.id);
+        if (error) return msg(errText(error), true);
+        S.sel = null; render();
+      } }, 'Delete') : null,
+    ) : h('div.notice', {}, 'View only — zone admins can edit.'),
+  );
+
+  right.append(h('div.editor', {}, h('div', {}, modeChips, hint, mapEl), form));
+
+  // Leaflet map
+  if (map) { map.remove(); map = null; }
+  const center = p.lat != null ? [p.lat, p.lng] : [33.2, -117.24];
+  map = L.map(mapEl, { zoomControl: true }).setView(center, p.lat != null ? 18 : 12);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 19, attribution: 'Imagery © Esri' }).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 19 }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+  const drawPins = () => {
+    layer.clearLayers();
+    const icon = (el) => L.divIcon({ className: '', html: h('div.pinwrap', {}, el, h('div.stem')), iconSize: null });
+    if (p.lat != null) L.marker([p.lat, p.lng], { draggable: can, icon: icon(h('span.sitepin', {}, `PREPLAN ${p.name || ''}`)), title: 'Site — drag to move' })
+      .on('dragend', (e) => { const ll = e.target.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; }).addTo(layer);
+    for (const s of p.spots) {
+      const k = spotKind(s.kind);
+      const tag = h('span.pin', { style: `color:${k.color};border-color:${k.color}` }, k.short, s.photo ? ' 📷' : '');
+      const wrap = icon(tag);
+      L.marker([s.lat, s.lng], { draggable: can, icon: wrap, title: `${s.label} — drag to move` })
+        .on('dragend', (e) => { const ll = e.target.getLatLng(); s.lat = ll.lat; s.lng = ll.lng; }).addTo(layer);
+    }
+  };
+  map.on('click', (e) => {
+    if (!can) return;
+    if (mode === 'site') { p.lat = e.latlng.lat; p.lng = e.latlng.lng; mode = 'elec_shutoff'; drawChips(); }
+    else p.spots.push({ id: newId(), kind: mode, label: spotKind(mode).label, lat: e.latlng.lat, lng: e.latlng.lng });
+    drawPins(); drawSpots();
+  });
+  setTimeout(() => map.invalidateSize(), 50);
+
+  // ----- spots -----
+  async function photoUrl(path) {
+    const { data } = await sb.storage.from(BUCKET).createSignedUrl(path, 600);
+    return data?.signedUrl || '';
+  }
+  function drawSpots() {
+    clear(spotsBox);
+    if (!p.spots.length) spotsBox.append(h('p.muted', {}, 'No spots yet.'));
+    p.spots.forEach((s, i) => {
+      const k = spotKind(s.kind);
+      const img = h('img', { alt: `Photo: ${s.label}` });
+      if (s.photo) photoUrl(s.photo.path).then((u) => { img.src = u; }); else img.style.display = 'none';
+      const file = h('input', { type: 'file', accept: 'image/*', style: 'display:none', onchange: async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          msg('Uploading photo…');
+          if (!p.id) { const saved = await saveDraft(p); p.id = saved.id; S.sel.id = saved.id; }
+          const blob = await shrink(f);
+          const path = `${p.id}/${s.id}-${Date.now().toString(36)}.jpg`;
+          const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg' });
+          if (error) throw error;
+          const old = s.photo;
+          s.photo = { path, bytes: blob.size };
+          await saveDraft(p);
+          if (old) await sb.storage.from(BUCKET).remove([old.path]);
+          msg(`Photo saved (${size(blob.size)}).`); drawSpots(); drawPins();
+        } catch (er) { msg(errText(er), true); }
+      } });
+      spotsBox.append(h('div.spot', {},
+        h('div.row', {}, h('span.tagk', { style: `color:${k.color};border-color:${k.color}` }, k.short), h('strong.grow', {}, `${i + 1}. ${k.label}`),
+          can ? h('button.danger.small', { onclick: async () => { if (s.photo) await sb.storage.from(BUCKET).remove([s.photo.path]); p.spots.splice(i, 1); if (p.id) await saveDraft(p).catch(() => {}); drawSpots(); drawPins(); } }, 'Remove') : null),
+        h('label', {}, 'Label'), h('input', { value: s.label, placeholder: 'e.g. Main disconnect — east wall', oninput: (e) => { s.label = e.target.value; } }),
+        h('label', {}, 'Note (optional)'), h('input', { value: s.note || '', placeholder: 'e.g. Key in Knox box', oninput: (e) => { s.note = e.target.value; } }),
+        img,
+        can ? h('div.row', {}, file, h('button.outline.small', { onclick: () => file.click() }, s.photo ? 'Replace photo' : 'Add photo'),
+          h('button.outline.small', { onclick: () => map.setView([s.lat, s.lng], 19) }, 'Show on map')) : null));
+    });
+  }
+  // ----- contacts -----
+  function drawContacts() {
+    clear(contactsBox);
+    p.contacts.forEach((c, i) => contactsBox.append(h('div.spot', {},
+      h('div.row', {},
+        h('div.grow', {}, h('label', {}, 'Who'), h('input', { value: c.label, placeholder: 'e.g. Facility control room 24/7', oninput: (e) => { c.label = e.target.value; } })),
+        h('div.grow', {}, h('label', {}, 'Phone'), h('input', { value: c.phone, type: 'tel', placeholder: '(760) 555-0100', oninput: (e) => { c.phone = e.target.value; } }))),
+      can ? h('button.danger.small', { style: 'margin-top:8px', onclick: () => { p.contacts.splice(i, 1); drawContacts(); } }, 'Remove') : null)));
+  }
+  // ----- PDFs -----
+  function drawDocs() {
+    clear(docsBox);
+    const docs = p.docs || (p.docs = []);
+    docs.forEach((d, i) => docsBox.append(h('div.spot.row', {},
+      h('div.grow', {}, h('label', {}, `PDF ${i + 1} · ${size(d.bytes)}`), h('input', { value: d.label || '', placeholder: 'e.g. Site plan 2025', oninput: (e) => { d.label = e.target.value; } })),
+      h('button.outline.small', { onclick: async () => { const u = await photoUrl(d.path); if (u) window.open(u, '_blank', 'noopener'); } }, 'Open'),
+      can ? h('button.danger.small', { onclick: async () => { await sb.storage.from(BUCKET).remove([d.path]); docs.splice(i, 1); await saveDraft(p).catch(() => {}); drawDocs(); } }, 'Remove') : null)));
+    if (can && docs.length < 6) {
+      const file = h('input', { type: 'file', accept: 'application/pdf', style: 'display:none', onchange: async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        if (f.type !== 'application/pdf') return msg('That file is not a PDF.', true);
+        if (f.size > PDF_MAX_BYTES) return msg(`That PDF is ${size(f.size)} — the limit is ${size(PDF_MAX_BYTES)}. Save it smaller (e.g. "Reduce file size") and try again.`, true);
+        try {
+          msg('Uploading PDF…');
+          if (!p.id) { const saved = await saveDraft(p); p.id = saved.id; S.sel.id = saved.id; }
+          const path = `${p.id}/doc-${Date.now().toString(36)}.pdf`;
+          const { error } = await sb.storage.from(BUCKET).upload(path, f, { contentType: 'application/pdf' });
+          if (error) throw error;
+          docs.push({ path, bytes: f.size, label: f.name.replace(/\.pdf$/i, '') });
+          await saveDraft(p);
+          msg('PDF saved.'); drawDocs();
+        } catch (er) { msg(errText(er), true); }
+      } });
+      docsBox.append(file, h('button.outline', { onclick: () => file.click() }, '+ Add a PDF'));
+    }
+  }
+  drawPins(); drawSpots(); drawContacts(); drawDocs();
+}
+
+/** Shrink a photo before upload: max 1280 px wide, JPEG ~55% (about 150–250 KB) — keeps iPads small. */
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const scale = Math.min(1, PHOTO_MAX_W / bmp.width);
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Could not read that photo'))), 'image/jpeg', PHOTO_QUALITY));
+}
+
+// ---------- Members ----------
+async function members(body) {
+  if (!S.zone.is_admin) return body.append(h('p.muted', {}, 'Only zone admins can see the member list.'));
+  const { data, error } = await sb.rpc('zone_admin_members', { p_group: S.zone.id });
+  if (error) return body.append(h('div.notice.err', {}, errText(error)));
+  const admins = data.filter((m) => m.is_admin).length;
+  const rpc = async (fn, args) => { const { error: e } = await sb.rpc(fn, args); if (e) alert(errText(e)); render(); };
+  body.append(h('p.muted', {}, 'Admins can add and approve preplans and manage this list. A zone always keeps at least one admin.'),
+    h('table', {}, h('tr', {}, h('th', {}, 'Unit'), h('th', {}, 'Email'), h('th', {}, 'Joined'), h('th', {}, 'Role'), h('th', {}, '')),
+      ...data.map((m) => h('tr', {},
+        h('td', {}, m.unit || '—'), h('td', {}, m.email), h('td', {}, new Date(m.joined_at).toLocaleDateString()),
+        h('td', {}, m.is_admin ? h('span.pill.ok', {}, 'Admin') : 'Member'),
+        h('td', {}, h('div.row', {},
+          h('button.outline.small', { disabled: m.is_admin && admins <= 1, title: m.is_admin && admins <= 1 ? 'A zone needs at least one admin' : '',
+            onclick: () => rpc('zone_set_admin', { p_group: S.zone.id, p_user: m.user_id, p_admin: !m.is_admin }) }, m.is_admin ? 'Remove admin' : 'Make admin'),
+          m.user_id !== S.user.id ? h('button.danger.small', { onclick: () => { if (confirm(`Remove ${m.unit || m.email} from the zone?`)) rpc('zone_remove_member', { p_group: S.zone.id, p_user: m.user_id }); } }, 'Remove') : null))))));
+}
+
+// ---------- Invite code & name ----------
+function invite(body) {
+  if (!S.zone.is_admin) return body.append(h('p.muted', {}, 'Only zone admins can manage the invite code.'));
+  const name = h('input', { value: S.zone.name });
+  body.append(
+    h('div.card', { style: 'max-width:640px' },
+      h('h3', {}, 'Invite code'), h('p.muted', {}, 'In the app: Menu → Zone sharing → Join, then this code.'),
+      h('div.code', {}, S.zone.invite_code || '—'),
+      h('div.row', {},
+        h('button.outline', { onclick: () => navigator.clipboard.writeText(S.zone.invite_code).then(() => alert('Copied')) }, 'Copy code'),
+        h('button.danger', { onclick: async () => {
+          if (!confirm('Make a new code? The old one stops working. People already in the zone stay in.')) return;
+          const { data, error } = await sb.rpc('zone_new_invite', { p_group: S.zone.id });
+          if (error) return alert(errText(error));
+          S.zone.invite_code = data; render();
+        } }, 'New code'))),
+    h('div.card', { style: 'max-width:640px;margin-top:16px' },
+      h('h3', {}, 'Zone name'), name,
+      h('button.outline', { style: 'margin-top:10px', onclick: async () => {
+        const { error } = await sb.rpc('zone_rename', { p_group: S.zone.id, p_name: name.value });
+        if (error) return alert(errText(error));
+        await loadZones(); render();
+      } }, 'Save name')));
+}
+
+start();

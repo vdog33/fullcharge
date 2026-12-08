@@ -4,6 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { myGroups, OPEN_ZONE_ID } from './zone-share';
+import { allMediaOf } from './preplans-core';
 import type { Preplan } from './preplans-core';
 import { syncPreplanMedia } from './preplan-media';
 
@@ -72,6 +73,10 @@ export async function approvePreplan(id: string): Promise<void> {
 }
 
 export async function deletePreplan(id: string): Promise<void> {
+  // files first — storage access follows the preplan row
+  const p = (await cachedPreplans()).find((x) => x.id === id);
+  const paths = p ? allMediaOf(p).map((m) => m.path) : [];
+  if (paths.length) await need().storage.from('preplan-media').remove(paths).catch(() => {});
   const { error } = await need().from('preplans').delete().eq('id', id);
   msg(error);
   await refreshPreplans();

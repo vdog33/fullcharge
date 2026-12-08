@@ -2,7 +2,7 @@
 // Chiefs (zone admins) add new ones here. Primary action: Add a preplan (chiefs only; everyone else just opens one).
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Btn, Chips, Empty, H1, Input, Muted, Notice, Row, Screen } from '../../src/components/ui';
 import { canEditZone, refreshPreplans } from '../../src/lib/preplans';
 import { kindLabel, matchPreplan, Preplan } from '../../src/lib/preplans-core';
@@ -11,6 +11,8 @@ import { S } from '../../src/theme';
 
 export default function PreplanList() {
   const r = useRouter();
+  const { drafts } = useLocalSearchParams<{ drafts?: string }>();
+  const [onlyDrafts, setOnlyDrafts] = useState(drafts === '1');
   const [list, setList] = useState<Preplan[]>([]);
   const [offline, setOffline] = useState(false);
   const [q, setQ] = useState('');
@@ -28,7 +30,7 @@ export default function PreplanList() {
     }).catch((e) => setErr((e as Error).message));
   }, []));
 
-  const shown = list.filter((p) => matchPreplan(p, q));
+  const shown = list.filter((p) => matchPreplan(p, q) && (!onlyDrafts || p.status === 'draft'));
   const zoneName = (id: string) => zones.find((z) => z.id === id)?.name ?? '';
   const add = (groupId: string) => r.push(`/preplan/edit?group=${groupId}`);
 
@@ -46,6 +48,9 @@ export default function PreplanList() {
             <Btn big tone="red" icon="plus" label="Add a preplan" disabled={!zonePick} reason="Pick the zone first." onPress={() => zonePick && add(zonePick)} />
           </View>)}
 
+      {list.some((p) => p.status === 'draft') && (
+        <Chips label="Show" options={[{ key: 'all', label: 'All' }, { key: 'drafts', label: 'Waiting for approval' }]} value={onlyDrafts ? 'drafts' : 'all'} onChange={(k) => setOnlyDrafts(k === 'drafts')} />
+      )}
       <Input label="Find a preplan" icon="search" placeholder="Name or street" value={q} onChangeText={setQ} autoCorrect={false} />
       {shown.length ? shown.map((p) => (
         <Row key={p.id} title={p.name} meta={[kindLabel(p.kind), p.address, zoneName(p.group_id)].filter(Boolean).join(' · ')}

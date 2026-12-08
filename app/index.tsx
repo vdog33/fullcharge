@@ -13,7 +13,7 @@ import { C, F, R } from '../src/theme';
 // Corner menu: set-up and extras — not on-scene buttons.
 const MENU: [string, string, IconName][] = [
   ['Isolation zones + map', '/zones', 'pin'], ['Recents', '/recents', 'clock'], ['Scene-ready setup', '/setup', 'check'], ['Quick guide', '/welcome?page=guide', 'book'], ['Watch the intro', '/intro?replay=1', 'eye'],
-  ['Zone sharing', '/zone', 'users'], ['Preplans', '/preplan', 'doc'], ['Downloads', '/settings/downloads', 'dl'], ['ID History', '/history', 'id'], ['Settings', '/settings', 'gear'],
+  ['Zone sharing', '/zone', 'users'], ['Preplans', '/preplan', 'doc'], ['Admin (chiefs)', '/admin', 'gear'], ['Downloads', '/settings/downloads', 'dl'], ['ID History', '/history', 'id'], ['Settings', '/settings', 'gear'],
 ];
 
 export default function Home() {
