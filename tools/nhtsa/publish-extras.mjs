@@ -18,13 +18,17 @@ const photos = existsSync('out/photos.json') ? JSON.parse(readFileSync('out/phot
 const ok = existsSync('out/contacts-approved.json') ? JSON.parse(readFileSync('out/contacts-approved.json', 'utf8')) : {};
 const years = ok.__years ?? {};
 
-let nP = 0, nC = 0, nY = 0;
+// Side-view drawings cut off the rescue sheets (npm run sideview:build). The maker's drawing wins over a web photo.
+const sideviews = existsSync('out/sideviews.json') ? JSON.parse(readFileSync('out/sideviews.json', 'utf8')).sideviews : {};
+let nP = 0, nC = 0, nY = 0, nS = 0;
 const uploads = new Map();
 for (const g of m.guides) {
   const k = g._pk ?? photoKey(g); // key as first listed — approvals use it
   g._pk = k;
   const p = photos[k];
   if (p) { g.photo = { file: p.file, w: p.w, h: p.h, bytes: p.bytes, credit: p.credit, license: p.license }; uploads.set(p.file, `out/${p.file}`); nP++; }
+  const sv = sideviews[k];
+  if (sv) { g.photo = { file: sv.file, w: sv.w, h: sv.h, bytes: sv.bytes, credit: sv.credit, license: sv.license, kind: 'drawing' }; uploads.set(sv.file, `out/${sv.file}`); nS++; }
   if (ok[k]?.length) { g.contacts = ok[k]; nC++; }
   const y = years[k];
   if (y?.from) { g.yearFrom = y.from; g.yearTo = y.to ?? null; g.years = y.to ? (y.to === y.from ? `${y.from}` : `${y.from}–${y.to}`) : `${y.from}–present`; nY++; }
@@ -92,7 +96,7 @@ console.log(`Battery chemistry on ${nB} entries · body type on ${nBody} · ${nC
 const now = new Date();
 m.version = now.toISOString().slice(0, 16).replace(/[-:T]/g, '').replace(/^(\d{8})(\d{4})$/, '$1-$2');
 m.generatedAt = now.toISOString();
-console.log(`Photos on ${nP} entries · contacts on ${nC} · years fixed on ${nY}. ${uploads.size} image files to upload.`);
+console.log(`Side-view drawings on ${nS} entries · photos on ${nP} · contacts on ${nC} · years fixed on ${nY}. ${uploads.size} image files to upload.`);
 
 async function upload(path, body, type, upsert) {
   for (let i = 1; ; i++) {

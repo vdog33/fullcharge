@@ -109,8 +109,10 @@ function CarPhoto({ c, h }: { c: Candidate; h: number }) {
   }
   return (
     <View>
-      <Image source={{ uri: p.uri }} onError={() => setBad(true)} style={{ width: '100%', height: h, backgroundColor: C.surface2 }} resizeMode="cover"
-        accessibilityLabel={`Example photo of a ${c.guess.make} ${c.guess.model}`} />
+      {/* Side-view drawing from the maker's rescue sheet: whole car, centred on white. A real photo fills the box. */}
+      <Image source={{ uri: p.uri }} onError={() => setBad(true)} resizeMode={p.drawing ? 'contain' : 'cover'}
+        style={{ width: '100%', height: h, backgroundColor: p.drawing ? '#fff' : C.surface2 }}
+        accessibilityLabel={p.drawing ? `Side view drawing of a ${c.guess.make} ${c.guess.model}, from the manufacturer's rescue sheet` : `Example photo of a ${c.guess.make} ${c.guess.model}`} />
       <Text style={cs.credit} numberOfLines={1}>{p.credit}</Text>
     </View>
   );
