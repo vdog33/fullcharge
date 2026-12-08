@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Guide } from '../lib/match-core';
-import { Picture, pictureFor, pictureForVehicle } from '../lib/packs';
+import { guideIndex, photoFor, Picture, pictureFor, pictureForVehicle } from '../lib/packs';
 import { C, S } from '../theme';
 
 /** hero = the main thing on the page: full width, natural height, tap to zoom. */
@@ -14,7 +14,10 @@ export function VerifyPicture({ guides, vehicleId, compact, hero }: { guides?: G
   const key = (guides ?? []).map((g) => g.key).join(',') + '|' + (vehicleId ?? '');
   useEffect(() => {
     let alive = true;
-    const p = guides?.length ? pictureFor(guides) : vehicleId ? pictureForVehicle(vehicleId) : Promise.resolve(null);
+    // The approved side-view drawing first (clean, whole car); else page 1 of the rescue sheet.
+    const gs = guides?.length ? guides : vehicleId ? guideIndex().filter((x) => x.vehicleId === vehicleId) : [];
+    const side = gs.length ? photoFor(gs).then((d) => (d?.drawing ? ({ uri: d.uri, w: d.w, h: d.h, local: d.local, file: '', guideKey: gs.find((g) => g.docType === 'rescue_sheet')?.key ?? gs[0].key } as Picture) : null)).catch(() => null) : Promise.resolve(null);
+    const p = side.then((d) => d ?? (guides?.length ? pictureFor(guides) : vehicleId ? pictureForVehicle(vehicleId) : null));
     p.then(async (x) => (x ?? (vehicleId && guides?.length ? await pictureForVehicle(vehicleId) : null)))
       .then((x) => { if (alive) setPic(x); }).catch(() => { if (alive) setPic(null); });
     return () => { alive = false; };

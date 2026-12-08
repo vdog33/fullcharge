@@ -70,7 +70,7 @@ export default function ScanVin() {
       {/* aiming frame */}
       <View pointerEvents="none" style={{ position: 'absolute', top: '30%', left: '8%', right: '8%', height: 110, borderWidth: 2, borderColor: C.text, borderRadius: 10 }} />
       <View style={{ position: 'absolute', top: S.md, left: S.md, right: S.md }}>
-        <Text style={{ color: C.text, fontFamily: F.narrowBold, fontSize: 16, textAlign: 'center', backgroundColor: 'rgba(0,0,0,0.6)', padding: 6, borderRadius: 6 }}>
+        <Text style={{ color: C.text, fontFamily: F.narrowBold, fontSize: 17, textAlign: 'center', backgroundColor: 'rgba(0,0,0,0.6)', padding: 6, borderRadius: 6 }}>
           Door jamb sticker: aim at the barcode{'\n'}Dash plate: tap READ FROM PHOTO
         </Text>
       </View>

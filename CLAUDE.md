@@ -79,6 +79,13 @@ This section is the design system. When the owner asks to "update the design gui
 - Store no patient information and no names. Shared scenes and check-ins are deleted within 24 hours.
 - Personal phones never show a unit on shared scenes — only an anonymous per-department count ("Vista 2").
 - Scene check-ins are not dispatch / Tablet Command data; never word them as if they were.
+- Preplans (target hazards, charging sites, BESS) are the chief's own words and marks: never AI-written or AI-edited.
+  Drafts never show on scene; any edit to an approved preplan sends it back to draft until a chief approves it again.
+  Contacts are roles ("Control room 24/7"), not personal names.
+- Departments own their preplans (department admins = chiefs add / approve). Approved preplans go to the department's
+  devices and to every zone the department is in. Crews join their department with its code (Settings → Department);
+  a department joins zones with the zone's invite code (Admin). Own department: photos + PDFs saved ahead; other
+  departments in my zones: photos ahead, PDFs when opened (`wantedMedia` in `src/lib/preplans-core.ts`).
 
 ## Testing
 
@@ -90,6 +97,9 @@ Every change keeps the tests green, and new work comes with tests.
     so it can be tested without a phone.
   - Any change to matching, VIN decoding, ERG guide choice, zones, navigation helpers or other logic adds or updates a test.
   - A bug fix comes with a test that would have caught it.
+- **Accessibility tests** — `scripts/a11y.test.ts` (part of `npm test`): WCAG 2.2 AA colour contrast for the theme and
+  preplan pin colours, no `fontSize` below 15, and no `adjustsFontSizeToFit` text that can shrink below 15
+  (set `minimumFontScale` so size × scale ≥ 15). A new colour pair or text style that fails here gets fixed, not skipped.
 - **Storybook + Chromatic** — visual (pixel) tests.
   - Every shared UI component in `src/components/` has a story in a `*.stories.tsx` file next to it, covering its
     states (each button level, disabled, long text, phone and iPad widths).

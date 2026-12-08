@@ -108,7 +108,10 @@ export function SectionPanel({ guides, sec, height, empty }: { guides: Guide[]; 
   return (
     <View style={{ gap: 6 }}>
       <Text style={st.label}>{`Rescue sheet · ${SECTION_ISO[sec]} · p. ${s.pages.join(', ')}`}</Text>
-      <SheetZoom guides={[view]} height={height} />
+      <SheetZoom guides={[view]} height={height} label={`${g.make} ${g.model} rescue sheet, ${SECTION_ISO[sec]}`} />
+      {/* The page is a picture; the maker's original PDF has real text that VoiceOver and Zoom can read (needs signal). */}
+      <Btn size="sm" tone="outline" icon="book" label="Open the original PDF" sub="Readable text · VoiceOver"
+        onPress={() => router.push(`/erg-pdf?kind=guide&id=${g.key}&original=1`)} />
     </View>
   );
 }

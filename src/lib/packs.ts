@@ -184,14 +184,14 @@ export async function pictureFor(guides: Guide[]): Promise<Picture | null> {
   return { ...src, uri: uri ?? storageUrl(src.file), local: !!uri, guideKey: g.key };
 }
 /** Real photo of the model, approved on the PC (never a web search). From the phone when downloaded, else streamed. */
-export type CarPhotoSrc = { uri: string; local: boolean; credit: string; w: number; h: number };
+export type CarPhotoSrc = { uri: string; local: boolean; credit: string; w: number; h: number; drawing?: boolean };
 export async function photoFor(guides: Guide[]): Promise<CarPhotoSrc | null> {
   await loadPacks();
   const p = guides.find((g) => g.photo)?.photo ?? guides.map((g) => getGuide(g.key)?.photo).find(Boolean);
   if (!p) return null;
   const uri = hasAny(p.file) ? await materialize('nhtsa-rescue', p.file) : null;
   if (!uri && USE_MOCKS) return null;
-  return { uri: uri ?? storageUrl(p.file), local: !!uri, credit: p.credit, w: p.w, h: p.h };
+  return { uri: uri ?? storageUrl(p.file), local: !!uri, credit: p.credit, w: p.w, h: p.h, drawing: p.kind === 'drawing' };
 }
 export const pictureForVehicle = (vehicleId: string) =>
   pictureFor(guideIndex().filter((x) => x.vehicleId === vehicleId).sort((a, b) => (b.yearTo ?? 9999) - (a.yearTo ?? 9999)));

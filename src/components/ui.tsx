@@ -291,7 +291,7 @@ export function TabBar<T extends string>({ tabs, value, onChange, label = 'Secti
                 <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={t.label}
                   style={({ pressed }) => [st.segBtn, { flexDirection: 'column', minHeight: 64, gap: 2 }, on ? { backgroundColor: '#FFF' } : pressed && { backgroundColor: C.surface2 }]}>
                   <Icon name={t.icon} size={22} color={on ? C.hazmatText : C.text} />
-                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[st.segText, { fontSize: 14 }, on && { color: C.hazmatText }]}>{t.label}</Text>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[st.segText, { fontSize: 17 }, on && { color: C.hazmatText }]}>{t.label}</Text>
                 </Pressable>
               );
             })}
@@ -360,12 +360,12 @@ export function Input({ label, icon, value, onChangeText, onClear, ...rest }: Te
   const [focus, setFocus] = useState(false);
   return (
     <View style={{ gap: 6 }}>
-      <Text style={[st.body, { fontSize: 16, fontWeight: '700' }]}>{label}</Text>
+      <Text style={[st.body, { fontSize: 17, fontWeight: '700' }]}>{label}</Text>
       <View style={[st.inp, focus && { borderColor: C.focus }]}>
         {icon && <Icon name={icon} size={22} color={C.muted} />}
         <TextInput {...rest} value={value} onChangeText={onChangeText} accessibilityLabel={label}
           placeholderTextColor="#A0A0A0" onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
-          style={{ flex: 1, minWidth: 0, color: C.text, fontSize: 19, height: 54 }} />
+          style={{ flex: 1, minWidth: 0, color: C.text, fontSize: 19, ...(rest.multiline ? { minHeight: 150, paddingTop: 12, paddingBottom: 12, textAlignVertical: 'top' as const } : { height: 54 }) }} />
         {!!value && (onClear || onChangeText) && (
           <Pressable onPress={() => (onClear ? onClear() : onChangeText?.(''))} accessibilityRole="button" accessibilityLabel={`Clear ${label}`} style={st.clear}>
             <Icon name="x" size={18} />
@@ -434,9 +434,9 @@ export function Toast({ text, action, onAction, onHide, ms = 6000 }: { text: str
   useEffect(() => { const t = setTimeout(onHide, ms); return () => clearTimeout(t); }, []);
   return (
     <View style={st.toast} accessibilityRole="alert" accessibilityLiveRegion="polite">
-      <Text style={{ flex: 1, color: C.hazmatText, fontWeight: '700', fontSize: 16 }}>{text}</Text>
+      <Text style={{ flex: 1, color: C.hazmatText, fontWeight: '700', fontSize: 17 }}>{text}</Text>
       <Pressable onPress={onAction} accessibilityRole="button" style={st.toastBtn}>
-        <Text style={{ color: C.hazmatText, fontFamily: F.display, fontSize: 16 }}>{action}</Text>
+        <Text style={{ color: C.hazmatText, fontFamily: F.display, fontSize: 17 }}>{action}</Text>
       </Pressable>
     </View>
   );
@@ -484,17 +484,17 @@ export const st = StyleSheet.create({
   stepNumText: { color: C.text, fontFamily: F.display, fontSize: 17 },
   disclose: { borderWidth: 2, borderColor: C.line, borderRadius: R.card, backgroundColor: C.surface, overflow: 'hidden' },
   discloseHead: { flexDirection: 'row', alignItems: 'center', gap: S.md, minHeight: 64, paddingHorizontal: 14, paddingVertical: 10 },
-  discloseTitle: { color: C.text, fontFamily: F.display, fontSize: 20, lineHeight: 24 },
+  discloseTitle: { color: C.text, fontFamily: F.display, fontSize: 19, lineHeight: 24 },
   btn: { borderRadius: R.card, borderWidth: 2, paddingHorizontal: S.md, paddingVertical: S.sm, alignItems: 'center', justifyContent: 'center' },
   btnText: { fontFamily: F.display, textAlign: 'center', lineHeight: 24, flexShrink: 1 },
   big: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: TARGET.xl, paddingHorizontal: 16, paddingVertical: 12, borderRadius: R.card, borderWidth: 2, borderColor: C.line, backgroundColor: C.surface },
   bigTitle: { color: C.text, fontFamily: F.display, fontSize: T.action, lineHeight: 26 },
-  bigSub: { color: C.muted, fontSize: 16, marginTop: 3 },
+  bigSub: { color: C.muted, fontSize: 17, marginTop: 3 },
   more: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: TARGET.btn, paddingHorizontal: 14, paddingVertical: 6, borderWidth: 2, borderColor: C.line, borderRadius: R.card },
   moreTitle: { color: C.text, fontWeight: '700', fontSize: 18 },
   seg: { flexDirection: 'row', gap: 4, backgroundColor: C.surface, borderWidth: 2, borderColor: C.line, borderRadius: R.card, padding: 4 },
   segBtn: { flex: 1, minHeight: TARGET.min, borderRadius: R.inner, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingHorizontal: 2 },
-  segText: { color: C.text, fontFamily: F.display, fontSize: 16 },
+  segText: { color: C.text, fontFamily: F.display, fontSize: 17 },
   chip: { minHeight: TARGET.min, paddingHorizontal: 16, borderRadius: R.chip, borderWidth: 2, borderColor: C.line, flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipText: { color: C.text, fontWeight: '700', fontSize: 17 },
   track: { width: 78, height: 40, borderRadius: 20, borderWidth: 2, borderColor: C.line, backgroundColor: C.surface2, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 },
@@ -512,5 +512,5 @@ export const st = StyleSheet.create({
   toast: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF', borderRadius: 12, paddingVertical: 6, paddingLeft: 14, paddingRight: 6 },
   toastBtn: { minHeight: 48, paddingHorizontal: 16, borderRadius: 10, borderWidth: 2, borderColor: C.hazmatText, justifyContent: 'center' },
   back: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingLeft: 6, paddingRight: 12, borderRadius: 12, borderWidth: 1.5, borderColor: C.line },
-  mock: { color: C.muted, borderColor: C.line, borderWidth: 1, textAlign: 'center', fontSize: 13, padding: 4, letterSpacing: 1 },
+  mock: { color: C.muted, borderColor: C.line, borderWidth: 1, textAlign: 'center', fontSize: 15, padding: 4, letterSpacing: 1 },
 });

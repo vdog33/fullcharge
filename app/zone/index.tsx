@@ -50,7 +50,7 @@ export default function ZoneHome() {
       {inc.map((i) => (
         <CardBtn key={i.id} onPress={() => r.push(`/command?incident=${i.id}`)}>
           <Text style={[st.label, { color: C.redText }]}>{gName(i.group_id)} · {ago(i.created_at)}</Text>
-          <Text style={[st.body, { fontWeight: '700', fontSize: 20 }]}>{i.vehicle || 'Vehicle not set'}</Text>
+          <Text style={[st.body, { fontWeight: '700', fontSize: 19 }]}>{i.vehicle || 'Vehicle not set'}</Text>
           <Text style={st.body}>{[i.unit, i.place].filter(Boolean).join(' · ')}</Text>
           <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap' }}>
             {i.wind_from_deg != null && <Pill label={`Wind from ${toCompass(i.wind_from_deg)}`} />}

@@ -15,7 +15,7 @@ export function WeatherChip({ w, using, compact }: { w: Weather; using: boolean;
       <Text style={{ color: C.text, fontWeight: '700', fontSize: compact ? 15 : 16 }}>
         {weatherLine(w)}{w.windFromDeg != null ? ` · from ${toCompass(w.windFromDeg)}` : ''}
       </Text>
-      {!compact && <Text style={{ color: C.muted, fontSize: 14 }}>{w.source}, {mins < 1 ? 'now' : `${mins} min ago`}{using ? ' · used for the map' : ''}</Text>}
+      {!compact && <Text style={{ color: C.muted, fontSize: 15 }}>{w.source}, {mins < 1 ? 'now' : `${mins} min ago`}{using ? ' · used for the map' : ''}</Text>}
     </View>
   );
 }

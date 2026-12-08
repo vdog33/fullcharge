@@ -25,7 +25,7 @@ export const C = {
   gold: '#F59E0B',     // quarantine (dashed)
   warm: '#F5C518',
   cold: '#4FC3F7',
-  plume: '#9B1C1C',
+  plume: '#C62828',  // 3.5:1 on the map background; edge drawn in C.hot (2px) so the zone reads even through the fill
   you: '#34D399',
 } as const;
 
@@ -40,7 +40,8 @@ export const F = {
 
 /** Type scale. Body 18, floor 15, buttons 17–24. Sizes scale with the phone's text setting. */
 export const T = {
-  display: 32, title: 30, action: 23, section: 22, btn: 19, btnSm: 17, btnXl: 24,
+  display: 32, title: 30, action: 22, section: 22, btn: 19, btnSm: 17, btnXl: 24,
+  hero: 40, banner: 28, // one-off headline sizes (home title, hazmat guide number, power banner) — nothing else in between
   body: 18, bodySm: 17, meta: 15, label: 15,
 };
 

@@ -44,7 +44,7 @@ export default function BessCamera() {
       )}
       {busy && (
         <View style={{ alignItems: 'center', gap: S.md }}>
-          {uri && <Image source={{ uri }} style={{ width: '100%', height: 220, borderRadius: 10 }} />}
+          {uri && <Image source={{ uri }} style={{ width: "100%", height: 220, borderRadius: 10 }} accessible accessibilityLabel="Your photo of the battery label" />}
           <ActivityIndicator color={C.text} size="large" />
           <Muted>Reading the unit…</Muted>
         </View>
@@ -52,7 +52,7 @@ export default function BessCamera() {
       {!!err && <Card style={{ marginTop: S.md }}><Text style={st.body}>{err}</Text><Btn tone="outline" label="Browse by brand" onPress={() => r.back()} /></Card>}
       {res && (
         <View style={{ gap: S.md }}>
-          {uri && <Image source={{ uri }} style={{ width: '100%', height: 200, borderRadius: 10 }} />}
+          {uri && <Image source={{ uri }} style={{ width: "100%", height: 200, borderRadius: 10 }} accessible accessibilityLabel="Your photo" />}
           {res.guesses.map((g, i) => (
             <Card key={i}>
               <Text style={st.label}>Read from the photo</Text>

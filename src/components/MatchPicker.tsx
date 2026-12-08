@@ -109,8 +109,10 @@ function CarPhoto({ c, h }: { c: Candidate; h: number }) {
   }
   return (
     <View>
-      <Image source={{ uri: p.uri }} onError={() => setBad(true)} style={{ width: '100%', height: h, backgroundColor: C.surface2 }} resizeMode="cover"
-        accessibilityLabel={`Example photo of a ${c.guess.make} ${c.guess.model}`} />
+      {/* Side-view drawing from the maker's rescue sheet: whole car, centred on white. A real photo fills the box. */}
+      <Image source={{ uri: p.uri }} onError={() => setBad(true)} resizeMode={p.drawing ? 'contain' : 'cover'}
+        style={{ width: '100%', height: h, backgroundColor: p.drawing ? '#fff' : C.surface2 }}
+        accessibilityLabel={p.drawing ? `Side view drawing of a ${c.guess.make} ${c.guess.model}, from the manufacturer's rescue sheet` : `Example photo of a ${c.guess.make} ${c.guess.model}`} />
       <Text style={cs.credit} numberOfLines={1}>{p.credit}</Text>
     </View>
   );
@@ -131,8 +133,8 @@ function OnFile({ c }: { c: Candidate }) {
 const cs = StyleSheet.create({
   card: { borderWidth: 2, borderColor: C.line, borderRadius: 16, backgroundColor: C.surface, overflow: 'hidden' },
   cardBody: { flexDirection: 'row', alignItems: 'center', gap: S.md, padding: 14 },
-  name: { color: C.text, fontFamily: F.display, fontSize: 23, lineHeight: 27 },
+  name: { color: C.text, fontFamily: F.display, fontSize: 22, lineHeight: 27 },
   nameBig: { color: C.text, fontFamily: F.black, fontSize: 30, lineHeight: 33 },
   pct: { fontFamily: F.black, fontSize: 32, lineHeight: 34 },
-  credit: { position: 'absolute', right: 6, bottom: 4, color: '#FFF', fontSize: 12, backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 5, borderRadius: 4 },
+  credit: { position: 'absolute', right: 6, bottom: 4, color: '#FFF', fontSize: 15, backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 5, borderRadius: 4 },
 });

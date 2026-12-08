@@ -55,7 +55,8 @@ export const CHEM_LABEL: Record<Battery['chem'], string> = { 'lithium-ion': 'Lit
 export type Contact = { name: string; phone: string; note?: string; page?: number };
 
 /** A real photo of the vehicle, picked and approved by a person on the PC. Never a live web lookup. */
-export type VehiclePhoto = { file: string; w: number; h: number; bytes: number; credit: string; license?: string };
+/** kind 'drawing' = the side view cut from the maker's rescue sheet (show whole, on white); otherwise a real photo. */
+export type VehiclePhoto = { file: string; w: number; h: number; bytes: number; credit: string; license?: string; kind?: 'drawing' };
 
 /** One photo per make + model + year range ("generation"). Shared by the PC tools and the publish step. */
 export const photoKey = (g: { make: string; model: string; years?: string }) => `${normMake(g.make)}|${norm(g.model)}|${g.years ?? ''}`;

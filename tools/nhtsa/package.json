@@ -13,6 +13,8 @@
     "photos:find": "node --experimental-strip-types photos-find.mjs",
     "photos:build": "node --experimental-strip-types photos-build.mjs",
     "logos:find": "node --experimental-strip-types logos.mjs find",
+    "sideview:find": "node --experimental-strip-types sideview.mjs find",
+    "sideview:build": "node --experimental-strip-types sideview.mjs build",
     "logos:build": "node --experimental-strip-types logos.mjs build",
     "pictures": "npm run logos:find && npm run guide:scan && npm run photos:find",
     "guide:scan": "node --experimental-strip-types guide-scan.mjs",

@@ -14,6 +14,12 @@ import { SheetZoom } from '../src/components/SheetZoom';
 import { getWeather, Weather } from '../src/lib/weather';
 import { Checkin, checkIn, CheckStatus, deviceId, listCheckins, watchCheckins } from '../src/lib/checkins';
 import { ShareToZoneBtn } from '../src/components/ShareToZoneBtn';
+import { PreplanMarks } from '../src/components/PreplanMarks';
+import { PreplanPanel } from '../src/components/PreplanPanel';
+import { SpotPhoto } from '../src/components/SpotPhoto';
+import { ensureAllFor } from '../src/lib/preplan-media';
+import { cachedPreplans, getPreplan, refreshPreplans } from '../src/lib/preplans';
+import { nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
 import { useFacing } from '../src/lib/facing';
 import { GUIDE_147_SECTIONS } from '../src/data/content';
 import { ZONES } from '../src/data/catalog';
@@ -23,13 +29,14 @@ import { getGuide, guideIndex, loadPacks } from '../src/lib/packs';
 import { Guide } from '../src/lib/match-core';
 import { lastFix, quickFix } from '../src/lib/here';
 import { getScene } from '../src/lib/scene';
-import { COMPASS, Compass, compassDeg, LatLng, toCompass } from '../src/lib/geo';
+import { COMPASS, Compass, compassDeg, distanceM, LatLng, toCompass } from '../src/lib/geo';
 import { useAuth } from '../src/lib/auth';
 import { supabase } from '../src/lib/supabase';
 import { ago, endIncident, getMyUnit, isMine, setMyUnit, Incident, liveIncidents, myGroups, OPEN_ZONE, OPEN_ZONE_ID, updateIncident, watchIncidents } from '../src/lib/zone-share';
 import { C, F, R, S } from '../src/theme';
 
-type Focus = { label: string; guides: Guide[]; at: LatLng | null; windFrom: number | null; ref?: string; incident?: Incident };
+type Pane = 'Preplan' | 'Cut sheet' | 'ERG 147' | 'Map';
+type Focus = { label: string; guides: Guide[]; at: LatLng | null; windFrom: number | null; ref?: string; incident?: Incident; preplan?: Preplan };
 
 function guidesForRef(ref: string | null | undefined): Guide[] {
   if (!ref) return [];
@@ -48,13 +55,13 @@ const openCount = new Map<string, number>();
 
 export default function Command() {
   const r = useRouter();
-  const { incident: incidentId } = useLocalSearchParams<{ incident?: string }>();
+  const { incident: incidentId, preplan: preplanId } = useLocalSearchParams<{ incident?: string; preplan?: string }>();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { user } = useAuth();
   // Side-by-side only when there's real height too (an iPhone Pro Max sideways is wide but short → stacked layout).
   const wide = width >= 700 && width > height && height >= 500;
-  const [pane, setPane] = useState<'Cut sheet' | 'ERG 147' | 'Map'>(wide ? 'Cut sheet' : 'Map');
+  const [pane, setPane] = useState<Pane>(preplanId ? 'Preplan' : wide ? 'Cut sheet' : 'Map');
   const [paneH, setPaneH] = useState(0);
   const [rightH, setRightH] = useState(0);
   const [wx, setWx] = useState<Weather | null>(null);
@@ -148,9 +155,28 @@ export default function Command() {
       .then(({ data, error }: { data: Incident | null; error: { message: string } | null }) => { if (error) setErr(error.message); else if (data) setFocus(fromIncident(data)); });
   }, [incidentId]);
 
+  // Opened from a preplan (Preplans → Open in command): the site is the scene, the preplan takes the cut sheet's place.
+  useEffect(() => {
+    if (!preplanId || incidentId) return;
+    getPreplan(preplanId).then((p) => { if (p) setFocus((f) => (f.incident ? f : { ...f, label: p.name, at: { lat: p.lat, lng: p.lng }, guides: [], ref: preplanRef(p.id), preplan: p })); });
+  }, [preplanId]);
+
+  // Preplans near the scene: drawn on the map, and offered when the fire is at (or next to) a preplanned site.
+  const [preplans, setPreplans] = useState<Preplan[]>([]);
+  useEffect(() => { cachedPreplans().then(setPreplans); refreshPreplans().then((x) => setPreplans(x.list)).catch(() => {}); }, []);
+  // A shared scene that points at a preplan: everyone in the zone opens the same preplan.
+  const refPreplan = preplanIdFromRef(focus.ref);
+  const [photo, setPhoto] = useState<Spot | null>(null);
+  // The preplan on my scene: pull all its photos and PDFs now, while there's still signal.
+  useEffect(() => { if (focus.preplan) ensureAllFor(focus.preplan).catch(() => {}); }, [focus.preplan?.id, focus.preplan?.updated_at]);
+  useEffect(() => {
+    if (!refPreplan || focus.preplan?.id === refPreplan) return;
+    getPreplan(refPreplan).then((p) => { if (p) { setFocus((f) => ({ ...f, preplan: p })); setPane((x) => (x === 'Map' ? x : 'Preplan')); } });
+  }, [refPreplan]);
+
   // Otherwise start on your own scene: your spot + the last vehicle you opened + the wind set on Isolation zones.
   useFocusEffect(useCallback(() => {
-    if (incidentId) return;
+    if (incidentId || preplanId) return;
     loadPacks().then(getRecents).then((l) => {
       const x = l.find((y) => y.kind !== 'bess');
       const sc = getScene();
@@ -168,7 +194,7 @@ export default function Command() {
   useEffect(() => (user || OPEN_ZONE ? watchIncidents((i) => setFocus((f) => {
     if (f.incident?.id !== i.id) return f;
     const n = fromIncident(i);
-    return { ...n, guides: n.guides.length ? n.guides : f.guides };
+    return { ...n, guides: n.guides.length ? n.guides : f.guides, preplan: preplanIdFromRef(n.ref) === f.preplan?.id ? f.preplan : undefined };
   })) : undefined), [user?.id]);
 
   // Weather at the fire: shown on the tiles, and fills the wind by standard when nobody has set it.
@@ -233,11 +259,11 @@ export default function Command() {
           </View>
         ))}
         {!showWho && responding.length > (wide ? 6 : 3) && <Text style={{ color: C.muted }}>+{responding.length - (wide ? 6 : 3)}</Text>}
-        <Text style={{ color: C.muted, fontSize: 13 }}>(not dispatch)</Text>
+        <Text style={{ color: C.muted, fontSize: 15 }}>(not dispatch)</Text>
       </Pressable>
       <Pressable onPress={() => choose(mine.status === 'responding' ? 'watching' : 'responding')} accessibilityRole="button"
         style={{ paddingHorizontal: 10, minHeight: 36, justifyContent: 'center', borderRadius: 6, borderWidth: 1, borderColor: C.line }}>
-        <Text style={{ color: C.text, fontSize: 14, fontWeight: '700' }}>You: {mine.status === 'responding' ? 'Coming' : 'Just looking'} · change</Text>
+        <Text style={{ color: C.text, fontSize: 15, fontWeight: '700' }}>You: {mine.status === 'responding' ? 'Coming' : 'Just looking'} · change</Text>
       </Pressable>
     </>
   ) : null;
@@ -246,14 +272,14 @@ export default function Command() {
       <Pressable onPress={goBack} accessibilityRole="button" accessibilityLabel="Back" hitSlop={10}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 10, borderRadius: 22, backgroundColor: pressed ? C.surface2 : C.surface })}>
         <Icon name="back" size={20} />
-        {wide && <Text style={{ color: C.text, fontWeight: '700', fontSize: 16 }}>Back</Text>}
+        {wide && <Text style={{ color: C.text, fontWeight: '700', fontSize: 17 }}>Back</Text>}
       </Pressable>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8, backgroundColor: live ? '#2A0B08' : C.surface }}>
         <Icon name={live ? 'users' : 'pin'} size={16} color={live ? C.redText : C.muted} />
-        <Text style={{ color: live ? C.redText : C.muted, fontFamily: F.display, fontSize: 14 }}>{!live ? (wide ? 'MY SCENE — NOT SHARED' : 'NOT SHARED') : live.status === 'active' ? (wide ? 'SHARED — LIVE' : 'LIVE') : 'ENDED'}</Text>
+        <Text style={{ color: live ? C.redText : C.muted, fontFamily: F.display, fontSize: 15 }}>{!live ? (wide ? 'MY SCENE — NOT SHARED' : 'NOT SHARED') : live.status === 'active' ? (wide ? 'SHARED — LIVE' : 'LIVE') : 'ENDED'}</Text>
       </View>
-      <Text style={{ color: C.text, fontWeight: '700', fontSize: 16, flexShrink: 1 }} numberOfLines={1}>{focus.label}</Text>
-      {live && wide && <Text style={{ color: C.muted, fontSize: 14 }}>shared {ago(live.created_at)}{live && !canEdit ? ` · ${live.status === 'active' ? 'view only' : 'ended'}` : ''}</Text>}
+      <Text style={{ color: C.text, fontWeight: '700', fontSize: 17, flexShrink: 1 }} numberOfLines={1}>{focus.label}</Text>
+      {live && wide && <Text style={{ color: C.muted, fontSize: 15 }}>shared {ago(live.created_at)}{live && !canEdit ? ` · ${live.status === 'active' ? 'view only' : 'ended'}` : ''}</Text>}
       {wide && whoChips}
       {live && canEdit && (
         <Pressable onPress={() => (sureEnd ? doEnd() : (setSureEnd(true), setTimeout(() => setSureEnd(false), 4000)))} accessibilityRole="button"
@@ -295,7 +321,7 @@ export default function Command() {
           </View>
         )}
       </View>
-      {!!markMsg && <Text style={{ color: C.hazmat, fontWeight: '700', fontSize: 16 }}>{markMsg}</Text>}
+      {!!markMsg && <Text style={{ color: C.hazmat, fontWeight: '700', fontSize: 17 }}>{markMsg}</Text>}
       <Chips label="Wind from" square options={COMPASS.map((c) => ({ key: c, label: c }))} value={windDeg != null ? toCompass(windDeg) : undefined}
         onChange={(c) => { setWind(compassDeg(c as Compass), 'manual'); setWindOpen(false); }} />
     </View>
@@ -339,30 +365,62 @@ export default function Command() {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, paddingHorizontal: S.md, paddingBottom: 6 }}>{whoChips}</View>
   ) : null;
 
+  // Preplans: marks within 2 km of the scene on the map; a banner when the scene is at a preplanned site.
+  const near = focus.at ? nearbyPreplans<Preplan>(preplans, focus.at, 300) : [];
+  const offer = !focus.preplan ? near[0] : undefined;
+  const onMap = focus.at ? preplans.filter((p) => p.status === 'approved' && distanceM(focus.at!, p) < 2000) : [];
+  if (focus.preplan && !onMap.some((p) => p.id === focus.preplan!.id)) onMap.push(focus.preplan);
+  function showPreplan(p: Preplan) {
+    setFocus((f) => ({ ...f, preplan: p, ref: f.ref ?? preplanRef(p.id), label: f.guides.length ? f.label : p.name }));
+    setPane((x) => (x === 'Map' && !wide ? x : 'Preplan'));
+    // Shared scene with no vehicle yet: put the preplan on it so the whole zone opens the same one.
+    if (live && canEdit && !live.vehicle_ref) updateIncident(live.id, { vehicle_ref: preplanRef(p.id), vehicle: p.name }).catch((e) => setErr(e.message));
+  }
+  const preplanBar = offer ? (
+    <View style={{ marginHorizontal: S.md, marginBottom: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, borderWidth: 2, borderColor: C.hazmat, borderRadius: R.card, padding: 8, backgroundColor: C.warnBg }}>
+      <Icon name="doc" size={20} color={C.hazmat} />
+      <Text style={{ color: C.text, fontFamily: F.display, fontSize: 17, flexShrink: 1 }} numberOfLines={1}>
+        PREPLAN HERE · {offer.name}{offer.distM > 30 ? ` · ${Math.round(offer.distM * 3.28084)} ft` : ''}
+      </Text>
+      <View style={{ marginLeft: 'auto' }}><Btn tone="hazmat" size="sm" icon="doc" label="Show preplan" onPress={() => showPreplan(offer)} /></View>
+    </View>
+  ) : null;
+  const rightOpts: Pane[] = [...(focus.preplan ? ['Preplan' as const] : []), ...(focus.guides.length || !focus.preplan ? ['Cut sheet' as const] : []), 'ERG 147'];
+  const shown: Pane = pane === 'Map' ? (wide ? rightOpts[0] : 'Map') : rightOpts.includes(pane) ? pane : rightOpts[0];
+  const preplanPane = focus.preplan ? (
+    <View style={{ gap: S.block }}>
+      {!live && <ShareToZoneBtn vehicleRef={preplanRef(focus.preplan.id)} title={focus.preplan.name} />}
+      <PreplanPanel p={focus.preplan} onSpot={(lat, lng) => { if (!wide) setPane('Map'); setTimeout(() => mapRef.current?.goTo({ lat, lng }, 40), wide ? 0 : 350); }} />
+    </View>
+  ) : null;
+
   const mapH = wide ? Math.max(300, paneH || height - insets.top - insets.bottom - 180) : Math.max(240, bodyH || height * 0.5);
   const map = focus.at ? (
     <View style={{ height: mapH }}>
       <ZoneMap ref={mapRef} key={live?.id ?? 'mine'} fire={focus.at} you={lastFix()} mapType="satellite" height={mapH}
         plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? ZONES.plume_day_spread_deg : 0}
-        plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing} />
+        plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing}>
+        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => setPhoto(sp)} />
+      </ZoneMap>
+      <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
       {/* Map buttons: move the fire (tap where it is) and jump back to the scene. */}
       <View style={{ position: 'absolute', left: 8, bottom: 8, flexDirection: 'row', gap: 8 }} pointerEvents="box-none">
         {(!live || canEdit) && (
           <Pressable onPress={() => setPlacing((x) => !x)} accessibilityRole="button" accessibilityState={{ selected: placing }}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 12, borderRadius: 8, backgroundColor: placing ? '#FFF' : 'rgba(0,0,0,0.8)', borderWidth: 2, borderColor: placing ? '#FFF' : C.hazmat }}>
             <Icon name={placing ? 'check' : 'fire'} size={18} color={placing ? C.hazmatText : C.hazmat} />
-            <Text style={{ color: placing ? C.hazmatText : C.text, fontWeight: '700', fontSize: 16 }}>{placing ? 'Done' : 'Move fire'}</Text>
+            <Text style={{ color: placing ? C.hazmatText : C.text, fontWeight: '700', fontSize: 17 }}>{placing ? 'Done' : 'Move fire'}</Text>
           </Pressable>
         )}
         <Pressable onPress={() => mapRef.current?.frame(ZONES.warm_m)} accessibilityRole="button" accessibilityLabel="Back to the scene"
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 12, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.8)', borderWidth: 2, borderColor: C.line }}>
           <Icon name="target" size={18} />
-          <Text style={{ color: C.text, fontWeight: '700', fontSize: 16 }}>Back to scene</Text>
+          <Text style={{ color: C.text, fontWeight: '700', fontSize: 17 }}>Back to scene</Text>
         </Pressable>
       </View>
       {placing && (
         <View pointerEvents="none" style={{ position: 'absolute', top: 8, left: 8, right: 8, alignItems: 'center' }}>
-          <Text style={{ color: C.hazmatText, backgroundColor: C.hazmat, fontWeight: '700', fontSize: 16, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' }}>
+          <Text style={{ color: C.hazmatText, backgroundColor: C.hazmat, fontWeight: '700', fontSize: 17, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' }}>
             Tap the map where the fire is{live ? ' — everyone sees it' : ''}
           </Text>
         </View>
@@ -410,6 +468,7 @@ export default function Command() {
       {status}
       {ask}
       {tiles}
+      {preplanBar}
       {!!err && <Text style={{ color: C.redText, paddingHorizontal: S.md }}>{err}</Text>}
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', paddingLeft: Math.max(S.md, insets.left), paddingRight: Math.max(S.md, insets.right), paddingBottom: Math.max(8, insets.bottom) }}
         onLayout={(e) => { rowW.current = e.nativeEvent.layout.width; }}>
@@ -417,11 +476,11 @@ export default function Command() {
         <Divider onDrag={dragSplit} onReset={recenter} active={dragging} />
         <View style={{ flex: 1 - split, minWidth: 0, gap: S.sm }}>
           <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <View style={{ flex: 1 }}><Seg label="Right side" options={['Cut sheet', 'ERG 147'] as const} value={pane === 'Map' ? 'Cut sheet' : pane} onChange={setPane} /></View>
-            {pane !== 'ERG 147' && fullBtn}
+            <View style={{ flex: 1 }}><Seg label="Right side" options={rightOpts} value={shown} onChange={setPane} /></View>
+            {shown === 'Cut sheet' && fullBtn}
           </View>
           <View style={{ flex: 1 }} onLayout={(e) => setRightH(Math.round(e.nativeEvent.layout.height))}>
-            <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{pane === 'ERG 147' ? erg : sheet}</ScrollView>
+            <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{shown === 'ERG 147' ? erg : shown === 'Preplan' ? preplanPane : sheet}</ScrollView>
           </View>
         </View>
       </View>
@@ -435,14 +494,15 @@ export default function Command() {
       {whoRow}
       {ask}
       {tiles}
+      {preplanBar}
       {!!err && <Text style={{ color: C.redText, paddingHorizontal: S.md }}>{err}</Text>}
       <View style={{ paddingHorizontal: S.md, paddingBottom: 6, flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-        <View style={{ flex: 1 }}><Seg label="Show" options={['Map', 'Cut sheet', 'ERG 147'] as const} value={pane} onChange={setPane} /></View>
-        {pane === 'Cut sheet' && fullBtn}
+        <View style={{ flex: 1 }}><Seg label="Show" options={['Map', ...rightOpts] as Pane[]} value={shown} onChange={setPane} /></View>
+        {shown === 'Cut sheet' && fullBtn}
       </View>
       <View style={{ flex: 1, paddingHorizontal: S.md, paddingBottom: Math.max(8, insets.bottom) }} onLayout={(e) => setBodyH(Math.round(e.nativeEvent.layout.height) - Math.max(8, insets.bottom))}>
-        {pane === 'Map' ? map : (
-          <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{pane === 'ERG 147' ? erg : sheet}</ScrollView>
+        {shown === 'Map' ? map : (
+          <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{shown === 'ERG 147' ? erg : shown === 'Preplan' ? preplanPane : sheet}</ScrollView>
         )}
       </View>
     </View>
@@ -457,9 +517,9 @@ function Tile({ label, value, unit, on, mono, onPress, compact }: { label: strin
       style={({ pressed }) => ({ flexGrow: 1, flexBasis: compact ? 60 : 100, minWidth: 0, minHeight: compact ? 52 : 48, flexDirection: compact ? 'column' : 'row', alignItems: compact ? 'flex-start' : 'center', justifyContent: 'center',
         gap: compact ? 0 : 8, paddingHorizontal: compact ? 8 : 10, borderRadius: 8, borderWidth: 1.5,
         borderColor: on ? '#FFF' : onPress ? C.hazmat : C.border, backgroundColor: on ? '#FFF' : pressed ? C.surface2 : C.warnBg })}>
-      <Text style={{ color: on ? C.hazmatText : C.hazmat, fontFamily: F.display, fontSize: compact ? 11 : 12, letterSpacing: 0.6 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{label.toUpperCase()}</Text>
-      <Text style={{ color: fg, fontFamily: F.black, fontSize: compact ? 18 : 20, fontVariant: mono ? ['tabular-nums'] : undefined }} numberOfLines={1} adjustsFontSizeToFit>
-        {value}{unit && value !== '—' ? <Text style={{ fontSize: 13, fontFamily: F.display }}> {unit}</Text> : null}
+      <Text style={{ color: on ? C.hazmatText : C.hazmat, fontFamily: F.display, fontSize: 15, letterSpacing: 0.4 }} numberOfLines={2}>{label.toUpperCase()}</Text>
+      <Text style={{ color: fg, fontFamily: F.black, fontSize: compact ? 18 : 20, fontVariant: mono ? ['tabular-nums'] : undefined }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+        {value}{unit && value !== '—' ? <Text style={{ fontSize: 15, fontFamily: F.display }}> {unit}</Text> : null}
       </Text>
     </Pressable>
   );

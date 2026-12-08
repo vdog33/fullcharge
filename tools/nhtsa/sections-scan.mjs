@@ -174,16 +174,56 @@ or none (cover, contents, legal, glossary, anything else). Use the page labels.`
 }
 
 /** WebP per page, 300 dpi (iPad) + 200 dpi (iPhone) — same as the rescue sheets. */
-async function render(pdf, id, sec, pages, tmp) {
+/** Rescue sheets print each section heading on a coloured bar across the page ("6. In case of fire" on red…).
+ *  Finds those bars on a rendered page: rows where at least half the width is filled (coloured or grey) — text rows are sparse. Returns [top, bottom] as page fractions. */
+export function barsFromRGB(data, w, h, ch = 3) {
+  const bars = []; let start = -1;
+  for (let y = 0; y <= h; y++) {
+    let n = 0;
+    if (y < h) for (let x = 0; x < w; x += 2) {
+      const i = (y * w + x) * ch, r = data[i], g = data[i + 1], b = data[i + 2];
+      if (Math.max(r, g, b) - Math.min(r, g, b) > 90 || r + g + b < 690) n++; // coloured bar, or a grey/dark filled bar
+    }
+    const isBar = y < h && n > w * 0.25; // half the sampled pixels (every 2nd) = half the width
+    if (isBar && start < 0) start = y;
+    if (!isBar && start >= 0) { if (y - start >= h * 0.006 && y - start <= h * 0.06) bars.push([start / h, y / h]); start = -1; }
+  }
+  return bars;
+}
+/** Sections (and the no-tab sections that end them) whose heading is on this page, in reading order. */
+function headingsOn(lines) {
+  const out = [];
+  for (const l of lines) {
+    const t = l.trim();
+    const k = SECTIONS.find((s) => HEAD[s].test(t)) ?? (LEGEND.test(t) ? 'legend' : STOP.test(t) ? 'stop' : null);
+    if (k && out[out.length - 1] !== k) out.push(k);
+  }
+  return out;
+}
+/** Crop band for section `sec` on one sheet page: from its bar down to the next bar (or the page end). null = can't tell. */
+async function cropFor(png, lines, sec) {
+  const order = headingsOn(lines);
+  const idx = order.indexOf(sec);
+  if (idx < 0) return null;
+  const { data, info } = await sharp(png).resize({ width: 600 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bars = barsFromRGB(data, info.width, info.height, info.channels);
+  if (bars.length !== order.length) return null; // headings and bars don't line up: show the whole page, flag it
+  const top = Math.max(0, bars[idx][0] - 0.004), bottom = idx + 1 < bars.length ? bars[idx + 1][0] - 0.002 : 0.985;
+  return bottom - top > 0.05 ? [top, bottom] : null;
+}
+
+async function render(pdf, id, sec, pages, tmp, crops = {}) {
   const sets = { 200: { pages: [], bytes: 0 }, 300: { pages: [], bytes: 0 } };
   for (const n of pages) {
     const png = `${tmp}/hi${n}.png`;
     if (!existsSync(png)) gs(['-sDEVICE=png16m', '-r300', `-dFirstPage=${n}`, `-dLastPage=${n}`, '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4', `-sOutputFile=${png}`, pdf]);
     if (!existsSync(png)) continue;
     const meta = await sharp(png).metadata();
+    const c = crops[n]; // [top, bottom] fraction: the section's own band of the sheet page
+    const ext = c ? { left: 0, top: Math.round(c[0] * meta.height), width: meta.width, height: Math.round((c[1] - c[0]) * meta.height) } : null;
     for (const [dpi, scale] of [[300, 1], [200, 2 / 3]]) {
-      const w = Math.round(meta.width * scale), h = Math.round(meta.height * scale);
-      const buf = await sharp(png).resize(w, h).flatten({ background: '#ffffff' }).webp({ quality: 80, effort: 6 }).toBuffer();
+      const w = Math.round(meta.width * scale), h = Math.round((ext ? ext.height : meta.height) * scale);
+      const buf = await (ext ? sharp(png).extract(ext) : sharp(png)).resize(w, h).flatten({ background: '#ffffff' }).webp({ quality: 80, effort: 6 }).toBuffer();
       const file = `img/${id}/${sec}/${dpi}/p${n}.webp`;
       mkdirSync(`out/img/${id}/${sec}/${dpi}`, { recursive: true });
       writeFileSync(`out/${file}`, buf);
@@ -216,8 +256,18 @@ for (const g of todo) {
     const linesOf = Object.fromEntries(pages.map((p) => [p.page, p.lines ?? p.all.split(/\r?\n/)]));
     const okOn = (s, n) => (SHEETS && s === 'cut') || (linesOf[n] ?? []).some((l) => HEAD[s].test(l.trim()));
     for (const [s, ps] of Object.entries(found)) {
-      const sets = await render(pdf, id, s, ps, tmp);
-      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => okOn(s, n)) };
+      // Rescue sheets: each tab shows just its section (heading bar down to the next bar). Cut stays whole pages.
+      const crops = {}; let cropMiss = false;
+      if (SHEETS && s !== 'cut') {
+        for (const n of ps) {
+          const png = `${tmp}/hi${n}.png`;
+          if (!existsSync(png)) gs(['-sDEVICE=png16m', '-r300', `-dFirstPage=${n}`, `-dLastPage=${n}`, '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4', `-sOutputFile=${png}`, pdf]);
+          const c = existsSync(png) ? await cropFor(png, linesOf[n] ?? [], s) : null;
+          if (c) crops[n] = c; else cropMiss = true;
+        }
+      }
+      const sets = await render(pdf, id, s, ps, tmp, crops);
+      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => okOn(s, n) && !(SHEETS && s !== 'cut' && !crops[n])), ...(cropMiss ? { whole: true } : {}) };
     }
     done[g.key] = { src: g.sha256, label, method, total: pages.length, sections, doc: SHEETS ? 'sheet' : 'guide' };
     console.log(`  ${label}: ${method} · ${SECTIONS.filter((s) => sections[s]).map((s) => `${s} p.${sections[s].pages.join('-')}`).join(' · ') || 'nothing found'}`);
