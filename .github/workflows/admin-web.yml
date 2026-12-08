@@ -25,6 +25,12 @@ jobs:
             const url = e.EXPO_PUBLIC_SUPABASE_URL, key = e.EXPO_PUBLIC_SUPABASE_ANON_KEY || e.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
             if (!url || !key) { console.error("Supabase URL/key missing in eas.json build.production.env"); process.exit(1); }
             require("fs").writeFileSync("admin-web/config.js", "window.FC_CONFIG = " + JSON.stringify({ url, key }) + ";\n");'
+      - name: Stamp file versions (so phones never run a cached old copy after an update)
+        run: |
+          v=${GITHUB_SHA::8}
+          sed -i "s#src=\"app.js\"#src=\"app.js?v=$v\"#; s#href=\"style.css\"#href=\"style.css?v=$v\"#; s#src=\"config.js\"#src=\"config.js?v=$v\"#" admin-web/index.html
+          sed -i "s#from './kinds.js'#from './kinds.js?v=$v'#" admin-web/app.js
+          grep -q "app.js?v=$v" admin-web/index.html && grep -q "kinds.js?v=$v" admin-web/app.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: admin-web }
