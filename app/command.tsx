@@ -246,13 +246,13 @@ export default function Command() {
       <Pressable onPress={goBack} accessibilityRole="button" accessibilityLabel="Back" hitSlop={10}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 10, borderRadius: 22, backgroundColor: pressed ? C.surface2 : C.surface })}>
         <Icon name="back" size={20} />
-        {wide && <Text style={{ color: C.text, fontWeight: '700', fontSize: 16 }}>Back</Text>}
+        {wide && <Text style={{ color: C.text, fontWeight: '700', fontSize: 17 }}>Back</Text>}
       </Pressable>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8, backgroundColor: live ? '#2A0B08' : C.surface }}>
         <Icon name={live ? 'users' : 'pin'} size={16} color={live ? C.redText : C.muted} />
         <Text style={{ color: live ? C.redText : C.muted, fontFamily: F.display, fontSize: 15 }}>{!live ? (wide ? 'MY SCENE — NOT SHARED' : 'NOT SHARED') : live.status === 'active' ? (wide ? 'SHARED — LIVE' : 'LIVE') : 'ENDED'}</Text>
       </View>
-      <Text style={{ color: C.text, fontWeight: '700', fontSize: 16, flexShrink: 1 }} numberOfLines={1}>{focus.label}</Text>
+      <Text style={{ color: C.text, fontWeight: '700', fontSize: 17, flexShrink: 1 }} numberOfLines={1}>{focus.label}</Text>
       {live && wide && <Text style={{ color: C.muted, fontSize: 15 }}>shared {ago(live.created_at)}{live && !canEdit ? ` · ${live.status === 'active' ? 'view only' : 'ended'}` : ''}</Text>}
       {wide && whoChips}
       {live && canEdit && (
@@ -295,7 +295,7 @@ export default function Command() {
           </View>
         )}
       </View>
-      {!!markMsg && <Text style={{ color: C.hazmat, fontWeight: '700', fontSize: 16 }}>{markMsg}</Text>}
+      {!!markMsg && <Text style={{ color: C.hazmat, fontWeight: '700', fontSize: 17 }}>{markMsg}</Text>}
       <Chips label="Wind from" square options={COMPASS.map((c) => ({ key: c, label: c }))} value={windDeg != null ? toCompass(windDeg) : undefined}
         onChange={(c) => { setWind(compassDeg(c as Compass), 'manual'); setWindOpen(false); }} />
     </View>
@@ -351,18 +351,18 @@ export default function Command() {
           <Pressable onPress={() => setPlacing((x) => !x)} accessibilityRole="button" accessibilityState={{ selected: placing }}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 12, borderRadius: 8, backgroundColor: placing ? '#FFF' : 'rgba(0,0,0,0.8)', borderWidth: 2, borderColor: placing ? '#FFF' : C.hazmat }}>
             <Icon name={placing ? 'check' : 'fire'} size={18} color={placing ? C.hazmatText : C.hazmat} />
-            <Text style={{ color: placing ? C.hazmatText : C.text, fontWeight: '700', fontSize: 16 }}>{placing ? 'Done' : 'Move fire'}</Text>
+            <Text style={{ color: placing ? C.hazmatText : C.text, fontWeight: '700', fontSize: 17 }}>{placing ? 'Done' : 'Move fire'}</Text>
           </Pressable>
         )}
         <Pressable onPress={() => mapRef.current?.frame(ZONES.warm_m)} accessibilityRole="button" accessibilityLabel="Back to the scene"
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 12, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.8)', borderWidth: 2, borderColor: C.line }}>
           <Icon name="target" size={18} />
-          <Text style={{ color: C.text, fontWeight: '700', fontSize: 16 }}>Back to scene</Text>
+          <Text style={{ color: C.text, fontWeight: '700', fontSize: 17 }}>Back to scene</Text>
         </Pressable>
       </View>
       {placing && (
         <View pointerEvents="none" style={{ position: 'absolute', top: 8, left: 8, right: 8, alignItems: 'center' }}>
-          <Text style={{ color: C.hazmatText, backgroundColor: C.hazmat, fontWeight: '700', fontSize: 16, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' }}>
+          <Text style={{ color: C.hazmatText, backgroundColor: C.hazmat, fontWeight: '700', fontSize: 17, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, overflow: 'hidden' }}>
             Tap the map where the fire is{live ? ' — everyone sees it' : ''}
           </Text>
         </View>

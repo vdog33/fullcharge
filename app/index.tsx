@@ -74,7 +74,7 @@ function Big({ title, sub, icon, tone, hot, h, onPress }: { title: string; sub?:
       <Icon name={icon} size={52} />
       <View style={{ flex: 1 }}>
         <Text style={{ color: C.text, fontFamily: F.black, fontSize: 40, letterSpacing: 1 }} adjustsFontSizeToFit numberOfLines={1}>{title}</Text>
-        {!!sub && <Text style={{ color: hot ? C.redText : C.muted, fontFamily: F.display, fontSize: 20 }}>{sub}</Text>}
+        {!!sub && <Text style={{ color: hot ? C.redText : C.muted, fontFamily: F.display, fontSize: 19 }}>{sub}</Text>}
       </View>
       <Icon name="chev" size={32} />
     </Pressable>

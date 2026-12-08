@@ -110,7 +110,7 @@ function RoleStep({ s, onChange }: { s: SetupState; onChange: (p: Partial<SetupS
             style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68, padding: 14, borderRadius: R.card, borderWidth: 2,
               borderColor: on ? '#FFF' : C.line, backgroundColor: on ? '#FFF' : pressed ? C.surface2 : C.surface })}>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: on ? C.hazmatText : C.text, fontFamily: F.display, fontSize: 20 }}>{x.label}</Text>
+              <Text style={{ color: on ? C.hazmatText : C.text, fontFamily: F.display, fontSize: 19 }}>{x.label}</Text>
               <Text style={{ color: on ? C.hazmatText : C.muted, fontSize: 15 }}>{x.sub}</Text>
             </View>
             {on && <Icon name="check" size={26} color={C.hazmatText} />}
@@ -206,7 +206,7 @@ function MapsStep() {
             ))}
           </MapView>
           <View pointerEvents="none" style={{ position: 'absolute', top: 6, left: 6, right: 6, backgroundColor: 'rgba(0,0,0,0.75)', borderRadius: 8, padding: 8 }}>
-            <Text style={{ color: tooBig ? C.redText : C.text, fontWeight: '700', fontSize: 16 }}>
+            <Text style={{ color: tooBig ? C.redText : C.text, fontWeight: '700', fontSize: 17 }}>
               {km ? `This box: ${km.w.toFixed(0)} × ${km.h.toFixed(0)} km · about ${mb(tiles * AVG_TILE_BYTES)}` : 'Move the map'}{tooBig ? ' — too big, zoom in' : ''}
             </Text>
           </View>

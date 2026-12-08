@@ -263,7 +263,7 @@ export default function Search() {
         <>
           <Card>
             <Text style={st.label}>Decoded · {res.r.source === 'nhtsa-vpic' ? 'NHTSA vPIC' : res.r.source === 'offline-db' ? 'offline (NHTSA data on phone)' : res.r.source === 'offline-wmi' ? 'offline' : 'mock'}</Text>
-            <Text style={[st.body, { fontWeight: '700', fontSize: 20 }]}>{[res.r.decoded.year, res.r.decoded.make, res.r.decoded.model, res.r.decoded.trim].filter(Boolean).join(' ') || 'Unknown'}</Text>
+            <Text style={[st.body, { fontWeight: '700', fontSize: 19 }]}>{[res.r.decoded.year, res.r.decoded.make, res.r.decoded.model, res.r.decoded.trim].filter(Boolean).join(' ') || 'Unknown'}</Text>
             <Muted>VIN {res.r.vin}</Muted>
           </Card>
           {/* Power source first: EV / hybrid / hydrogen / CNG / propane, or plainly not electric. */}

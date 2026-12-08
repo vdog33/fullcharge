@@ -154,7 +154,7 @@ function Terms({ rm, onAgree }: { rm: boolean; onAgree: () => void }) {
           {TERMS.map((t) => (
             <View key={t.h} style={{ gap: 4 }}>
               <Text style={{ color: C.text, fontFamily: F.display, fontSize: 18 }}>{t.h}</Text>
-              <Text style={{ color: C.muted, fontSize: 16, lineHeight: 23 }}>{t.p}</Text>
+              <Text style={{ color: C.muted, fontSize: 17, lineHeight: 23 }}>{t.p}</Text>
             </View>
           ))}
           <Text style={{ color: C.muted, fontSize: 15 }}>Version {TERMS_VERSION}</Text>
@@ -168,7 +168,7 @@ function Terms({ rm, onAgree }: { rm: boolean; onAgree: () => void }) {
         <View style={{ width: 34, height: 34, borderRadius: 8, borderWidth: 3, borderColor: checked ? C.green : C.line, alignItems: 'center', justifyContent: 'center' }}>
           <Animated.View style={{ transform: [{ scale: tick }], opacity: tick }}><Icon name="check" size={24} color={C.green} /></Animated.View>
         </View>
-        <Text style={{ flex: 1, color: C.text, fontSize: 16, lineHeight: 22 }}>{AGREE_LINE}</Text>
+        <Text style={{ flex: 1, color: C.text, fontSize: 17, lineHeight: 22 }}>{AGREE_LINE}</Text>
       </Pressable>
 
       <Btn big tone="red" icon="check" label={busy ? 'Saving…' : 'I agree'} disabled={!checked || busy}
@@ -244,7 +244,7 @@ function ArtStart({ rm }: { rm: boolean }) {
       </Animated.View>
       {(['fire', 'clock'] as IconName[]).map((ic, k) => (
         <View key={ic} style={{ height: 52, borderRadius: 12, borderWidth: 2, borderColor: C.line, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 18 }}>
-          <Icon name={ic} size={24} /><Text style={{ color: C.text, fontFamily: F.black, fontSize: 20 }}>{k ? 'PAST' : 'ACTIVE'}</Text>
+          <Icon name={ic} size={24} /><Text style={{ color: C.text, fontFamily: F.black, fontSize: 19 }}>{k ? 'PAST' : 'ACTIVE'}</Text>
         </View>
       ))}
     </View>
@@ -268,7 +268,7 @@ function ArtFind({ rm }: { rm: boolean }) {
           height: 50, borderRadius: 12, borderWidth: 2, borderColor: k ? C.line : C.red, backgroundColor: k ? 'transparent' : C.red,
           flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, overflow: 'hidden' }}>
           <Icon name={ic} size={24} />
-          <Text style={{ color: C.text, fontFamily: F.black, fontSize: 20 }}>{l}</Text>
+          <Text style={{ color: C.text, fontFamily: F.black, fontSize: 19 }}>{l}</Text>
           {!k && <Animated.View style={{ position: 'absolute', top: 0, bottom: 0, width: 4, backgroundColor: '#FFF', opacity: 0.8,
             transform: [{ translateX: scan.interpolate({ inputRange: [0, 1], outputRange: [0, 260] }) }] }} />}
         </Animated.View>

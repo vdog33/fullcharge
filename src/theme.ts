@@ -40,7 +40,8 @@ export const F = {
 
 /** Type scale. Body 18, floor 15, buttons 17–24. Sizes scale with the phone's text setting. */
 export const T = {
-  display: 32, title: 30, action: 23, section: 22, btn: 19, btnSm: 17, btnXl: 24,
+  display: 32, title: 30, action: 22, section: 22, btn: 19, btnSm: 17, btnXl: 24,
+  hero: 40, banner: 28, // one-off headline sizes (home title, hazmat guide number, power banner) — nothing else in between
   body: 18, bodySm: 17, meta: 15, label: 15,
 };
 

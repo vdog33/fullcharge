@@ -133,7 +133,7 @@ function OnFile({ c }: { c: Candidate }) {
 const cs = StyleSheet.create({
   card: { borderWidth: 2, borderColor: C.line, borderRadius: 16, backgroundColor: C.surface, overflow: 'hidden' },
   cardBody: { flexDirection: 'row', alignItems: 'center', gap: S.md, padding: 14 },
-  name: { color: C.text, fontFamily: F.display, fontSize: 23, lineHeight: 27 },
+  name: { color: C.text, fontFamily: F.display, fontSize: 22, lineHeight: 27 },
   nameBig: { color: C.text, fontFamily: F.black, fontSize: 30, lineHeight: 33 },
   pct: { fontFamily: F.black, fontSize: 32, lineHeight: 34 },
   credit: { position: 'absolute', right: 6, bottom: 4, color: '#FFF', fontSize: 15, backgroundColor: 'rgba(0,0,0,0.6)', paddingHorizontal: 5, borderRadius: 4 },

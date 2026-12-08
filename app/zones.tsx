@@ -288,7 +288,7 @@ export default function Zones() {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Label>Wind from</Label>
               <Text style={{ color: C.text, fontFamily: F.display, fontSize: 24 }}>{windLabel}</Text>
-              <Text style={[st.body, { fontSize: 16 }]}>Plume heads {heads}.</Text>
+              <Text style={[st.body, { fontSize: 17 }]}>Plume heads {heads}.</Text>
               {windDeg !== null && <Text style={st.muted}>Marked by facing the wind. Tap a direction to set it by hand.</Text>}
             </View>
           </View>
@@ -326,7 +326,7 @@ export default function Zones() {
             <Text style={s.stepText}>−5</Text>
           </Pressable>
           <Text style={{ flex: 1, textAlign: 'center', color: C.text, fontFamily: F.black, fontSize: 28 }} accessibilityLiveRegion="polite">
-            {windMph} <Text style={{ fontSize: 16, color: C.muted, fontFamily: F.displayBold }}>mph</Text>
+            {windMph} <Text style={{ fontSize: 17, color: C.muted, fontFamily: F.displayBold }}>mph</Text>
           </Text>
           <Pressable onPress={() => { setWindMph((x) => Math.min(80, x + 5)); if (windSource === 'weather') setWindSource('manual'); }} accessibilityRole="button" accessibilityLabel="Increase wind speed by 5" style={s.stepBtn}>
             <Text style={s.stepText}>+5</Text>
@@ -375,7 +375,7 @@ function Legend({ kind, color, b, d }: { kind: 'line' | 'dash' | 'fill' | 'dot';
   return (
     <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
       <View style={{ width: 26 }}>{key}</View>
-      <Text style={[st.body, { flex: 1, fontSize: 16, lineHeight: 21 }]}>
+      <Text style={[st.body, { flex: 1, fontSize: 17, lineHeight: 21 }]}>
         <Text style={{ fontFamily: F.display }}>{b}</Text>{d ? <Text style={{ color: C.muted }}> — {d}</Text> : null}
       </Text>
     </View>
@@ -397,17 +397,17 @@ const s = StyleSheet.create({
   padBtn: { width: 52, height: 52, borderRadius: 12, borderWidth: 2, borderColor: 'rgba(255,255,255,0.75)', backgroundColor: 'rgba(0,0,0,0.8)', alignItems: 'center', justifyContent: 'center' },
   padHint: { color: '#FFF', fontSize: 15, fontWeight: '700' },
   zoomBtn: { flex: 1, minHeight: TARGET.min, borderRadius: R.inner, borderWidth: 2, borderColor: 'rgba(255,255,255,0.75)', backgroundColor: 'rgba(0,0,0,0.8)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
-  zoomText: { color: '#FFF', fontFamily: F.display, fontSize: 16 },
+  zoomText: { color: '#FFF', fontFamily: F.display, fontSize: 17 },
   compass: { width: 3 * 48 + 2 * 5, flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
   cell: { width: 48, height: 48, borderRadius: R.inner, borderWidth: 2, borderColor: C.line, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' },
-  cellText: { color: C.text, fontFamily: F.display, fontSize: 16 },
+  cellText: { color: C.text, fontFamily: F.display, fontSize: 17 },
   mid: { borderRadius: 24, borderStyle: 'dashed', backgroundColor: C.surface2 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   facing: { flexDirection: 'row', alignItems: 'center', gap: S.md, borderTopWidth: 1, borderColor: C.border, paddingTop: S.md },
   facingDial: { width: 96, height: 96, borderRadius: 48, borderWidth: 2, borderColor: C.line, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' },
   facingN: { position: 'absolute', top: 4, color: C.redText, fontFamily: F.display, fontSize: 15 },
   stepBtn: { width: 60, minHeight: TARGET.sm, borderRadius: 12, borderWidth: 2, borderColor: C.line, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center' },
-  stepText: { color: C.text, fontFamily: F.display, fontSize: 21 },
+  stepText: { color: C.text, fontFamily: F.display, fontSize: 22 },
   coord: { color: C.text, fontSize: 17, fontVariant: ['tabular-nums'] },
   dpad: { alignSelf: 'center', width: '100%', maxWidth: 270, gap: 6 },
   dpadRow: { flexDirection: 'row', gap: 6 },

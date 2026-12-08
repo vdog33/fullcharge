@@ -43,7 +43,7 @@ export default function Hazmat() {
       <View style={{ backgroundColor: C.hazmat, borderRadius: R.card, padding: S.lg }}>
         <Text style={{ color: C.hazmatText, fontFamily: F.black, fontSize: 34, lineHeight: 36 }}>GUIDE {ERG147.guide}</Text>
         <Text style={{ color: C.hazmatText, fontWeight: '700', fontSize: 17, marginTop: 6 }}>{ERG147.title}</Text>
-        <Text style={{ color: C.hazmatText, fontSize: 16, marginTop: 2 }}>{ERG147.un_numbers.join(' / ')} · Class {ERG147.hazard_class} · {ERG147.source}</Text>
+        <Text style={{ color: C.hazmatText, fontSize: 17, marginTop: 2 }}>{ERG147.un_numbers.join(' / ')} · Class {ERG147.hazard_class} · {ERG147.source}</Text>
       </View>
 
       {name && <Notice tone="info" icon="batt" title={name}>{chem!.label}</Notice>}
@@ -104,7 +104,7 @@ export default function Hazmat() {
 function Dist({ big, small, rule, first }: { big: string; small: string; rule: string; first?: boolean }) {
   return (
     <View style={[{ paddingHorizontal: 16, paddingVertical: 12 }, !first && { borderTopWidth: 1, borderColor: C.border }]}>
-      <Text style={{ color: C.text, fontFamily: F.black, fontSize: 30, lineHeight: 33 }}>{big} <Text style={{ fontSize: 20, color: C.muted, fontFamily: F.displayBold }}>{small}</Text></Text>
+      <Text style={{ color: C.text, fontFamily: F.black, fontSize: 30, lineHeight: 33 }}>{big} <Text style={{ fontSize: 19, color: C.muted, fontFamily: F.displayBold }}>{small}</Text></Text>
       <Text style={{ color: C.muted, fontSize: 17 }}>{rule}</Text>
     </View>
   );

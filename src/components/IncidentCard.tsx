@@ -15,7 +15,7 @@ export function IncidentCard({ i, mine, past, onPress }: { i: Incident; mine?: b
         </Text>
         {mine && <Text style={{ color: C.hazmatText, backgroundColor: C.hazmat, fontWeight: '800', fontSize: 15, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' }}>YOURS</Text>}
       </View>
-      <Text style={[st.body, { fontWeight: '700', fontSize: 20 }]}>{i.vehicle || 'Vehicle not set'}</Text>
+      <Text style={[st.body, { fontWeight: '700', fontSize: 19 }]}>{i.vehicle || 'Vehicle not set'}</Text>
       <Text style={st.body}>{[i.unit, i.place, i.wind_from_deg != null ? `wind from ${toCompass(i.wind_from_deg)}` : ''].filter(Boolean).join(' · ')}</Text>
     </CardBtn>
   );
