@@ -65,11 +65,11 @@ function signIn() {
       h('p.muted', {}, 'For department and zone chiefs. Use the same email you sign in with in the app.'),
       h('label', { for: 'em' }, 'Email'),
       h('input', { id: 'em', type: 'email', value: email, autocomplete: 'email', oninput: (e) => { email = e.target.value; } }),
-      ...(sent ? [h('label', { for: 'cd' }, '6-digit code from the email'), h('input', { id: 'cd', inputmode: 'numeric', maxlength: 6, autocomplete: 'one-time-code' })] : []),
+      ...(sent ? [h('label', { for: 'cd' }, 'Code from the email'), h('input', { id: 'cd', inputmode: 'numeric', maxlength: 8, autocomplete: 'one-time-code' })] : []),
       h('div', { style: 'margin-top:14px' }, sent
         ? h('button.primary', { onclick: once(async () => {
-            const code = (box.querySelector('#cd')?.value || '').trim();
-            if (code.length < 6) return draw('Type the 6-digit code from the email.');
+            const code = (box.querySelector('#cd')?.value || '').replace(/\D/g, '');
+            if (code.length < 6) return draw('Type the code from the email (6–8 digits).');
             const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code, type: 'email' });
             if (error) draw(errText(error));
           }) }, 'Sign in')

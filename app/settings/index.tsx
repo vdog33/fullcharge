@@ -43,11 +43,11 @@ export default function Settings() {
         <>
           <Input label="Email" placeholder="name@department.gov" autoCapitalize="none" autoCorrect={false} keyboardType="email-address"
             textContentType="emailAddress" value={email} onChangeText={setEmail} />
-          {sent && <Input label="6-digit code" placeholder="123456" keyboardType="number-pad" textContentType="oneTimeCode" maxLength={6} value={code} onChangeText={setCode} />}
+          {sent && <Input label="Code from the email" placeholder="123456" keyboardType="number-pad" textContentType="oneTimeCode" maxLength={8} value={code} onChangeText={(t) => setCode(t.replace(/\D/g, ''))} />}
           {!sent
             ? <Btn label={busy ? 'Sending…' : 'Email me a code'} disabled={!email.includes('@') || busy} reason={busy ? 'Sending the code…' : 'Type your email first.'}
                 onPress={async () => { if (busy) return; setBusy(true); setMsg(''); try { await sendCode(email.trim()); setSent(true); if (USE_MOCKS) setMsg('Mock mode: code is 123456'); } catch (e) { setMsg((e as Error).message); } setBusy(false); }} />
-            : <Btn label={busy ? 'Signing in…' : 'Sign in'} disabled={code.length < 6 || busy} reason={busy ? 'Signing in…' : 'Type the 6-digit code from the email.'}
+            : <Btn label={busy ? 'Signing in…' : 'Sign in'} disabled={code.length < 6 || busy} reason={busy ? 'Signing in…' : 'Type the code from the email (6–8 digits).'}
                 onPress={async () => { if (busy) return; setBusy(true); setMsg(''); try { await verifyCode(email.trim(), code.trim()); } catch (e) { setMsg((e as Error).message); } setBusy(false); }} />}
           {!!msg && <Muted>{msg}</Muted>}
         </>
