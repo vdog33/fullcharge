@@ -113,12 +113,14 @@ async function check() {
   const vins = existsSync('vin-samples.txt') ? readFileSync('vin-samples.txt', 'utf8').split(/\s+/).map(normalizeVin).filter((v) => v.length === 17) : [];
   if (!vins.length) { console.error('Put real VINs (one per line) in tools\\nhtsa\\vin-samples.txt first.'); process.exit(1); }
   let ok = 0, multi = 0;
-  const bad = [], powerBad = [];
+  const bad = [], powerBad = [], skipped = [];
   for (const v of vins) {
     const r = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${v}?format=json`);
     const on = (await r.json())?.Results?.[0] ?? {};
     const year = on.ModelYear ? Number(on.ModelYear) : modelYear(v);
     const off = decodeOffline(db, v, year);
+    // NHTSA online can't decode it at all (made-up / bad VIN) → nothing to compare against; list it, don't fail.
+    if (!norm(on.Make)) { skipped.push(`${v}: online gave nothing · offline ${off ? `"${off.make} ${off.models.join(' / ') || '(make only)'}"` : 'nothing'}`); await new Promise((s) => setTimeout(s, 300)); continue; }
     // Online knows only the make too → agree when offline gives the same make and no model.
     const makeOnly = !norm(on.Model) && off && !off.models.length && norm(off.make) === norm(on.Make);
     const match = makeOnly || off?.models.some((m) => norm(m) === norm(on.Model));
@@ -128,9 +130,11 @@ async function check() {
     if (match) { ok++; if (off.models.length > 1) multi++; } else bad.push(`${v}: online "${on.Make} ${on.Model}" · offline ${off ? `"${off.make} ${off.models.join(' / ') || '(make only)'}"` : 'nothing'}`);
     await new Promise((s) => setTimeout(s, 300));
   }
-  console.log(`${ok}/${vins.length} agree with NHTSA online (${multi} of those offered more than one model to pick from).`);
+  const n = vins.length - skipped.length;
+  console.log(`${ok}/${n} agree with NHTSA online (${multi} of those offered more than one model to pick from).`);
+  if (skipped.length) console.log(`Not compared — NHTSA online couldn't decode these at all:\n  ${skipped.join('\n  ')}`);
   if (bad.length) console.log(`Disagree:\n  ${bad.join('\n  ')}`);
-  console.log(`Power source: ${vins.length - powerBad.length}/${vins.length} agree.`);
+  console.log(`Power source: ${n - powerBad.length}/${n} agree.`);
   if (powerBad.length) console.log(`Power disagree:\n  ${powerBad.join('\n  ')}`);
   console.log(bad.length || powerBad.length ? 'Fix or report these before publishing.' : 'All agree — npm run vin:publish.');
 }
