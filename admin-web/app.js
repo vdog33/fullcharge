@@ -1,7 +1,7 @@
 // FULLCHARGE Admin — the computer version of Menu → Admin. Same Supabase project, same sign-in, same rules
 // (the database checks every change: only zone admins can add, edit or approve). No build step: plain modules.
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { OPEN_ZONE_ID, PDF_MAX_BYTES, PHOTO_MAX_W, PHOTO_QUALITY, PREPLAN_KINDS, SPOT_KINDS } from './kinds.js';
+import { OPEN_ZONE_ID, PDF_MAX_BYTES, PHOTO_MAX_W, PHOTO_QUALITY, PREPLAN_KINDS, SPOT_KINDS, markLevelForZoom } from './kinds.js';
 
 const cfg = window.FC_CONFIG || {};
 const app = document.getElementById('app');
@@ -233,7 +233,7 @@ function editor(right) {
   // ----- map (satellite + labels) -----
   const mapEl = h('div', { id: 'map' });
   const hint = h('div.hint');
-  const modeChips = h('div.chips');
+  const modeChips = h('div.chips.kinds'); // one swipeable row on phones
   const drawChips = () => {
     add(clear(modeChips), 
       h('button', { class: mode === 'site' ? 'on' : '', onclick: () => { mode = 'site'; drawChips(); } }, p.lat == null ? 'The site' : 'Move the site pin'),
@@ -282,7 +282,26 @@ function editor(right) {
     ) : h('div.notice', {}, 'View only — zone admins can edit.'),
   );
 
-  add(right, h('div.editor', {}, h('div', {}, modeChips, hint, mapEl), form));
+  // On a phone at the site: drop the chosen kind where you're standing (GPS), then add its photo.
+  const gpsLine = h('div.muted');
+  const markHere = can ? h('button.secondary', { style: 'width:100%;margin:8px 0', onclick: (e) => {
+    if (!navigator.geolocation) return msg('This browser has no location. Click the map instead.', true);
+    const b = e.target; b.disabled = true; gpsLine.textContent = 'Getting a GPS fix — hold still…';
+    navigator.geolocation.getCurrentPosition((pos) => {
+      b.disabled = false;
+      const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+      gpsLine.textContent = `Marked · GPS ±${Math.round(accuracy * 3.28084)} ft${accuracy > 15 ? ' — drag the pin if it is off' : ''}`;
+      map.setView([lat, lng], Math.max(map.getZoom(), 18));
+      if (mode === 'site' || p.lat == null) { p.lat = lat; p.lng = lng; mode = 'elec_shutoff'; drawChips(); drawPins(); return; }
+      const sp = { id: newId(), kind: mode, label: spotKind(mode).label, lat, lng };
+      p.spots.push(sp); drawPins(); drawSpots();
+      const el = spotsBox.querySelector(`[data-spot="${sp.id}"]`);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('new'); }
+      msg(`${spotKind(sp.kind).label} marked. Tap "Add photo" on it to take its picture.`);
+    }, (err) => { b.disabled = false; gpsLine.textContent = err.code === 1 ? 'Location is blocked for this site — allow it in the browser, or click the map.' : 'No GPS fix — step outside or click the map.'; },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  } }, "📍 Mark where I'm standing") : null;
+  add(right, h('div.editor', {}, h('div', {}, modeChips, hint, markHere, gpsLine, mapEl), form));
 
   // Leaflet map
   if (map) { map.remove(); map = null; }
@@ -293,11 +312,14 @@ function editor(right) {
   const layer = L.layerGroup().addTo(map);
   const drawPins = () => {
     layer.clearLayers();
+    const level = markLevelForZoom(map.getZoom()); // zoomed out: one P per site; block level: dots; close: words
     const icon = (el) => L.divIcon({ className: '', html: h('div.pinwrap', {}, el, h('div.stem')), iconSize: null });
+    if (p.lat != null && level === 'site') { L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: h('div.sitedot', {}, 'P'), iconSize: null }), title: p.name || 'Site' }).addTo(layer); return; }
     if (p.lat != null) L.marker([p.lat, p.lng], { draggable: can, icon: icon(h('span.sitepin', {}, `PREPLAN ${p.name || ''}`)), title: 'Site — drag to move' })
       .on('dragend', (e) => { const ll = e.target.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; }).addTo(layer);
     for (const s of p.spots) {
       const k = spotKind(s.kind);
+      if (level === 'dots') { L.circleMarker([s.lat, s.lng], { radius: 6, color: '#000', weight: 2, fillColor: k.color, fillOpacity: 1 }).bindTooltip(`${k.short} · ${s.label}`).addTo(layer); continue; }
       const tag = h('span.pin', { style: `color:${k.color};border-color:${k.color}` }, k.short, s.photo ? ' 📷' : '');
       const wrap = icon(tag);
       L.marker([s.lat, s.lng], { draggable: can, icon: wrap, title: `${s.label} — drag to move` })
@@ -310,6 +332,7 @@ function editor(right) {
     else p.spots.push({ id: newId(), kind: mode, label: spotKind(mode).label, lat: e.latlng.lat, lng: e.latlng.lng });
     drawPins(); drawSpots();
   });
+  map.on('zoomend', () => drawPins());
   setTimeout(() => map.invalidateSize(), 50);
 
   // ----- spots -----
@@ -340,13 +363,13 @@ function editor(right) {
           msg(`Photo saved (${size(blob.size)}).`); drawSpots(); drawPins();
         } catch (er) { msg(errText(er), true); }
       } });
-      add(spotsBox, h('div.spot', {},
+      add(spotsBox, h('div.spot', { 'data-spot': s.id },
         h('div.row', {}, h('span.tagk', { style: `color:${k.color};border-color:${k.color}` }, k.short), h('strong.grow', {}, `${i + 1}. ${k.label}`),
           can ? h('button.danger.small', { onclick: async () => { if (s.photo) await sb.storage.from(BUCKET).remove([s.photo.path]); p.spots.splice(i, 1); if (p.id) await saveDraft(p).catch(() => {}); drawSpots(); drawPins(); } }, 'Remove') : null),
         h('label', {}, 'Label'), h('input', { value: s.label, placeholder: 'e.g. Main disconnect — east wall', oninput: (e) => { s.label = e.target.value; } }),
         h('label', {}, 'Note (optional)'), h('input', { value: s.note || '', placeholder: 'e.g. Key in Knox box', oninput: (e) => { s.note = e.target.value; } }),
         img,
-        can ? h('div.row', {}, file, h('button.outline.small', { onclick: () => file.click() }, s.photo ? 'Replace photo' : 'Add photo'),
+        can ? h('div.row', {}, file, h(s.photo ? 'button.outline.small' : 'button.secondary.small', { onclick: () => file.click() }, s.photo ? '📷 Replace photo' : '📷 Add photo'),
           h('button.outline.small', { onclick: () => map.setView([s.lat, s.lng], 19) }, 'Show on map')) : null));
     });
   }

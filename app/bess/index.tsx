@@ -8,6 +8,7 @@ import { LastVehicleBar } from '../../src/components/LastVehicleBar';
 import { BESS, shutdownSteps } from '../../src/data/catalog';
 import { BESS_CHEM_MORE, BESS_FAIL_POINTS, BESS_NO_FIRE, BESS_ON_FIRE, SIZE_UP } from '../../src/data/content';
 import { C, S } from '../../src/theme';
+import { cachedPreplans } from '../../src/lib/preplans';
 
 const JUMPS = [{ key: 'list', label: 'Batteries' }, { key: 'all', label: 'All systems' }, { key: 'size', label: 'Size-up' }, { key: 'nofire', label: 'No fire' }, { key: 'onfire', label: 'On fire' }];
 
@@ -21,6 +22,9 @@ export default function BessList() {
   const [commercial, setCommercial] = useState(false);
   const [openBrand, setOpenBrand] = useState<string | undefined>();
   useEffect(() => { ensureBessCatalog().then(force); return subscribeBess(force); }, []);
+  // Battery sites your department / zone has preplanned (substations, battery yards, charging lots with storage)
+  const [bessSites, setBessSites] = useState<number | null>(null);
+  useEffect(() => { cachedPreplans().then((l) => setBessSites(l.filter((p) => p.status === 'approved' && (p.kind === 'bess' || p.kind === 'charging')).length)).catch(() => {}); }, []);
   const fams = bessFamilies();
   const brands = useMemo(() => {
     const m = new Map<string, number>();
@@ -37,6 +41,8 @@ export default function BessList() {
       <View onLayout={mark('list')} style={{ gap: 10 }}>
         <H1>Home batteries</H1>
         <BigNav tone="red" icon="cam" title="Identify by camera" sub="Photo the unit or its label" onPress={() => r.push('/bess/camera')} />
+        <BigNav icon="doc" title="Preplanned battery sites" sub={bessSites ? `${bessSites} sites · closest first` : 'Battery yards and charging sites your chiefs mapped'}
+          onPress={() => r.push('/preplan?pick=1&kind=bess')} />
         <H2>Verified shutdown cards</H2>
         {[...BESS].sort((a, b) => a.name.localeCompare(b.name)).map((b) => {
           const verified = shutdownSteps(b).verified;

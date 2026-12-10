@@ -1,16 +1,20 @@
-// START NEW: pick the car — Camera, VIN, Voice, Manual (in that order). BESS / Test below, smaller.
-import React from 'react';
+// START NEW: pick the car — Camera, VIN, Voice, Manual (in that order). Preplans / BESS / Test below, smaller.
+import React, { useCallback, useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, IconName } from '../src/components/Icon';
 import { BESS } from '../src/data/catalog';
 import { BETA } from '../src/config';
+import { cachedPreplans } from '../src/lib/preplans';
 import { C, F } from '../src/theme';
 
 export default function StartNew() {
   const r = useRouter();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const [nPre, setNPre] = useState<number | null>(null);
+  useFocusEffect(useCallback(() => { cachedPreplans().then((l) => setNPre(l.filter((p) => p.status === 'approved').length)).catch(() => {}); }, []));
   const opts: { title: string; sub: string; icon: IconName; href: string; red?: boolean }[] = [
     { title: 'Camera', sub: 'Photograph the non-damaged side', icon: 'cam', href: '/camera', red: true },
     { title: 'VIN', sub: 'Scan the barcode or type it', icon: 'id', href: '/search?mode=vin' },
@@ -18,6 +22,8 @@ export default function StartNew() {
     { title: 'Manual', sub: 'Pick the brand, then the model', icon: 'search', href: '/search' },
   ];
   const more: { title: string; sub: string; icon: IconName; href: string }[] = [
+    // Preplanned sites (substations, charging lots, battery yards…): pick one and the scene starts on it.
+    { title: 'Preplans', sub: nPre == null ? 'Mapped sites' : nPre ? `${nPre} sites · closest first` : 'None yet', icon: 'doc', href: '/preplan?pick=1' },
     { title: 'BESS', sub: `${BESS.length} home batteries`, icon: 'batt', href: '/bess' },
     ...(BETA ? [{ title: 'Test', sub: '20 test vehicles', icon: 'flask' as IconName, href: '/test' }] : []),
   ];
@@ -35,10 +41,10 @@ export default function StartNew() {
           <Icon name="chev" size={30} />
         </Pressable>
       ))}
-      <View style={{ flexDirection: 'row', gap: 12 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
         {more.map((o) => (
           <Pressable key={o.href} onPress={() => r.push(o.href)} accessibilityRole="button" accessibilityLabel={`${o.title}. ${o.sub}`}
-            style={({ pressed }) => ({ flex: 1, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, borderRadius: 14, borderWidth: 2,
+            style={({ pressed }) => ({ flexGrow: 1, flexBasis: width < 500 ? '45%' : 0, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, borderRadius: 14, borderWidth: 2,
               borderColor: C.line, backgroundColor: pressed ? C.surface2 : C.surface })}>
             <Icon name={o.icon} size={30} />
             <View style={{ flex: 1 }}>

@@ -24,6 +24,8 @@ type Props = {
   tapToPlace?: boolean;
   /** Extra map marks drawn on top (e.g. preplan sites and their shut-offs — see PreplanMarks). */
   children?: React.ReactNode;
+  /** Called after each pan / zoom with how much latitude the map shows (for sizing the marks — markLevel). */
+  onZoom?: (latDelta: number) => void;
 };
 
 const rgba = (hex: string, a: number) => {
@@ -33,7 +35,7 @@ const rgba = (hex: string, a: number) => {
 const ll = (p: LatLng) => ({ latitude: p.lat, longitude: p.lng });
 
 export const ZoneMap = forwardRef<ZoneMapHandle, Props>(function ZoneMap(
-  { fire, you, mapType, plumeHeading, plumeHalfDeg, plumeLenM, height, onMoveFire, tapToPlace, children }, ref,
+  { fire, you, mapType, plumeHeading, plumeHalfDeg, plumeLenM, height, onMoveFire, tapToPlace, children, onZoom }, ref,
 ) {
   const map = useRef<MapView>(null);
   useImperativeHandle(ref, () => ({
@@ -54,6 +56,7 @@ export const ZoneMap = forwardRef<ZoneMapHandle, Props>(function ZoneMap(
       <MapView
         ref={map}
         style={{ flex: 1 }}
+        onRegionChangeComplete={onZoom ? (r) => onZoom(r.latitudeDelta) : undefined}
         mapType={local ? 'none' : mapType === 'satellite' ? 'hybrid' : 'standard'} // hybrid = satellite + street names
         maxZoomLevel={local ? 16.5 : undefined}
         initialRegion={regionFor(fire, ZONES.warm_m)}

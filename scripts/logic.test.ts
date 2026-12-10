@@ -508,3 +508,27 @@ test('computer admin uses the same preplan lists and photo/PDF limits as the app
   assert.equal(webKinds.PHOTO_QUALITY, PHOTO_QUALITY);
   assert.equal(webKinds.PDF_MAX_BYTES, PDF_MAX_BYTES);
 });
+
+import { byDistance, distLabel, markLevel, markLevelForZoom } from '../src/lib/preplans-core.ts';
+test('preplan marks shrink as you zoom out: words → dots → one P per site', () => {
+  assert.equal(markLevel(0.003), 'full');
+  assert.equal(markLevel(0.02), 'dots');
+  assert.equal(markLevel(0.2), 'site');
+  assert.equal(markLevelForZoom(18), 'full');
+  assert.equal(markLevelForZoom(15), 'dots');
+  assert.equal(markLevelForZoom(11), 'site');
+});
+test('preplan pick list: closest first, distance labels', () => {
+  const at = { lat: 33.2, lng: -117.24 };
+  const far = { ...offsetM(at, 3000, 0), spots: [] }, near = { ...offsetM(at, 200, 0), spots: [] };
+  assert.deepEqual(byDistance([far, near], at).map((p) => Math.round(p.distM!)), [200, 3000]);
+  assert.equal(byDistance([far], null)[0].distM, null);
+  assert.equal(distLabel(100), '330 ft');
+  assert.equal(distLabel(3000), '1.9 mi');
+  assert.equal(distLabel(40000), '25 mi');
+});
+
+test('computer admin sizes preplan pins by zoom the same way as the app', async () => {
+  const { markLevelForZoom: web } = await import('../admin-web/kinds.js');
+  for (const z of [10, 13, 14, 16, 17, 20]) assert.equal(web(z), markLevelForZoom(z), `zoom ${z}`);
+});

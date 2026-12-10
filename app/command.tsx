@@ -19,7 +19,7 @@ import { PreplanPanel } from '../src/components/PreplanPanel';
 import { SpotPhoto } from '../src/components/SpotPhoto';
 import { ensureAllFor } from '../src/lib/preplan-media';
 import { cachedPreplans, getPreplan, refreshPreplans } from '../src/lib/preplans';
-import { nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
+import { markLevel, nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
 import { useFacing } from '../src/lib/facing';
 import { GUIDE_147_SECTIONS } from '../src/data/content';
 import { ZONES } from '../src/data/catalog';
@@ -167,6 +167,7 @@ export default function Command() {
   // A shared scene that points at a preplan: everyone in the zone opens the same preplan.
   const refPreplan = preplanIdFromRef(focus.ref);
   const [photo, setPhoto] = useState<Spot | null>(null);
+  const [latDelta, setLatDelta] = useState(0.005); // map zoom → how much of each preplan to draw
   // The preplan on my scene: pull all its photos and PDFs now, while there's still signal.
   useEffect(() => { if (focus.preplan) ensureAllFor(focus.preplan).catch(() => {}); }, [focus.preplan?.id, focus.preplan?.updated_at]);
   useEffect(() => {
@@ -399,8 +400,8 @@ export default function Command() {
     <View style={{ height: mapH }}>
       <ZoneMap ref={mapRef} key={live?.id ?? 'mine'} fire={focus.at} you={lastFix()} mapType="satellite" height={mapH}
         plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? ZONES.plume_day_spread_deg : 0}
-        plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing}>
-        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => setPhoto(sp)} />
+        plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing} onZoom={setLatDelta}>
+        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => setPhoto(sp)} level={markLevel(latDelta)} />
       </ZoneMap>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
       {/* Map buttons: move the fire (tap where it is) and jump back to the scene. */}

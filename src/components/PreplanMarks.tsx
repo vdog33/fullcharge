@@ -3,7 +3,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { Marker } from 'react-native-maps';
-import { Preplan, spotKind, Spot } from '../lib/preplans-core';
+import { MarkLevel, Preplan, spotKind, Spot } from '../lib/preplans-core';
 import { Icon } from './Icon';
 import { C, F } from '../theme';
 
@@ -47,16 +47,49 @@ export function SitePin({ p, onPress }: { p: Pick<Preplan, 'lat' | 'lng' | 'name
   );
 }
 
-/** Everything for a list of preplans. `detail` = show each spot's label too (the preplan you're working). */
-export function PreplanMarks({ list, detailId, onOpen, onSpot }: { list: Preplan[]; detailId?: string | null; onOpen?: (p: Preplan) => void; onSpot?: (s: Spot, p: Preplan) => void }) {
+/** Zoomed out: one small yellow "P" per site — no words, no spots — so the big picture stays readable. */
+export function SiteDot({ p, onPress }: { p: Pick<Preplan, 'lat' | 'lng' | 'name'>; onPress?: () => void }) {
+  return (
+    <Marker coordinate={{ latitude: p.lat, longitude: p.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false} onPress={onPress}
+      accessibilityLabel={`Preplan: ${p.name}. Zoom in for details`}>
+      <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: C.hazmat, borderWidth: 2, borderColor: '#000', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: C.hazmatText, fontFamily: F.black, fontSize: 15, lineHeight: 18 }}>P</Text>
+      </View>
+    </Marker>
+  );
+}
+
+/** Block level: a small coloured dot per spot (still tappable for its photo), no words. */
+export function SpotDot({ spot, onPress }: { spot: Spot; onPress?: () => void }) {
+  const k = spotKind(spot.kind);
+  return (
+    <Marker coordinate={{ latitude: spot.lat, longitude: spot.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false} onPress={onPress}
+      accessibilityLabel={`${k.label}: ${spot.label}`}>
+      <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: k.color, borderWidth: 2, borderColor: '#000' }} />
+    </Marker>
+  );
+}
+
+/** Everything for a list of preplans, sized for the zoom (`level` from markLevel(latDelta)).
+ *  `detailId` = the preplan you're working: its spots keep their words a little further out. */
+export function PreplanMarks({ list, detailId, onOpen, onSpot, level = 'full' }: {
+  list: Preplan[]; detailId?: string | null; onOpen?: (p: Preplan) => void; onSpot?: (s: Spot, p: Preplan) => void; level?: MarkLevel;
+}) {
   return (
     <>
-      {list.map((p) => (
-        <React.Fragment key={p.id}>
-          <SitePin p={p} onPress={onOpen ? () => onOpen(p) : undefined} />
-          {p.spots.map((s) => <SpotPin key={`${p.id}-${s.id}`} spot={s} big={p.id === detailId} onPress={onSpot ? () => onSpot(s, p) : undefined} />)}
-        </React.Fragment>
-      ))}
+      {list.map((p) => {
+        const lv: MarkLevel = p.id === detailId && level === 'dots' ? 'full' : level;
+        const open = onOpen ? () => onOpen(p) : undefined;
+        if (lv === 'site') return <SiteDot key={p.id} p={p} onPress={open} />;
+        return (
+          <React.Fragment key={p.id}>
+            <SitePin p={p} onPress={open} />
+            {p.spots.map((s) => lv === 'full'
+              ? <SpotPin key={`${p.id}-${s.id}`} spot={s} big={p.id === detailId} onPress={onSpot ? () => onSpot(s, p) : undefined} />
+              : <SpotDot key={`${p.id}-${s.id}`} spot={s} onPress={onSpot ? () => onSpot(s, p) : undefined} />)}
+          </React.Fragment>
+        );
+      })}
     </>
   );
 }

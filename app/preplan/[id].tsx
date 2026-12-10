@@ -8,9 +8,9 @@ import MapView from 'react-native-maps';
 import { Btn, Muted, Notice } from '../../src/components/ui';
 import { PreplanPanel } from '../../src/components/PreplanPanel';
 import { SpotPhoto } from '../../src/components/SpotPhoto';
-import { SitePin, SpotPin } from '../../src/components/PreplanMarks';
+import { PreplanMarks } from '../../src/components/PreplanMarks';
 import { approvePreplan, canEditPreplan, deletePreplan, getPreplan } from '../../src/lib/preplans';
-import { Preplan, Spot } from '../../src/lib/preplans-core';
+import { markLevel, Preplan, Spot } from '../../src/lib/preplans-core';
 import { regionFor } from '../../src/lib/geo';
 import { C, S } from '../../src/theme';
 
@@ -24,6 +24,7 @@ export default function PreplanPage() {
   const [err, setErr] = useState('');
   const map = useRef<MapView>(null);
   const [photo, setPhoto] = useState<Spot | null>(null);
+  const [latDelta, setLatDelta] = useState(0.004);
 
   useFocusEffect(useCallback(() => {
     getPreplan(id).then((x) => { setP(x); if (x) canEditPreplan(x).then(setChief).catch(() => {}); });
@@ -36,9 +37,8 @@ export default function PreplanPage() {
   const mapView = (
     <View style={{ height: wide ? undefined : Math.max(260, height * 0.38), flex: wide ? 1 : undefined, borderRadius: 10, overflow: 'hidden' }}>
       <MapView ref={map} style={{ flex: 1 }} mapType="hybrid" initialRegion={regionFor(p, 150)} rotateEnabled={false} pitchEnabled={false}
-        showsPointsOfInterest={false} userInterfaceStyle="dark" showsUserLocation>
-        <SitePin p={p} />
-        {p.spots.map((s) => <SpotPin key={s.id} spot={s} big onPress={() => setPhoto(s)} />)}
+        showsPointsOfInterest={false} userInterfaceStyle="dark" showsUserLocation onRegionChangeComplete={(rg) => setLatDelta(rg.latitudeDelta)}>
+        <PreplanMarks list={[p]} detailId={p.id} level={markLevel(latDelta)} onSpot={(s) => setPhoto(s)} />
       </MapView>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
     </View>

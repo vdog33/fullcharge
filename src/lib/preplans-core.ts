@@ -152,3 +152,29 @@ export function staleMedia(have: string[], list: Preplan[], myDepts: string[], k
 
 /** "180 KB", "3.2 MB" */
 export const sizeLabel = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
+
+// ---- How much to draw at each zoom (so zooming out to see the big picture doesn't fill the map with tags) ----
+// 'full'  = close in: every spot with its words ("ELEC OFF Main disconnect") — the working view
+// 'dots'  = block level: site tag + a small coloured dot per spot, no words
+// 'site'  = city level: one small "P" per preplanned site, no spots
+export type MarkLevel = 'full' | 'dots' | 'site';
+/** latDelta = how many degrees of latitude the map shows top to bottom (react-native-maps region). */
+export function markLevel(latDelta: number): MarkLevel {
+  if (latDelta <= 0.006) return 'full';   // ~650 m top to bottom
+  if (latDelta <= 0.04) return 'dots';    // ~4.5 km
+  return 'site';
+}
+/** Same rule for web maps, which use zoom numbers (Leaflet / Google style). */
+export function markLevelForZoom(zoom: number): MarkLevel {
+  if (zoom >= 17) return 'full';
+  if (zoom >= 14) return 'dots';
+  return 'site';
+}
+
+/** Closest first. Without a location, keeps the given (name) order. */
+export function byDistance<T extends Pick<Preplan, 'lat' | 'lng' | 'spots'>>(list: T[], at: LatLng | null): (T & { distM: number | null })[] {
+  if (!at) return list.map((p) => ({ ...p, distM: null }));
+  return list.map((p) => ({ ...p, distM: distanceTo(p, at) })).sort((a, b) => a.distM - b.distM);
+}
+/** "350 ft", "2.4 mi" */
+export const distLabel = (m: number) => (m < 300 ? `${Math.round(m * 3.28084 / 10) * 10} ft` : `${(m / 1609.34).toFixed(m < 16093 ? 1 : 0)} mi`);

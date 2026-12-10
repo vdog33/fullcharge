@@ -24,3 +24,10 @@ export const OPEN_ZONE_ID = '00000000-0000-0000-0000-0000000000be';
 export const PHOTO_MAX_W = 1280;
 export const PHOTO_QUALITY = 0.55;
 export const PDF_MAX_BYTES = 15 * 1024 * 1024;
+
+// Same as markLevelForZoom in src/lib/preplans-core.ts (a unit test checks they match).
+export function markLevelForZoom(zoom) {
+  if (zoom >= 17) return 'full';
+  if (zoom >= 14) return 'dots';
+  return 'site';
+}
