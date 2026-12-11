@@ -20,7 +20,7 @@ import { PreplanPanel } from '../src/components/PreplanPanel';
 import { SpotPhoto } from '../src/components/SpotPhoto';
 import { ensureAllFor } from '../src/lib/preplan-media';
 import { cachedPreplans, getPreplan, refreshPreplans } from '../src/lib/preplans';
-import { markLevel, nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
+import { closeUp, markLevel, nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
 import { useFacing } from '../src/lib/facing';
 import { DotErgInline } from '../src/components/DotErgInline';
 import { ergFor } from '../src/lib/chem-guide';
@@ -511,7 +511,7 @@ export default function Command() {
         plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? ZONES.plume_day_spread_deg : 0}
         plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing} onZoom={setLatDelta}>
         <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => { setFocusSpot(sp.id); setPhoto(sp); }} level={markLevel(latDelta)}
-          pxPerDegLat={latDelta > 0 ? mapH / latDelta : undefined} focusSpot={focusSpot} />
+          pxPerDegLat={latDelta > 0 ? mapH / latDelta : undefined} focusSpot={focusSpot} close={closeUp(latDelta)} />
       </ZoneMap>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
       {/* Map buttons: move the fire (tap where it is) and jump back to the scene. */}

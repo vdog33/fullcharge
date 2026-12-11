@@ -559,3 +559,23 @@ test('preplan map tags: only where there is room — crowded spots become dots (
   assert.equal(labelSpots([s('a', 33.2, -117.24), s('b', 33.21, -117.24)], 65_000).size, 2);
   assert.equal(labelSpots(crowd, 0).size, 0);
 });
+
+test('preplan quick view: shut-offs, hazards, access, water, in that order; liaison first; every kind has a symbol', async () => {
+  const { quickGroups, sortContacts, SPOT_KINDS, closeUp } = await import('../src/lib/preplans-core.ts');
+  const s = (id: string, kind: string) => ({ id, kind, label: id, lat: 33.2, lng: -117.2 }) as never;
+  const g = quickGroups([s('hyd', 'hydrant'), s('knox', 'knox'), s('epo', 'charger_shutoff'), s('batt', 'battery'), s('e', 'elec_shutoff')]);
+  assert.deepEqual(g.map((x) => x.key), ['shutoff', 'hazard', 'access', 'water']);
+  assert.deepEqual(g[0].spots.map((x: { id: string }) => x.id), ['e', 'epo']);
+  assert.deepEqual(quickGroups([]), []);
+  assert.deepEqual(sortContacts([{ label: 'Security', phone: '1' }, { label: 'Ops', phone: '2', role: 'liaison' }]).map((c) => c.label), ['Ops', 'Security']);
+  for (const k of SPOT_KINDS) { assert.ok(k.sym && k.sym.length <= 4, `${k.key} symbol`); assert.ok(k.group, `${k.key} group`); }
+  assert.ok(closeUp(0.001) && !closeUp(0.004) && !closeUp(0));
+});
+
+test('preplan site details: NFPA group order, blanks and unknown keys left out', async () => {
+  const { detailRows, DETAIL_GROUPS } = await import('../src/lib/preplans-core.ts');
+  const rows = detailRows({ bess_kwh: '2000', construction: 'Type II', occupancy: '  ', nope: 'x' } as never);
+  assert.deepEqual(rows.map((r) => r.key), ['construction', 'bess_kwh']);
+  assert.deepEqual(detailRows(null), []);
+  assert.deepEqual(DETAIL_GROUPS.map((g) => g.key), ['site', 'occupants', 'water', 'hazards', 'bess']);
+});

@@ -6,15 +6,20 @@ import type { LatLng } from './geo.ts';
 export type PreplanKind = 'target_hazard' | 'charging' | 'bess' | 'other';
 export type SpotKind =
   | 'elec_shutoff' | 'charger_shutoff' | 'battery' | 'charger' | 'gas_shutoff' | 'water_shutoff'
-  | 'knox' | 'fdc' | 'hydrant' | 'entrance' | 'staging' | 'hazard' | 'other';
+  | 'knox' | 'fdc' | 'hydrant' | 'entrance' | 'staging' | 'hazard' | 'riser' | 'alarm_panel' | 'other';
+/** Quick-view groups, in NFPA's preplan order of what crews look for first. */
+export type SpotGroup = 'shutoff' | 'hazard' | 'access' | 'water' | 'other';
 
 /** A file in the preplan-media bucket: <preplan id>/<name>. bytes lets the app plan storage before downloading. */
 export type Media = { path: string; bytes: number; label?: string };
 export type Spot = { id: string; kind: SpotKind; label: string; lat: number; lng: number; note?: string; photo?: Media };
-export type Contact = { label: string; phone: string };
+/** role 'liaison' = the site liaison (NFPA 1620: someone with in-depth knowledge of how the site runs) — listed first. */
+export type Contact = { label: string; phone: string; role?: 'liaison' };
 export type Preplan = {
   id: string; department_id?: string | null; group_id?: string | null; kind: PreplanKind; name: string; address: string; lat: number; lng: number;
   notes: string; spots: Spot[]; contacts: Contact[]; docs?: Media[]; status: 'draft' | 'approved';
+  /** NFPA 1620 groups — short answers, the chief's own words (column added by migration 0017). */
+  details?: PreplanDetails | null;
   approved_at?: string | null; updated_at: string;
   /** Owning department's name (joined in by the query). */
   departments?: { name: string } | null;
@@ -28,27 +33,30 @@ export const PREPLAN_KINDS: { key: PreplanKind; label: string }[] = [
   { key: 'other', label: 'Other' },
 ];
 
-/** Map marks. `short` is the text on the map pin (always shown with the colour — never colour alone). */
-export const SPOT_KINDS: { key: SpotKind; label: string; short: string; color: string }[] = [
-  { key: 'elec_shutoff', label: 'Electrical shut-off', short: 'ELEC OFF', color: '#FFD60A' },
-  { key: 'charger_shutoff', label: 'Charger shut-off (EPO)', short: 'EPO', color: '#FFD60A' },
-  { key: 'battery', label: 'Battery / BESS', short: 'BATT', color: '#FF6B5E' },
-  { key: 'charger', label: 'Charger', short: 'CHGR', color: '#4FC3F7' },
-  { key: 'gas_shutoff', label: 'Gas shut-off', short: 'GAS OFF', color: '#F59E0B' },
-  { key: 'water_shutoff', label: 'Water / sprinkler shut-off', short: 'H2O OFF', color: '#4FC3F7' },
-  { key: 'knox', label: 'Knox box', short: 'KNOX', color: '#FFFFFF' },
-  { key: 'fdc', label: 'FDC', short: 'FDC', color: '#FFFFFF' },
-  { key: 'hydrant', label: 'Hydrant', short: 'HYD', color: '#4FC3F7' },
-  { key: 'entrance', label: 'Entrance / gate', short: 'GATE', color: '#7EE2A0' },
-  { key: 'staging', label: 'Staging', short: 'STAGE', color: '#7EE2A0' },
-  { key: 'hazard', label: 'Hazard', short: 'HAZ', color: '#FF6B5E' },
-  { key: 'other', label: 'Other', short: 'NOTE', color: '#C8C8C8' },
+/** Map marks. `sym` = the map symbol (NFPA 170 preplan style: a letter in a shape, never colour alone); `short` = the word
+ *  beside it when zoomed right in; `group` = where it sits in the quick view. Same list in admin-web/kinds.js (tested). */
+export const SPOT_KINDS: { key: SpotKind; label: string; short: string; sym: string; group: SpotGroup; color: string }[] = [
+  { key: 'elec_shutoff', label: 'Electrical shut-off', short: 'ELEC OFF', sym: 'E', group: 'shutoff', color: '#FFD60A' },
+  { key: 'charger_shutoff', label: 'Charger shut-off (EPO)', short: 'EPO', sym: 'EPO', group: 'shutoff', color: '#FFD60A' },
+  { key: 'gas_shutoff', label: 'Gas shut-off', short: 'GAS OFF', sym: 'G', group: 'shutoff', color: '#F59E0B' },
+  { key: 'water_shutoff', label: 'Water / sprinkler shut-off', short: 'H2O OFF', sym: 'W', group: 'shutoff', color: '#4FC3F7' },
+  { key: 'battery', label: 'Battery / BESS', short: 'BATT', sym: 'B', group: 'hazard', color: '#FF6B5E' },
+  { key: 'charger', label: 'Charger', short: 'CHGR', sym: 'C', group: 'hazard', color: '#4FC3F7' },
+  { key: 'hazard', label: 'Hazard', short: 'HAZ', sym: '!', group: 'hazard', color: '#FF6B5E' },
+  { key: 'knox', label: 'Knox box', short: 'KNOX', sym: 'K', group: 'access', color: '#FFFFFF' },
+  { key: 'entrance', label: 'Entrance / gate', short: 'GATE', sym: 'GATE', group: 'access', color: '#7EE2A0' },
+  { key: 'hydrant', label: 'Hydrant', short: 'HYD', sym: 'H', group: 'water', color: '#4FC3F7' },
+  { key: 'fdc', label: 'FDC', short: 'FDC', sym: 'FDC', group: 'water', color: '#FFFFFF' },
+  { key: 'riser', label: 'Sprinkler riser / control valve', short: 'RISER', sym: 'R', group: 'water', color: '#4FC3F7' },
+  { key: 'alarm_panel', label: 'Fire alarm panel', short: 'FACP', sym: 'FACP', group: 'water', color: '#FF6B5E' },
+  { key: 'staging', label: 'Staging', short: 'STAGE', sym: 'S', group: 'other', color: '#7EE2A0' },
+  { key: 'other', label: 'Other', short: 'NOTE', sym: 'i', group: 'other', color: '#C8C8C8' },
 ];
 export const spotKind = (k: string) => SPOT_KINDS.find((s) => s.key === k) ?? SPOT_KINDS[SPOT_KINDS.length - 1];
 export const kindLabel = (k: string) => PREPLAN_KINDS.find((p) => p.key === k)?.label ?? 'Preplan';
 
 /** Shut-offs first — on scene that's what people look for. */
-const ORDER: SpotKind[] = ['elec_shutoff', 'charger_shutoff', 'gas_shutoff', 'water_shutoff', 'battery', 'charger', 'knox', 'fdc', 'hydrant', 'entrance', 'staging', 'hazard', 'other'];
+const ORDER: SpotKind[] = SPOT_KINDS.map((k) => k.key);
 export const sortSpots = (s: Spot[]) => [...s].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.label.localeCompare(b.label));
 
 /** Digits for a tel: link. Keeps a leading +; "(760) 555-0100 x12" → "7605550100,12" (comma = pause, then extension). */
@@ -197,4 +205,58 @@ export function labelSpots<T extends { id: string; lat: number; lng: number }>(s
     out.add(s.id); placed.push(p);
   }
   return out;
+}
+
+// ---- On-scene quick view (NFPA quick-access idea: the must-know first) ----
+export const QUICK_GROUPS: { key: SpotGroup; label: string }[] = [
+  { key: 'shutoff', label: 'Shut-offs' },
+  { key: 'hazard', label: 'Hazards' },
+  { key: 'access', label: 'Access' },
+  { key: 'water', label: 'Water & fire protection' },
+  { key: 'other', label: 'Other marks' },
+];
+/** Spots sorted into the quick-view groups, in order; empty groups left out. */
+export function quickGroups(spots: Spot[]): { key: SpotGroup; label: string; spots: Spot[] }[] {
+  const sorted = sortSpots(spots);
+  return QUICK_GROUPS.map((g) => ({ ...g, spots: sorted.filter((s) => spotKind(s.kind).group === g.key) })).filter((g) => g.spots.length);
+}
+/** Site liaison first, then the rest in the chief's order. */
+export const sortContacts = (c: Contact[]) => [...c.filter((x) => x.role === 'liaison'), ...c.filter((x) => x.role !== 'liaison')];
+/** Zoomed right in (~150 m top to bottom): map symbols also show their short word. */
+export const closeUp = (latDelta: number) => latDelta > 0 && latDelta <= 0.0015;
+
+// ---- Site details in NFPA 1620's groups (short answers; the chief's own words, shown as written) ----
+/** Builder fields stay off until migration 0017 (preplans.details) is applied on the live database. */
+export const DETAILS_LIVE = false;
+export type DetailGroup = 'site' | 'occupants' | 'water' | 'hazards' | 'bess';
+export const DETAIL_GROUPS: { key: DetailGroup; label: string }[] = [
+  { key: 'site', label: 'Site and building' },
+  { key: 'occupants', label: 'Occupants' },
+  { key: 'water', label: 'Water supply and fire protection' },
+  { key: 'hazards', label: 'Special hazards' },
+  { key: 'bess', label: 'Battery / charging site' },
+];
+export const DETAIL_FIELDS = [
+  { key: 'construction', group: 'site', label: 'Construction type', options: ['Type I', 'Type II', 'Type III', 'Type IV', 'Type V'] },
+  { key: 'stories', group: 'site', label: 'Stories' },
+  { key: 'access_note', group: 'site', label: 'Access' },
+  { key: 'occupancy', group: 'occupants', label: 'Occupancy' },
+  { key: 'life_hazard', group: 'occupants', label: 'Life hazard' },
+  { key: 'sprinklered', group: 'water', label: 'Sprinklered', options: ['Yes', 'Partial', 'No'] },
+  { key: 'alarm', group: 'water', label: 'Fire alarm', options: ['Yes', 'No'] },
+  { key: 'water_note', group: 'water', label: 'Water supply' },
+  { key: 'hazards', group: 'hazards', label: 'Hazards' },
+  { key: 'bess_chem', group: 'bess', label: 'Battery chemistry' },
+  { key: 'bess_make', group: 'bess', label: 'Make / model' },
+  { key: 'bess_kwh', group: 'bess', label: 'Size (kWh)' },
+  { key: 'bess_shutdown', group: 'bess', label: 'Shut down / isolate' },
+  { key: 'bess_after', group: 'bess', label: 'Who removes damaged equipment' },
+] as const satisfies readonly { key: string; group: DetailGroup; label: string; options?: readonly string[] }[];
+export type DetailKey = (typeof DETAIL_FIELDS)[number]['key'];
+export type PreplanDetails = Partial<Record<DetailKey, string>>;
+export const DETAIL_MAX = 300; // characters per answer
+/** Filled answers, in NFPA group order, for showing on scene. Unknown keys and blanks are left out. */
+export function detailRows(d: PreplanDetails | null | undefined): { key: DetailKey; group: DetailGroup; label: string; value: string }[] {
+  if (!d) return [];
+  return DETAIL_FIELDS.filter((f) => (d[f.key] ?? '').trim()).map((f) => ({ key: f.key, group: f.group, label: f.label, value: d[f.key]!.trim() }));
 }

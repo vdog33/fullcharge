@@ -10,7 +10,7 @@ import { PreplanPanel } from '../../src/components/PreplanPanel';
 import { SpotPhoto } from '../../src/components/SpotPhoto';
 import { PreplanMarks } from '../../src/components/PreplanMarks';
 import { approvePreplan, canEditPreplan, deletePreplan, getPreplan } from '../../src/lib/preplans';
-import { markLevel, Preplan, Spot } from '../../src/lib/preplans-core';
+import { closeUp, markLevel, Preplan, Spot } from '../../src/lib/preplans-core';
 import { regionFor } from '../../src/lib/geo';
 import { C, S } from '../../src/theme';
 
@@ -42,7 +42,7 @@ export default function PreplanPage() {
       <MapView ref={map} style={{ flex: 1 }} mapType="hybrid" initialRegion={regionFor(p, 150)} rotateEnabled={false} pitchEnabled={false}
         showsPointsOfInterest={false} userInterfaceStyle="dark" showsUserLocation onRegionChangeComplete={(rg) => setLatDelta(rg.latitudeDelta)}>
         <PreplanMarks list={[p]} detailId={p.id} level={markLevel(latDelta)} onSpot={(s) => { setFocusSpot(s.id); setPhoto(s); }}
-          pxPerDegLat={mapPx && latDelta > 0 ? mapPx / latDelta : undefined} focusSpot={focusSpot} />
+          pxPerDegLat={mapPx && latDelta > 0 ? mapPx / latDelta : undefined} focusSpot={focusSpot} close={closeUp(latDelta)} />
       </MapView>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
     </View>

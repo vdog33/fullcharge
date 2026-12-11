@@ -10,7 +10,7 @@ import MapView from 'react-native-maps';
 import { Btn, Chips, H2, Input, Muted, Notice } from '../../src/components/ui';
 import { SitePin, SpotPin } from '../../src/components/PreplanMarks';
 import { getPreplan, savePreplan } from '../../src/lib/preplans';
-import { checkPreplan, Contact, Media, newSpotId, PREPLAN_KINDS, PreplanKind, Spot, SPOT_KINDS, SpotKind, spotKind } from '../../src/lib/preplans-core';
+import { checkPreplan, Contact, DETAIL_FIELDS, DETAIL_GROUPS, DETAIL_MAX, DETAILS_LIVE, Media, newSpotId, PREPLAN_KINDS, PreplanDetails, PreplanKind, Spot, SPOT_KINDS, SpotKind, spotKind } from '../../src/lib/preplans-core';
 import { lastFix, quickFix, sharpen } from '../../src/lib/here';
 import { addSpotPhoto, localUri, removeMedia } from '../../src/lib/preplan-media';
 import { LatLng, regionFor } from '../../src/lib/geo';
@@ -34,6 +34,7 @@ export default function PreplanEdit() {
   const [site, setSite] = useState<LatLng | null>(null);
   const [spots, setSpots] = useState<Spot[]>([]);
   const [contacts, setContacts] = useState<Contact[]>([]);
+  const [details, setDetails] = useState<PreplanDetails>({});
   const [notes, setNotes] = useState('');
   const [mode, setMode] = useState<Mode>('site');
   const [start, setStart] = useState<LatLng | null>(lastFix());
@@ -49,7 +50,7 @@ export default function PreplanEdit() {
     if (id) getPreplan(id).then((p) => {
       if (p) {
         setDeptId(p.department_id ?? null); setGroupId(p.group_id ?? null); setName(p.name); setKind(p.kind); setAddress(p.address); setSite({ lat: p.lat, lng: p.lng });
-        setSpots(p.spots); setContacts(p.contacts); setNotes(p.notes); setDocs(p.docs ?? []); setStart({ lat: p.lat, lng: p.lng }); setMode('elec_shutoff');
+        setSpots(p.spots); setContacts(p.contacts); setDetails(p.details ?? {}); setNotes(p.notes); setDocs(p.docs ?? []); setStart({ lat: p.lat, lng: p.lng }); setMode('elec_shutoff');
       }
       setLoaded(true);
     });
@@ -67,7 +68,7 @@ export default function PreplanEdit() {
   /** Save the draft (quietly, without leaving) — photos need the preplan to exist first. */
   async function saveDraft(overrides: { spots?: Spot[]; site?: LatLng } = {}): Promise<string | null> {
     const at = overrides.site ?? site;
-    const draft = { name, kind, address, lat: at?.lat ?? 0, lng: at?.lng ?? 0, notes, spots: overrides.spots ?? spots, contacts, docs };
+    const draft = { name, kind, address, lat: at?.lat ?? 0, lng: at?.lng ?? 0, notes, spots: overrides.spots ?? spots, contacts, docs, details };
     const bad = checkPreplan(draft);
     setProblems(bad);
     if (bad.length) return null;
@@ -172,10 +173,26 @@ export default function PreplanEdit() {
         <View key={i} style={{ gap: S.sm, borderWidth: 2, borderColor: C.line, borderRadius: 10, padding: 10 }}>
           <Input label="Who" value={c.label} onChangeText={(t) => setContact(i, { label: t })} placeholder="e.g. Facility control room 24/7" />
           <Input label="Phone" value={c.phone} onChangeText={(t) => setContact(i, { phone: t })} placeholder="(760) 555-0100" keyboardType="phone-pad" />
+          <Chips label="Role" options={[{ key: 'liaison', label: 'Site liaison (knows how the site runs)' }, { key: '', label: 'Other contact' }]}
+            value={c.role ?? ''} onChange={(k) => setContact(i, { role: k === 'liaison' ? 'liaison' : undefined })} />
           <Btn tone="danger" size="sm" icon="x" label="Remove this contact" onPress={() => setContacts((l) => l.filter((_x, j) => j !== i))} />
         </View>
       ))}
       {contacts.length < 12 && <Btn tone="outline" icon="plus" label="Add a contact" onPress={() => setContacts((l) => [...l, { label: '', phone: '' }])} />}
+
+      {/* Site details in NFPA 1620's groups — off until migration 0017 is on the live database. */}
+      {DETAILS_LIVE && <>
+        <H2 sub="Short answers, NFPA preplan groups. Leave blank what doesn't apply." icon="pin">Site details</H2>
+        {DETAIL_GROUPS.filter((g) => g.key !== 'bess' || kind === 'bess' || kind === 'charging').map((g) => (
+          <View key={g.key} style={{ gap: S.sm }}>
+            <Muted>{g.label}</Muted>
+            {DETAIL_FIELDS.filter((f) => f.group === g.key).map((f) => 'options' in f
+              ? <Chips key={f.key} label={f.label} options={f.options.map((o) => ({ key: o, label: o }))} value={details[f.key]}
+                  onChange={(o) => setDetails((d) => ({ ...d, [f.key]: d[f.key] === o ? '' : o }))} />
+              : <Input key={f.key} label={f.label} value={details[f.key] ?? ''} maxLength={DETAIL_MAX} onChangeText={(t) => setDetails((d) => ({ ...d, [f.key]: t }))} />)}
+          </View>
+        ))}
+      </>}
 
       <H2 sub="What crews need on arrival. Your words — shown as written." icon="doc">Notes</H2>
       <Input label="Notes" value={notes} onChangeText={setNotes} multiline placeholder="Access, hazards, water supply, who meets you…" />

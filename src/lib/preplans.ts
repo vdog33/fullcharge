@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 import { OPEN_ZONE, OPEN_ZONE_ID } from './zone-share';
 import { myDepartments } from './departments';
-import { allMediaOf } from './preplans-core';
+import { allMediaOf, DETAILS_LIVE } from './preplans-core';
 import type { Preplan } from './preplans-core';
 import { syncPreplanMedia } from './preplan-media';
 
@@ -56,7 +56,9 @@ export async function savePreplan(p: Draft): Promise<Preplan> {
   const { data: u } = await sb.auth.getUser();
   if (!u.user && p.group_id !== OPEN_ZONE_ID) throw new Error('Sign in first (Settings) — only department chiefs can add preplans.');
   const row = { department_id: p.department_id ?? null, group_id: p.department_id ? null : p.group_id ?? null, kind: p.kind, name: p.name.trim(), address: p.address.trim(), lat: p.lat, lng: p.lng,
-    notes: p.notes, spots: p.spots, docs: p.docs ?? [], contacts: p.contacts.map((c) => ({ label: c.label.trim(), phone: c.phone.trim() })) };
+    notes: p.notes, spots: p.spots, docs: p.docs ?? [], contacts: p.contacts.map((c) => ({ label: c.label.trim(), phone: c.phone.trim(), ...(c.role ? { role: c.role } : {}) })),
+    // Site details only once migration 0017 (preplans.details) is on the live database.
+    ...(DETAILS_LIVE ? { details: p.details ?? {} } : {}) };
   const q = p.id
     ? sb.from('preplans').update({ ...row, status: 'draft' }).eq('id', p.id).select('*').single()
     : sb.from('preplans').insert({ ...row, created_by: u.user?.id ?? null }).select('*').single();

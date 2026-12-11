@@ -7,24 +7,31 @@ import { labelSpots, MarkLevel, Preplan, sortSpots, spotKind, Spot } from '../li
 import { Icon } from './Icon';
 import { C, F } from '../theme';
 
-export function SpotPin({ spot, big, onPress, draggable, onDragEnd }: {
-  spot: Spot; big?: boolean; onPress?: () => void; draggable?: boolean; onDragEnd?: (lat: number, lng: number) => void;
+/** A spot = its symbol: a letter or code in a shape (circle = water, square = everything else), NFPA 170 preplan style,
+ *  never colour alone. `word` (zoomed right in, or the spot you picked): its short word beside the symbol. */
+export function SpotPin({ spot, big, word, onPress, draggable, onDragEnd }: {
+  spot: Spot; big?: boolean; word?: boolean; onPress?: () => void; draggable?: boolean; onDragEnd?: (lat: number, lng: number) => void;
 }) {
   const k = spotKind(spot.kind);
+  const round = k.group === 'water';
+  const showWord = (word || big) && k.short !== k.sym;
+  const symSize = k.sym.length <= 2 ? 18 : 15; // one or two letters bigger, codes (EPO, FDC) smaller
   return (
-    <Marker coordinate={{ latitude: spot.lat, longitude: spot.lng }} anchor={{ x: 0.5, y: 1 }} tracksViewChanges={false}
+    <Marker coordinate={{ latitude: spot.lat, longitude: spot.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}
       onPress={onPress} draggable={draggable}
       onDragEnd={onDragEnd ? (e) => { const c = e.nativeEvent.coordinate; onDragEnd(c.latitude, c.longitude); } : undefined}
       accessibilityLabel={`${k.label}: ${spot.label}${spot.photo ? ' — tap for photo' : ''}`}>
-      <View style={{ alignItems: 'center' }}>
-        <View style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, backgroundColor: '#000', borderWidth: 2, borderColor: k.color }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: big ? 17 : 15 }}>{k.short}</Text>
-            {!!spot.photo && <Icon name="cam" size={14} color={k.color} />}
-          </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+        <View style={{ minWidth: big ? 40 : 34, height: big ? 40 : 34, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center',
+          borderRadius: round ? 20 : 6, backgroundColor: '#000', borderWidth: big ? 3 : 2, borderColor: k.color }}>
+          <Text style={{ color: k.color, fontFamily: F.black, fontSize: symSize }}>{k.sym}</Text>
         </View>
-        <View style={{ width: 2, height: 8, backgroundColor: k.color }} />
-        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: k.color, borderWidth: 1, borderColor: '#000' }} />
+        {showWord && (
+          <View style={{ paddingHorizontal: 5, paddingVertical: 1, borderRadius: 4, backgroundColor: 'rgba(0,0,0,0.8)' }}>
+            <Text style={{ color: C.text, fontFamily: F.narrowBold, fontSize: 15 }}>{k.short}</Text>
+          </View>
+        )}
+        {!!spot.photo && <Icon name="cam" size={14} color={k.color} />}
       </View>
     </Marker>
   );
@@ -75,9 +82,9 @@ export function SpotDot({ spot, onPress }: { spot: Spot; onPress?: () => void })
  *  `detailId` = the preplan you're working: its spots keep their tags a little further out, and its site tag is left off
  *  (its name is already in the panel beside the map). Tags only where there's room on screen (labelSpots) — crowded spots
  *  become coloured dots, still tappable. `pxPerDegLat` = map height px ÷ latitude shown; `focusSpot` keeps its tag. */
-export function PreplanMarks({ list, detailId, onOpen, onSpot, level = 'full', pxPerDegLat, focusSpot }: {
+export function PreplanMarks({ list, detailId, onOpen, onSpot, level = 'full', pxPerDegLat, focusSpot, close }: {
   list: Preplan[]; detailId?: string | null; onOpen?: (p: Preplan) => void; onSpot?: (s: Spot, p: Preplan) => void; level?: MarkLevel;
-  pxPerDegLat?: number; focusSpot?: string | null;
+  pxPerDegLat?: number; focusSpot?: string | null; /** zoomed right in (closeUp): symbols show their word too */ close?: boolean;
 }) {
   return (
     <>
@@ -87,12 +94,14 @@ export function PreplanMarks({ list, detailId, onOpen, onSpot, level = 'full', p
         const open = onOpen ? () => onOpen(p) : undefined;
         if (lv === 'site') return <SiteDot key={p.id} p={p} onPress={open} />;
         const spots = sortSpots(p.spots);
-        const tagged = lv === 'full' ? (pxPerDegLat ? labelSpots(spots, pxPerDegLat, { always: focusSpot }) : new Set(spots.map((x) => x.id))) : new Set<string>();
+        // Symbols are small (~36 pt): they need ~40 pt of room each; with words beside them, ~100.
+        const box = close ? { boxW: 100, boxH: 40 } : { boxW: 40, boxH: 40 };
+        const tagged = lv === 'full' ? (pxPerDegLat ? labelSpots(spots, pxPerDegLat, { ...box, always: focusSpot }) : new Set(spots.map((x) => x.id))) : new Set<string>();
         return (
           <React.Fragment key={p.id}>
             {!detail && <SitePin p={p} onPress={open} />}
             {spots.map((x) => tagged.has(x.id)
-              ? <SpotPin key={`${p.id}-${x.id}`} spot={x} big={detail && x.id === focusSpot} onPress={onSpot ? () => onSpot(x, p) : undefined} />
+              ? <SpotPin key={`${p.id}-${x.id}`} spot={x} big={detail && x.id === focusSpot} word={close} onPress={onSpot ? () => onSpot(x, p) : undefined} />
               : <SpotDot key={`${p.id}-${x.id}`} spot={x} onPress={onSpot ? () => onSpot(x, p) : undefined} />)}
           </React.Fragment>
         );

@@ -28,3 +28,9 @@ export const Empty: S = { render: () => <View style={{ maxWidth: 560 }}><Preplan
 // Spot photo viewer, "no photo" state (the photo states need a device / storage).
 import { SpotPhoto } from './SpotPhoto';
 export const SpotPhotoNone: S = { name: 'Spot photo — no photo', render: () => <SpotPhoto spot={sample.spots[0]} onClose={() => {}} /> };
+
+// Quick view + site liaison + NFPA site details (sample, made up).
+export const WithSiteDetails: S = { name: 'Quick view, liaison, site details', render: () => <View style={{ maxWidth: 560 }}><PreplanPanel p={{ ...sample, kind: 'bess', approved_at: '2026-12-01T12:00:00Z',
+  contacts: [{ label: 'Site operator 24/7', phone: '(555) 555-0100', role: 'liaison' }, ...sample.contacts],
+  spots: [...sample.spots, { id: '4', kind: 'hydrant', label: 'Hydrant — Main St', lat: 33.2, lng: -117.24 }, { id: '5', kind: 'riser', label: 'Riser room', lat: 33.2, lng: -117.24 }],
+  details: { construction: 'Type II', sprinklered: 'Yes', bess_chem: 'LFP', bess_kwh: '2,000', bess_shutdown: 'EPO at the north gate, then call the operator.' } }} /></View> };
