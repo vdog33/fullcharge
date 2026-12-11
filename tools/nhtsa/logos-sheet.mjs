@@ -193,6 +193,7 @@ if (MODE === 'find') {
       }
       const out = `out/pages/${slug(make)}-${i + 1}-p${pg}.jpg`;
       await sharp(m.data).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${grid}</svg>`) }]).jpeg({ quality: 70 }).toFile(out);
+      await sharp(file).flatten({ background: '#fff' }).resize({ width: 1000 }).jpeg({ quality: 72 }).toFile(out.replace('.jpg', '-clean.jpg')); // for the crop page
       index.push(`${make}\tdoc ${i + 1}\tpage ${pg}\t${g.docType}\t${g.title ?? g.model ?? ''}\t${out}`);
       json.push({ make, doc: i + 1, page: pg, type: g.docType, title: g.title ?? g.model ?? '', file: out.replace('out/pages/', '') });
     }
