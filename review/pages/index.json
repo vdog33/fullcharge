@@ -88,140 +88,12 @@
   "file": "endera-3-p2.jpg"
  },
  {
-  "make": "Fisker",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "Karma Electric",
-  "file": "fisker-1-p1.jpg"
- },
- {
-  "make": "Fisker",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "Karma Electric",
-  "file": "fisker-1-p2.jpg"
- },
- {
-  "make": "Fisker",
-  "doc": 2,
-  "page": 1,
-  "type": "erg",
-  "title": "Ocean Electric",
-  "file": "fisker-2-p1.jpg"
- },
- {
-  "make": "Fisker",
-  "doc": 2,
-  "page": 2,
-  "type": "erg",
-  "title": "Ocean Electric",
-  "file": "fisker-2-p2.jpg"
- },
- {
   "make": "Hyzon",
   "doc": 1,
   "page": 1,
   "type": "rescue_sheet",
   "title": "Hyzon",
   "file": "hyzon-1-p1.jpg"
- },
- {
-  "make": "Karma",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "GS-6 (PHEV)",
-  "file": "karma-1-p1.jpg"
- },
- {
-  "make": "Karma",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "GS-6 (PHEV)",
-  "file": "karma-1-p2.jpg"
- },
- {
-  "make": "Karma",
-  "doc": 2,
-  "page": 1,
-  "type": "erg",
-  "title": "Revero",
-  "file": "karma-2-p1.jpg"
- },
- {
-  "make": "Karma",
-  "doc": 2,
-  "page": 2,
-  "type": "erg",
-  "title": "Revero",
-  "file": "karma-2-p2.jpg"
- },
- {
-  "make": "Karma",
-  "doc": 3,
-  "page": 1,
-  "type": "erg",
-  "title": "Revero",
-  "file": "karma-3-p1.jpg"
- },
- {
-  "make": "Karma",
-  "doc": 3,
-  "page": 2,
-  "type": "erg",
-  "title": "Revero",
-  "file": "karma-3-p2.jpg"
- },
- {
-  "make": "Mercury",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "Mariner",
-  "file": "mercury-1-p1.jpg"
- },
- {
-  "make": "Mercury",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "Mariner",
-  "file": "mercury-1-p2.jpg"
- },
- {
-  "make": "Mercury",
-  "doc": 2,
-  "page": 1,
-  "type": "erg",
-  "title": "Mariner",
-  "file": "mercury-2-p1.jpg"
- },
- {
-  "make": "Mercury",
-  "doc": 2,
-  "page": 2,
-  "type": "erg",
-  "title": "Mariner",
-  "file": "mercury-2-p2.jpg"
- },
- {
-  "make": "Mercury",
-  "doc": 3,
-  "page": 1,
-  "type": "erg",
-  "title": "Mariner",
-  "file": "mercury-3-p1.jpg"
- },
- {
-  "make": "Mercury",
-  "doc": 3,
-  "page": 2,
-  "type": "erg",
-  "title": "Mariner",
-  "file": "mercury-3-p2.jpg"
  },
  {
   "make": "Ohmio",
@@ -238,22 +110,6 @@
   "type": "erg",
   "title": "Lift",
   "file": "ohmio-1-p2.jpg"
- },
- {
-  "make": "Optimal",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "Optimal-EV Electric Vehicles",
-  "file": "optimal-1-p1.jpg"
- },
- {
-  "make": "Optimal",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "Optimal-EV Electric Vehicles",
-  "file": "optimal-1-p2.jpg"
  },
  {
   "make": "SEA Electric",
@@ -302,85 +158,5 @@
   "type": "erg",
   "title": "SEA 5E",
   "file": "sea-electric-3-p2.jpg"
- },
- {
-  "make": "Tico",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "Pro-Spotter",
-  "file": "tico-1-p1.jpg"
- },
- {
-  "make": "Tico",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "Pro-Spotter",
-  "file": "tico-1-p2.jpg"
- },
- {
-  "make": "Tico",
-  "doc": 2,
-  "page": 1,
-  "type": "erg",
-  "title": "Pro-Spotter",
-  "file": "tico-2-p1.jpg"
- },
- {
-  "make": "Tico",
-  "doc": 2,
-  "page": 2,
-  "type": "erg",
-  "title": "Pro-Spotter",
-  "file": "tico-2-p2.jpg"
- },
- {
-  "make": "Volcon",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "Stag 4-DOOR UTV",
-  "file": "volcon-1-p1.jpg"
- },
- {
-  "make": "Volcon",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "Stag 4-DOOR UTV",
-  "file": "volcon-1-p2.jpg"
- },
- {
-  "make": "Windrose",
-  "doc": 1,
-  "page": 1,
-  "type": "erg",
-  "title": "R500",
-  "file": "windrose-1-p1.jpg"
- },
- {
-  "make": "Windrose",
-  "doc": 1,
-  "page": 2,
-  "type": "erg",
-  "title": "R500",
-  "file": "windrose-1-p2.jpg"
- },
- {
-  "make": "Windrose",
-  "doc": 2,
-  "page": 1,
-  "type": "erg",
-  "title": "R700",
-  "file": "windrose-2-p1.jpg"
- },
- {
-  "make": "Windrose",
-  "doc": 2,
-  "page": 2,
-  "type": "erg",
-  "title": "R700",
-  "file": "windrose-2-p2.jpg"
  }
 ]

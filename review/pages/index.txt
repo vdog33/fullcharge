@@ -9,40 +9,12 @@ Endera	doc 2	page 1	erg	Extended Range-Charge Port ON L/s OF Grill	out/pages/end
 Endera	doc 2	page 2	erg	Extended Range-Charge Port ON L/s OF Grill	out/pages/endera-2-p2.jpg
 Endera	doc 3	page 1	erg	Motiv Drive-Charge Port Behind Left Rear Tires	out/pages/endera-3-p1.jpg
 Endera	doc 3	page 2	erg	Motiv Drive-Charge Port Behind Left Rear Tires	out/pages/endera-3-p2.jpg
-Fisker	doc 1	page 1	erg	Karma Electric	out/pages/fisker-1-p1.jpg
-Fisker	doc 1	page 2	erg	Karma Electric	out/pages/fisker-1-p2.jpg
-Fisker	doc 2	page 1	erg	Ocean Electric	out/pages/fisker-2-p1.jpg
-Fisker	doc 2	page 2	erg	Ocean Electric	out/pages/fisker-2-p2.jpg
 Hyzon	doc 1	page 1	rescue_sheet	Hyzon	out/pages/hyzon-1-p1.jpg
-Karma	doc 1	page 1	erg	GS-6 (PHEV)	out/pages/karma-1-p1.jpg
-Karma	doc 1	page 2	erg	GS-6 (PHEV)	out/pages/karma-1-p2.jpg
-Karma	doc 2	page 1	erg	Revero	out/pages/karma-2-p1.jpg
-Karma	doc 2	page 2	erg	Revero	out/pages/karma-2-p2.jpg
-Karma	doc 3	page 1	erg	Revero	out/pages/karma-3-p1.jpg
-Karma	doc 3	page 2	erg	Revero	out/pages/karma-3-p2.jpg
-Mercury	doc 1	page 1	erg	Mariner	out/pages/mercury-1-p1.jpg
-Mercury	doc 1	page 2	erg	Mariner	out/pages/mercury-1-p2.jpg
-Mercury	doc 2	page 1	erg	Mariner	out/pages/mercury-2-p1.jpg
-Mercury	doc 2	page 2	erg	Mariner	out/pages/mercury-2-p2.jpg
-Mercury	doc 3	page 1	erg	Mariner	out/pages/mercury-3-p1.jpg
-Mercury	doc 3	page 2	erg	Mariner	out/pages/mercury-3-p2.jpg
 Ohmio	doc 1	page 1	erg	Lift	out/pages/ohmio-1-p1.jpg
 Ohmio	doc 1	page 2	erg	Lift	out/pages/ohmio-1-p2.jpg
-Optimal	doc 1	page 1	erg	Optimal-EV Electric Vehicles	out/pages/optimal-1-p1.jpg
-Optimal	doc 1	page 2	erg	Optimal-EV Electric Vehicles	out/pages/optimal-1-p2.jpg
 SEA Electric	doc 1	page 1	erg	Hino 195 EV	out/pages/sea-electric-1-p1.jpg
 SEA Electric	doc 1	page 2	erg	Hino 195 EV	out/pages/sea-electric-1-p2.jpg
 SEA Electric	doc 2	page 1	erg	Hino M5 EV	out/pages/sea-electric-2-p1.jpg
 SEA Electric	doc 2	page 2	erg	Hino M5 EV	out/pages/sea-electric-2-p2.jpg
 SEA Electric	doc 3	page 1	erg	SEA 5E	out/pages/sea-electric-3-p1.jpg
 SEA Electric	doc 3	page 2	erg	SEA 5E	out/pages/sea-electric-3-p2.jpg
-Tico	doc 1	page 1	erg	Pro-Spotter	out/pages/tico-1-p1.jpg
-Tico	doc 1	page 2	erg	Pro-Spotter	out/pages/tico-1-p2.jpg
-Tico	doc 2	page 1	erg	Pro-Spotter	out/pages/tico-2-p1.jpg
-Tico	doc 2	page 2	erg	Pro-Spotter	out/pages/tico-2-p2.jpg
-Volcon	doc 1	page 1	erg	Stag 4-DOOR UTV	out/pages/volcon-1-p1.jpg
-Volcon	doc 1	page 2	erg	Stag 4-DOOR UTV	out/pages/volcon-1-p2.jpg
-Windrose	doc 1	page 1	erg	R500	out/pages/windrose-1-p1.jpg
-Windrose	doc 1	page 2	erg	R500	out/pages/windrose-1-p2.jpg
-Windrose	doc 2	page 1	erg	R700	out/pages/windrose-2-p1.jpg
-Windrose	doc 2	page 2	erg	R700	out/pages/windrose-2-p2.jpg
