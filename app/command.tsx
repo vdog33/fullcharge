@@ -3,7 +3,7 @@
 // scene updates every phone viewing it. On a phone the same parts stack with a switch.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Alert, PanResponder, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Modal, PanResponder, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Btn, Bullets, Chips, Input, Label, Muted, Seg, st } from '../src/components/ui';
@@ -14,6 +14,7 @@ import { SheetZoom } from '../src/components/SheetZoom';
 import { getWeather, Weather } from '../src/lib/weather';
 import { Checkin, checkIn, CheckStatus, deviceId, listCheckins, watchCheckins } from '../src/lib/checkins';
 import { ShareToZoneBtn } from '../src/components/ShareToZoneBtn';
+import { HazmatTeam, HazmatRequest, hazmatTeams, requestHazmat, requestsFor } from '../src/lib/hazmat-request';
 import { PreplanMarks } from '../src/components/PreplanMarks';
 import { PreplanPanel } from '../src/components/PreplanPanel';
 import { SpotPhoto } from '../src/components/SpotPhoto';
@@ -220,6 +221,25 @@ export default function Command() {
   const windDeg = focus.windFrom ?? wx?.windFromDeg ?? null;
   const windFromWx = focus.windFrom == null && windDeg != null;
 
+  // Hazmat: requested teams on this shared scene, and the picker to request one.
+  const [hzReqs, setHzReqs] = useState<HazmatRequest[]>([]);
+  const [hzPick, setHzPick] = useState<HazmatTeam[] | null>(null);
+  useEffect(() => {
+    if (!live?.id) { setHzReqs([]); return; }
+    const load = () => requestsFor(live.id).then(setHzReqs).catch(() => {});
+    load(); const t = setInterval(load, 30000); return () => clearInterval(t);
+  }, [live?.id]);
+  async function openHazmat() {
+    try { const t = await hazmatTeams(); if (!t.length) { setErr('No hazmat teams are set up in FULLCHARGE yet. A hazmat team\'s chief turns it on in Admin.'); return; } setHzPick(t); }
+    catch (e) { setErr((e as Error).message); }
+  }
+  function pickHazmat(t: HazmatTeam) {
+    Alert.alert(`Request ${t.name}?`, 'They get an alert and can open this scene — map, zone, wind, cut sheet — until it ends. This does not dispatch them: still request through dispatch.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Request', onPress: async () => { try { await requestHazmat(live!.id, t.id); setHzPick(null); setHzReqs(await requestsFor(live!.id)); } catch (e) { setErr((e as Error).message); } } },
+    ]);
+  }
+
   // Who's on this scene — live.
   useEffect(() => {
     if (!live?.id) { setChecks([]); return; }
@@ -366,6 +386,38 @@ export default function Command() {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, paddingHorizontal: S.md, paddingBottom: 6 }}>{whoChips}</View>
   ) : null;
 
+  // Hazmat row (shared, live scenes): who's been requested, and Request hazmat. Black with a yellow icon —
+  // secondary, never competing with Share to zone. Worded so it's never mistaken for dispatch.
+  const hazmatBar = live && live.status === 'active' ? (
+    <View style={{ marginHorizontal: S.md, marginBottom: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+      {hzReqs.length > 0 && (
+        <Text style={{ color: C.hazmat, fontFamily: F.display, fontSize: 15, flexShrink: 1 }}>
+          HAZMAT REQUESTED · {hzReqs.map((h) => `${h.name} ${ago(h.created_at)}`).join(' · ')} (app only — not dispatch)
+        </Text>
+      )}
+      <View style={{ marginLeft: hzReqs.length ? 'auto' : undefined }}>
+        <Btn size="sm" tone="neutral" accent="yellow" icon="warn" label={hzReqs.length ? 'Request another team' : 'Request hazmat'} onPress={openHazmat} />
+      </View>
+    </View>
+  ) : null;
+  const hazmatPicker = hzPick ? (
+    <Modal visible transparent animationType="fade" onRequestClose={() => setHzPick(null)} supportedOrientations={['portrait', 'landscape']}>
+      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: S.lg }}>
+        <View style={{ backgroundColor: C.surface, borderRadius: R.card, padding: S.md, gap: S.sm, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+          <Text style={{ color: C.text, fontFamily: F.display, fontSize: 22 }}>Request which hazmat team?</Text>
+          <Muted>They get an alert and see this scene until it ends. Still request them through dispatch.</Muted>
+          <ScrollView style={{ maxHeight: 360 }} contentContainerStyle={{ gap: S.sm }}>
+            {hzPick.map((t) => {
+              const done = hzReqs.some((h) => h.department_id === t.id);
+              return <Btn key={t.id} tone="neutral" accent="yellow" icon="warn" label={t.name} sub={done ? 'Already requested' : undefined} disabled={done} reason="Already requested on this scene." onPress={() => pickHazmat(t)} />;
+            })}
+          </ScrollView>
+          <Btn tone="outline" label="Cancel" onPress={() => setHzPick(null)} />
+        </View>
+      </View>
+    </Modal>
+  ) : null;
+
   // Preplans: marks within 2 km of the scene on the map; a banner when the scene is at a preplanned site.
   const near = focus.at ? nearbyPreplans<Preplan>(preplans, focus.at, 300) : [];
   const offer = !focus.preplan ? near[0] : undefined;
@@ -470,6 +522,8 @@ export default function Command() {
       {ask}
       {tiles}
       {preplanBar}
+      {hazmatBar}
+      {hazmatPicker}
       {!!err && <Text style={{ color: C.redText, paddingHorizontal: S.md }}>{err}</Text>}
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', paddingLeft: Math.max(S.md, insets.left), paddingRight: Math.max(S.md, insets.right), paddingBottom: Math.max(8, insets.bottom) }}
         onLayout={(e) => { rowW.current = e.nativeEvent.layout.width; }}>
@@ -496,6 +550,8 @@ export default function Command() {
       {ask}
       {tiles}
       {preplanBar}
+      {hazmatBar}
+      {hazmatPicker}
       {!!err && <Text style={{ color: C.redText, paddingHorizontal: S.md }}>{err}</Text>}
       <View style={{ paddingHorizontal: S.md, paddingBottom: 6, flexDirection: 'row', gap: 8, alignItems: 'center' }}>
         <View style={{ flex: 1 }}><Seg label="Show" options={['Map', ...rightOpts] as Pane[]} value={shown} onChange={setPane} /></View>

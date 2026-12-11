@@ -17,6 +17,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 import { listenForTaps, registerPush } from '../src/lib/push';
 import { ensureErgPdfs } from '../src/lib/erg-pdfs';
+import { ensureVinDb } from '../src/lib/vin-offline';
 
 export default function Root() {
   useEffect(() => { registerPush(); return listenForTaps(); }, []);
@@ -24,6 +25,7 @@ export default function Root() {
   useEffect(() => {
     loadPacks().then(() => ensureIndex()).then(() => resumeInterrupted()).catch(() => {});
     ensureErgPdfs().catch(() => {}); // ERG guide PDFs onto the phone the first time there's signal
+    ensureVinDb().catch(() => {}); // offline VIN decoder (5.5 MB) the first time there's signal; refreshed monthly
     ensureBessCatalog().catch(() => {});
     warm(); // maps open on your spot at once
   }, []);

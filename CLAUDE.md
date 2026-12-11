@@ -79,6 +79,9 @@ This section is the design system. When the owner asks to "update the design gui
 - Store no patient information and no names. Shared scenes and check-ins are deleted within 24 hours.
 - Personal phones never show a unit on shared scenes — only an anonymous per-department count ("Vista 2").
 - Scene check-ins are not dispatch / Tablet Command data; never word them as if they were.
+- Hazmat is requested per scene, never given the whole zone: an officer on a shared scene taps Request hazmat and
+  picks a hazmat team (a department whose chief turned on "We're a hazmat team"). The team gets an alert and sees that
+  scene until it ends. It is not dispatch — always say "still request through dispatch".
 - Preplans (target hazards, charging sites, BESS) are the chief's own words and marks: never AI-written or AI-edited.
   Drafts never show on scene; any edit to an approved preplan sends it back to draft until a chief approves it again.
   Contacts are roles ("Control room 24/7"), not personal names.

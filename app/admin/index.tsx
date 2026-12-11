@@ -11,7 +11,7 @@ import { Btn, Card, Chips, Disclose, H1, H2, Input, LinkRow, Muted, Notice, Pill
 import { useAuth } from '../../src/lib/auth';
 import { ADMIN_WEB_URL, adminZones, Member, newInvite, removeMember, renameZone, setAdmin, zoneMembers } from '../../src/lib/admin';
 import { createDepartment, Department, DeptMember, deptJoinZone, deptLeaveZone, deptMembers, joinDepartment, myDepartments, newDeptCode,
-  removeDeptMember, renameDept, setDeptAdmin } from '../../src/lib/departments';
+  removeDeptMember, renameDept, setDeptAdmin, setDeptHazmat } from '../../src/lib/departments';
 import { refreshPreplans } from '../../src/lib/preplans';
 import { Preplan } from '../../src/lib/preplans-core';
 import { supabase } from '../../src/lib/supabase';
@@ -104,6 +104,15 @@ export default function Admin() {
           <View style={{ flexGrow: 1, flexBasis: 150 }}><Btn tone="danger" icon="x" label="New code" sub="Old code stops working"
             onPress={() => confirm('Make a new code?', 'The old code stops working. People already in the department stay in.', 'New code', () => newDeptCode(dept.id))} /></View>
         </View>
+      </Card>
+
+      <H2 icon="warn" sub="Turn on if your department is a hazmat team. Officers on a shared scene can then request you; your people get an alert and see that scene until it ends.">Hazmat team</H2>
+      <Card>
+        <Text style={[st.body, { fontWeight: '700' }]}>{dept.is_hazmat ? 'Yes — we take hazmat requests' : 'No — not a hazmat team'}</Text>
+        <Btn tone="outline" icon={dept.is_hazmat ? 'x' : 'check'} label={dept.is_hazmat ? 'Stop taking hazmat requests' : "We're a hazmat team"}
+          onPress={() => confirm(dept.is_hazmat ? 'Stop taking hazmat requests?' : 'Take hazmat requests?',
+            dept.is_hazmat ? 'Officers can no longer request your team on their scenes.' : `${dept.name} shows in "Request hazmat" on every shared scene in FULLCHARGE.`,
+            dept.is_hazmat ? 'Stop' : 'Turn on', () => setDeptHazmat(dept.id, !dept.is_hazmat))} />
       </Card>
 
       <H2 icon="pin" sub="Everyone in these zones gets your approved preplans, and your people get theirs and the zone's scenes.">Zones {dept.zones.length}</H2>

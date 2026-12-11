@@ -44,3 +44,14 @@ export async function decodeVinOffline(vin: string, year: number | null): Promis
   const d = await load();
   return d ? decodeOffline(d, vin, year) : null;
 }
+
+/** At app start: get the offline VIN decoder onto the phone the first time there's signal, and refresh it when
+ *  it's more than ~5 weeks old (NHTSA publishes monthly). Quiet — never blocks, never shows an error. */
+const REFRESH_DAYS = 35;
+export async function ensureVinDb(): Promise<void> {
+  if (USE_MOCKS || !BACKEND_READY) return;
+  const i = await FS.getInfoAsync(FILE).catch(() => null);
+  const ageDays = i?.exists ? (Date.now() / 1000 - ((i as { modificationTime?: number }).modificationTime ?? 0)) / 86400 : Infinity;
+  if (ageDays < REFRESH_DAYS) return;
+  await downloadVinDb().catch(() => {});
+}

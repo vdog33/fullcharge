@@ -7,6 +7,7 @@ import { BETA } from '../config';
 import { myPushToken } from './push';
 import { checkIn } from './checkins';
 import { myDepartments } from './departments';
+import { requestedToMe } from './hazmat-request';
 
 /** BETA: one open test zone — no sign-in, no code; everyone on the beta sees and can update every scene in it.
  *  (supabase/migrations/0007_open_test_zone.sql). Invite-only groups still work alongside it for signed-in users. */
@@ -54,8 +55,11 @@ export async function leaveZone(groupId: string) {
 }
 
 export async function liveIncidents(groupIds: string[]): Promise<Incident[]> {
-  if (!groupIds.length) return [];
-  const { data, error } = await need().from('zone_incidents').select('*').in('group_id', groupIds)
+  // + scenes my hazmat team was requested to (any zone) — the database only returns the ones I may see
+  const requested = await requestedToMe().catch(() => [] as string[]);
+  if (!groupIds.length && !requested.length) return [];
+  const where = [groupIds.length ? `group_id.in.(${groupIds.join(',')})` : '', requested.length ? `id.in.(${requested.join(',')})` : ''].filter(Boolean).join(',');
+  const { data, error } = await need().from('zone_incidents').select('*').or(where)
     .eq('status', 'active').gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(50);
   msg(error);
   return (data ?? []) as Incident[];

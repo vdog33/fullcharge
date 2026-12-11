@@ -3,7 +3,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 
-export type Department = { id: string; name: string; join_code: string; is_admin: boolean; zones: { id: string; name: string }[] };
+export type Department = { id: string; name: string; join_code: string; is_admin: boolean; zones: { id: string; name: string }[]; is_hazmat?: boolean };
 export type DeptMember = { user_id: string; email: string; is_admin: boolean; joined_at: string };
 
 const CACHE = 'fullcharge.myDepartments.v1';
@@ -45,3 +45,4 @@ export async function setDeptAdmin(deptId: string, userId: string, admin: boolea
 export async function removeDeptMember(deptId: string, userId: string) { const { error } = await need().rpc('dept_remove_member', { p_department: deptId, p_user: userId }); msg(error); }
 export async function newDeptCode(deptId: string): Promise<string> { const { data, error } = await need().rpc('dept_new_code', { p_department: deptId }); msg(error); return data as string; }
 export async function renameDept(deptId: string, name: string) { const { error } = await need().rpc('dept_rename', { p_department: deptId, p_name: name }); msg(error); }
+export async function setDeptHazmat(deptId: string, hazmat: boolean) { const { error } = await need().rpc('dept_set_hazmat', { p_department: deptId, p_hazmat: hazmat }); msg(error); }
