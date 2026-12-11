@@ -14,7 +14,7 @@ let teamsCache: HazmatTeam[] = [];
 export async function hazmatTeams(): Promise<HazmatTeam[]> {
   const sb = need();
   const { data: u } = await sb.auth.getUser();
-  if (!u.user) throw new Error('Sign in first (Settings) to request hazmat.');
+  if (!u.user) throw new Error('Sign in first (Settings) to send a scene to hazmat.');
   const { data, error } = await sb.rpc('hazmat_teams'); msg(error);
   teamsCache = (data ?? []) as HazmatTeam[];
   return teamsCache;

@@ -234,9 +234,9 @@ export default function Command() {
     catch (e) { setErr((e as Error).message); }
   }
   function pickHazmat(t: HazmatTeam) {
-    Alert.alert(`Request ${t.name}?`, 'They get an alert and can open this scene — map, zone, wind, cut sheet — until it ends. This does not dispatch them: still request through dispatch.', [
+    Alert.alert(`Send this scene to ${t.name}?`, 'They get an alert and can open this scene — map, zone, wind, cut sheet — until it ends. This does not dispatch them: still request hazmat through dispatch.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Request', onPress: async () => { try { await requestHazmat(live!.id, t.id); setHzPick(null); setHzReqs(await requestsFor(live!.id)); } catch (e) { setErr((e as Error).message); } } },
+      { text: 'Send', onPress: async () => { try { await requestHazmat(live!.id, t.id); setHzPick(null); setHzReqs(await requestsFor(live!.id)); } catch (e) { setErr((e as Error).message); } } },
     ]);
   }
 
@@ -386,30 +386,86 @@ export default function Command() {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, paddingHorizontal: S.md, paddingBottom: 6 }}>{whoChips}</View>
   ) : null;
 
-  // Hazmat row (shared, live scenes): who's been requested, and Request hazmat. Black with a yellow icon —
+  // Hazmat row (shared, live scenes): which hazmat teams it was sent to, and Send to hazmat. Black with a yellow icon —
   // secondary, never competing with Share to zone. Worded so it's never mistaken for dispatch.
   const hazmatBar = live && live.status === 'active' ? (
     <View style={{ marginHorizontal: S.md, marginBottom: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
       {hzReqs.length > 0 && (
         <Text style={{ color: C.hazmat, fontFamily: F.display, fontSize: 15, flexShrink: 1 }}>
-          HAZMAT REQUESTED · {hzReqs.map((h) => `${h.name} ${ago(h.created_at)}`).join(' · ')} (app only — not dispatch)
+          SENT TO HAZMAT · {hzReqs.map((h) => `${h.name} ${ago(h.created_at)}`).join(' · ')} (app only — not dispatch)
         </Text>
       )}
       <View style={{ marginLeft: hzReqs.length ? 'auto' : undefined }}>
-        <Btn size="sm" tone="neutral" accent="yellow" icon="warn" label={hzReqs.length ? 'Request another team' : 'Request hazmat'} onPress={openHazmat} />
+        <Btn size="sm" tone="neutral" accent="yellow" icon="warn" label={hzReqs.length ? 'Send to another hazmat team' : 'Send to hazmat'} onPress={openHazmat} />
       </View>
     </View>
   ) : null;
+  // iPad: ONE slim header row (back · status · vehicle · weather · check-ins · hazmat · end) so the map and the
+  // cut sheet get the height. Every target 44 pt (Apple minimum), text 15 pt+. Check-in list and wind picker open below
+  // only when tapped. "Not dispatch" stays on screen for check-ins and hazmat.
+  const hzLabel = hzReqs.length ? `Sent to hazmat · ${hzReqs.length}` : 'Send to hazmat';
+  const wideHeader = (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 4, alignItems: 'center', gap: 6, paddingLeft: Math.max(S.md, insets.left), paddingRight: Math.max(S.md, insets.right), paddingTop: insets.top + 2, paddingBottom: 4 }}>
+      <Pressable onPress={goBack} accessibilityRole="button" accessibilityLabel="Back"
+        style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22, backgroundColor: pressed ? C.surface2 : C.surface })}>
+        <Icon name="back" size={20} />
+      </Pressable>
+      <View accessibilityLabel={!live ? 'My scene, not shared' : live.status === 'active' ? 'Shared, live' : 'Ended'}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 8, borderRadius: 8, backgroundColor: live ? '#2A0B08' : C.surface }}>
+        <Icon name={live ? 'users' : 'pin'} size={16} color={live ? C.redText : C.muted} />
+        <Text style={{ color: live ? C.redText : C.muted, fontFamily: F.display, fontSize: 15 }}>{!live ? 'NOT SHARED' : live.status === 'active' ? (canEdit ? 'LIVE' : 'LIVE · VIEW') : 'ENDED'}</Text>
+      </View>
+      <Text style={{ color: C.text, fontWeight: '700', fontSize: 17, flexShrink: 1, minWidth: 60 }} numberOfLines={1}>{focus.label}</Text>
+      <View style={{ flexDirection: 'row', gap: 4, marginLeft: 'auto' }}>
+        <Tile mini label={editWind ? 'Wind ▾' : 'Wind'} value={windDeg != null ? toCompass(windDeg) : wx?.windMph === 0 ? 'Calm' : 'Set'} unit={srcTag}
+          on={windOpen} onPress={editWind ? () => { setMarkMsg(''); setWindOpen((x) => !x); } : undefined} />
+        <Tile mini label="mph" value={wx?.windMph != null ? `${wx.windMph}${gust != null ? `–${gust}` : ''}` : '—'} />
+        <Tile mini label="Temp" value={wx?.tempF != null ? `${wx.tempF}°` : '—'} />
+        <Tile mini label={live ? 'Shared' : 'Clock'} value={clock} mono />
+      </View>
+      {live && mine && (
+        <Pressable onPress={() => setShowWho((x) => !x)} accessibilityRole="button" accessibilityState={{ expanded: showWho }}
+          accessibilityLabel={`App check-in ${responding.length}, not dispatch. Show list`}
+          style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 8, borderRadius: 8, borderWidth: 1, borderColor: '#2F7A4D', backgroundColor: showWho ? '#0F2A1A' : 'transparent' }}>
+          <Text style={{ color: C.green, fontFamily: F.display, fontSize: 15 }} numberOfLines={1}>CHECK-IN {responding.length} · not dispatch</Text>
+        </Pressable>
+      )}
+      {live && live.status === 'active' && (
+        <Pressable onPress={openHazmat} accessibilityRole="button" accessibilityLabel={`${hzLabel}. Shares this scene in the app only. Still request hazmat through dispatch`}
+          style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, borderRadius: 8, backgroundColor: pressed ? C.surface2 : C.surface, borderWidth: 1, borderColor: C.line })}>
+          <Icon name="warn" size={16} color={C.hazmat} />
+          <Text style={{ color: C.text, fontWeight: '700', fontSize: 15 }} numberOfLines={1}>{hzLabel}</Text>
+        </Pressable>
+      )}
+      {live && canEdit && (
+        <Pressable onPress={() => (sureEnd ? doEnd() : (setSureEnd(true), setTimeout(() => setSureEnd(false), 4000)))} accessibilityRole="button"
+          accessibilityLabel={sureEnd ? 'Tap again to end the incident' : 'End incident'}
+          style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, borderRadius: 8,
+            borderWidth: 2, borderColor: C.redText, backgroundColor: sureEnd ? C.red : pressed ? C.surface2 : 'transparent' })}>
+          <Icon name="x" size={16} color={sureEnd ? '#FFF' : C.redText} />
+          <Text style={{ color: sureEnd ? '#FFF' : C.redText, fontFamily: F.display, fontSize: 15 }} numberOfLines={1}>{sureEnd ? 'TAP AGAIN' : 'END'}</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+  // Opened only when tapped: the full check-in list, and the wind picker.
+  const wideDrop = (showWho && whoChips) || windPanel ? (
+    <View style={{ gap: 6, paddingLeft: Math.max(S.md, insets.left), paddingRight: Math.max(S.md, insets.right), paddingBottom: 6 }}>
+      {showWho && <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>{whoChips}</View>}
+      {windPanel}
+    </View>
+  ) : null;
+
   const hazmatPicker = hzPick ? (
     <Modal visible transparent animationType="fade" onRequestClose={() => setHzPick(null)} supportedOrientations={['portrait', 'landscape']}>
       <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: S.lg }}>
         <View style={{ backgroundColor: C.surface, borderRadius: R.card, padding: S.md, gap: S.sm, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
-          <Text style={{ color: C.text, fontFamily: F.display, fontSize: 22 }}>Request which hazmat team?</Text>
-          <Muted>They get an alert and see this scene until it ends. Still request them through dispatch.</Muted>
+          <Text style={{ color: C.text, fontFamily: F.display, fontSize: 22 }}>Send this scene to which hazmat team?</Text>
+          <Muted>They get an alert and see this scene until it ends. This is not a dispatch request: still request hazmat through dispatch.</Muted>
           <ScrollView style={{ maxHeight: 360 }} contentContainerStyle={{ gap: S.sm }}>
             {hzPick.map((t) => {
               const done = hzReqs.some((h) => h.department_id === t.id);
-              return <Btn key={t.id} tone="neutral" accent="yellow" icon="warn" label={t.name} sub={done ? 'Already requested' : undefined} disabled={done} reason="Already requested on this scene." onPress={() => pickHazmat(t)} />;
+              return <Btn key={t.id} tone="neutral" accent="yellow" icon="warn" label={t.name} sub={done ? `Sent ${ago(hzReqs.find((h) => h.department_id === t.id)!.created_at)} · app only` : undefined} disabled={done} reason="Already sent this scene." onPress={() => pickHazmat(t)} />;
             })}
           </ScrollView>
           <Btn tone="outline" label="Cancel" onPress={() => setHzPick(null)} />
@@ -518,11 +574,10 @@ export default function Command() {
 
   if (wide) return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      {status}
+      {wideHeader}
+      {wideDrop}
       {ask}
-      {tiles}
       {preplanBar}
-      {hazmatBar}
       {hazmatPicker}
       {!!err && <Text style={{ color: C.redText, paddingHorizontal: S.md }}>{err}</Text>}
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'stretch', paddingLeft: Math.max(S.md, insets.left), paddingRight: Math.max(S.md, insets.right), paddingBottom: Math.max(8, insets.bottom) }}
@@ -567,8 +622,19 @@ export default function Command() {
 }
 
 /** Small weather tile: label and value on one line, so the map keeps the room. */
-function Tile({ label, value, unit, on, mono, onPress, compact }: { label: string; value: string; unit?: string; on?: boolean; mono?: boolean; onPress?: () => void; compact?: boolean }) {
+function Tile({ label, value, unit, on, mono, onPress, compact, mini }: { label: string; value: string; unit?: string; on?: boolean; mono?: boolean; onPress?: () => void; compact?: boolean; mini?: boolean }) {
   const fg = on ? C.hazmatText : C.text;
+  // iPad header: label + value on one 44-pt line (Apple's minimum touch size), text never under 15 pt.
+  if (mini) return (
+    <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${label} ${value} ${unit ?? ''}`}
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, borderRadius: 8, borderWidth: 1.5,
+        borderColor: on ? '#FFF' : onPress ? C.hazmat : C.border, backgroundColor: on ? '#FFF' : pressed ? C.surface2 : C.warnBg })}>
+      <Text style={{ color: on ? C.hazmatText : C.hazmat, fontFamily: F.display, fontSize: 15 }} numberOfLines={1}>{label.toUpperCase()}</Text>
+      <Text style={{ color: fg, fontFamily: F.black, fontSize: 17, fontVariant: mono ? ['tabular-nums'] : undefined }} numberOfLines={1}>
+        {value}{unit && value !== '—' ? <Text style={{ fontSize: 15, fontFamily: F.display }}> {unit}</Text> : null}
+      </Text>
+    </Pressable>
+  );
   return (
     <Pressable onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${label} ${value} ${unit ?? ''}`}
       style={({ pressed }) => ({ flexGrow: 1, flexBasis: compact ? 60 : 100, minWidth: 0, minHeight: compact ? 52 : 48, flexDirection: compact ? 'column' : 'row', alignItems: compact ? 'flex-start' : 'center', justifyContent: 'center',

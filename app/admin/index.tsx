@@ -111,7 +111,7 @@ export default function Admin() {
         <Text style={[st.body, { fontWeight: '700' }]}>{dept.is_hazmat ? 'Yes — we take hazmat requests' : 'No — not a hazmat team'}</Text>
         <Btn tone="outline" icon={dept.is_hazmat ? 'x' : 'check'} label={dept.is_hazmat ? 'Stop taking hazmat requests' : "We're a hazmat team"}
           onPress={() => confirm(dept.is_hazmat ? 'Stop taking hazmat requests?' : 'Take hazmat requests?',
-            dept.is_hazmat ? 'Officers can no longer request your team on their scenes.' : `${dept.name} shows in "Request hazmat" on every shared scene in FULLCHARGE.`,
+            dept.is_hazmat ? 'Officers can no longer send their scenes to your team.' : `${dept.name} shows in "Send to hazmat" on every shared scene in FULLCHARGE.`,
             dept.is_hazmat ? 'Stop' : 'Turn on', () => setDeptHazmat(dept.id, !dept.is_hazmat))} />
       </Card>
 
