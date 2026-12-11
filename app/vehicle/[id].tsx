@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Btn, Bullets, Card, Field, H1, Input, Muted, Notice, Screen, TabBar, st } from '../../src/components/ui';
-import { ChemistryPanel, ContactsPanel, ErgPanel, NoSection, SCENE_TABS, SectionPanel, TabKey, TowPanel, vehicleTabs } from '../../src/components/VehicleTabs';
+import { ChemistryPanel, ContactsPanel, NoSection, SCENE_TABS, SectionPanel, TabKey, TowPanel, vehicleTabs } from '../../src/components/VehicleTabs';
 import { ergFor } from '../../src/lib/chem-guide';
 import { guideIndex } from '../../src/lib/packs';
 import { VerifyPicture } from '../../src/components/VerifyPicture';
 import { SheetItems } from '../../src/components/SheetItems';
+import { ErgInline } from '../../src/components/ErgInline';
 import { ShareToZoneBtn } from '../../src/components/ShareToZoneBtn';
 import { getVehicle, searchVehicles } from '../../src/data/catalog';
 import { getIdHistory, logView, updateIdAttempt } from '../../src/lib/history';
@@ -94,14 +95,8 @@ export default function VehicleScreen() {
       </>}
 
       {tab === 'Contacts' && <ContactsPanel guides={guideIndex().filter((g) => g.vehicleId === v.id)} />}
-      {tab === 'ERG' && (() => {
-        const gs = guideIndex().filter((g) => g.vehicleId === v!.id);
-        const e = ergFor(v!.type, gs.find((g) => g.battery)?.battery?.chem);
-        return <ErgPanel guides={gs} dot={e.guides}
-          onOpen={(g) => r.push(g.images ? `/sheet?key=${g.key}` : `/erg-pdf?kind=guide&id=${g.key}`)}
-          onDot={(x) => r.push(x === '147' ? `/hazmat?kind=vehicle&id=${v!.id}` : `/pdf?guide=${x}`)}
-          onZones={() => r.push(`/zones?kind=vehicle&id=${v!.id}`)} />;
-      })()}
+      {/* ERG: the maker's full guide itself, shown right here (DOT ERG guide on Fire, zones on Cut). */}
+      {tab === 'ERG' && <ErgInline guides={guideIndex().filter((g) => g.vehicleId === v!.id)} vehicleId={v!.id} height={Math.round(winH * 0.75)} />}
 
       {tab === 'Notes' && (
         <>
