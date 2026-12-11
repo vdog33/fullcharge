@@ -21,6 +21,31 @@ mkdirSync('out/logo-cands', { recursive: true });
 mkdirSync('out/logo-pages', { recursive: true });
 const OVER = existsSync('logos-overrides.json') ? JSON.parse(readFileSync('logos-overrides.json', 'utf8')) : {};
 
+/** Up to 3 documents per brand: rescue sheets with page images first, then any guide (PDF) — ERG covers carry logos too. */
+function docsFor(guides, make) {
+  const mine = guides.filter((g) => g.make === make && (g.images || g.file));
+  const rank = (g) => (g.images ? 0 : 2) + (g.docType === 'rescue_sheet' ? 0 : 1);
+  return mine.sort((a, b) => rank(a) - rank(b)).slice(0, 3);
+}
+
+/** Page `n` as an image: the published page image when there is one, else rendered from the PDF (pdftoppm, 200 dpi). */
+async function pageImage(g, n = 1) {
+  if (g.images && n === 1) return page1(g);
+  if (!g.file) return null;
+  const { execFileSync } = await import('node:child_process');
+  const base = `out/logo-pages/${String(g.sha256 ?? g.file).replace(/[^a-z0-9]+/gi, '_').slice(0, 40)}`;
+  const pdf = `${base}.pdf`, out = `${base}-p${n}`;
+  if (!existsSync(`${out}.png`)) {
+    if (!existsSync(pdf)) {
+      const r = await fetch(`${PUBLIC_BASE}/${g.file}`, { signal: AbortSignal.timeout(120000) });
+      if (!r.ok) return null;
+      writeFileSync(pdf, Buffer.from(await r.arrayBuffer()));
+    }
+    try { execFileSync('pdftoppm', ['-r', '200', '-f', String(n), '-l', String(n), '-png', '-singlefile', pdf, out]); } catch { return null; }
+  }
+  return existsSync(`${out}.png`) ? `${out}.png` : null;
+}
+
 async function page1(g) {
   const set = g.images?.['300'] ?? g.images?.['200'] ?? Object.values(g.images ?? {})[0];
   const p = set?.pages?.[0];
@@ -118,7 +143,7 @@ if (MODE === 'find') {
       .sort((a, b) => (a.docType === 'rescue_sheet' ? 0 : 1) - (b.docType === 'rescue_sheet' ? 0 : 1)).slice(0, 2);
     const ov = OVER[make];
     if (ov && typeof ov === 'object' && Array.isArray(ov.box)) {   // box marked by eye on the page image
-      const file = await page1(docs[(ov.doc ?? 1) - 1]).catch(() => null);
+      const file = await pageImage(docsFor(guides, make)[(ov.doc ?? 1) - 1], ov.page ?? 1).catch(() => null);
       if (file) {
         try { await crop(file, ov.box, new URL(`${slug(make)}.png`, ASSETS)); picks[make] = { doc: ov.doc ?? 1, box: ov.box, from: docs[(ov.doc ?? 1) - 1]?.title }; console.log(`${make}: cropped marked box`); }
         catch (e) { const m = await sharp(file).metadata(); picks[make] = `crop failed: ${e.message}`; console.log(`${make}: CROP FAILED ${e.message} (page ${m.width}x${m.height}, orientation ${m.orientation ?? '-'})`); }
@@ -152,12 +177,11 @@ if (MODE === 'find') {
   const makes = [...new Set([...guides.map((g) => g.make), ...seed.map((v) => v.make)].filter(Boolean))].sort()
     .filter((m) => !existsSync(new URL(`${slug(m)}.png`, ASSETS)));
   mkdirSync('out/pages', { recursive: true });
-  const index = [];
+  const index = [], json = [];
   for (const make of makes) {
-    const docs = guides.filter((g) => g.make === make && g.images)
-      .sort((a, b) => (a.docType === 'rescue_sheet' ? 0 : 1) - (b.docType === 'rescue_sheet' ? 0 : 1)).slice(0, 2);
-    for (const [i, g] of docs.entries()) {
-      const file = await page1(g).catch(() => null);
+    const docs = docsFor(guides, make);
+    for (const [i, g] of docs.entries()) for (const pg of (g.images ? [1] : [1, 2])) {
+      const file = await pageImage(g, pg).catch(() => null);
       if (!file) continue;
       const img = sharp(file).flatten({ background: '#fff' }).resize({ width: 900 });
       const m = await img.clone().jpeg().toBuffer({ resolveWithObject: true });
@@ -167,13 +191,15 @@ if (MODE === 'find') {
         grid += `<line x1="${W * k / 10}" y1="0" x2="${W * k / 10}" y2="${H}" stroke="#f0f" stroke-width="1" opacity=".55"/><text x="${W * k / 10 + 2}" y="14" font-size="13" fill="#f0f" font-family="Arial">${k / 10}</text>`;
         grid += `<line x1="0" y1="${H * k / 10}" x2="${W}" y2="${H * k / 10}" stroke="#f0f" stroke-width="1" opacity=".55"/><text x="2" y="${H * k / 10 - 2}" font-size="13" fill="#f0f" font-family="Arial">${k / 10}</text>`;
       }
-      const out = `out/pages/${slug(make)}-${i + 1}.jpg`;
+      const out = `out/pages/${slug(make)}-${i + 1}-p${pg}.jpg`;
       await sharp(m.data).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${grid}</svg>`) }]).jpeg({ quality: 70 }).toFile(out);
-      index.push(`${make}\tdoc ${i + 1}\t${g.docType}\t${g.title ?? g.model ?? ''}\t${out}`);
+      index.push(`${make}\tdoc ${i + 1}\tpage ${pg}\t${g.docType}\t${g.title ?? g.model ?? ''}\t${out}`);
+      json.push({ make, doc: i + 1, page: pg, type: g.docType, title: g.title ?? g.model ?? '', file: out.replace('out/pages/', '') });
     }
     if (!docs.length) index.push(`${make}\t(no document with page images)`);
   }
   writeFileSync('out/pages/index.txt', index.join('\n') + '\n');
+  writeFileSync('out/pages/index.json', JSON.stringify(json, null, 1));
   console.log(`${index.length} page images in out/pages/`);
 } else if (MODE === 'cands') {
   const picks = JSON.parse(readFileSync('out/logos-sheet-picks.json', 'utf8'));

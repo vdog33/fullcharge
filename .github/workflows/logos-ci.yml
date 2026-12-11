@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Crop logos where a box was marked by eye (tools/nhtsa/logos-overrides.json)
         run: node --experimental-strip-types logos-sheet.mjs find
       - name: Page images (with a grid) for brands still without a logo, and the contact sheet
