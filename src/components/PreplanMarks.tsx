@@ -3,7 +3,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { Marker } from 'react-native-maps';
-import { MarkLevel, Preplan, spotKind, Spot } from '../lib/preplans-core';
+import { labelSpots, MarkLevel, Preplan, sortSpots, spotKind, Spot } from '../lib/preplans-core';
 import { Icon } from './Icon';
 import { C, F } from '../theme';
 
@@ -22,7 +22,6 @@ export function SpotPin({ spot, big, onPress, draggable, onDragEnd }: {
             <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: big ? 17 : 15 }}>{k.short}</Text>
             {!!spot.photo && <Icon name="cam" size={14} color={k.color} />}
           </View>
-          {big && !!spot.label && <Text style={{ color: C.text, fontSize: 15, maxWidth: 160 }} numberOfLines={1}>{spot.label}</Text>}
         </View>
         <View style={{ width: 2, height: 8, backgroundColor: k.color }} />
         <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: k.color, borderWidth: 1, borderColor: '#000' }} />
@@ -65,28 +64,36 @@ export function SpotDot({ spot, onPress }: { spot: Spot; onPress?: () => void })
   return (
     <Marker coordinate={{ latitude: spot.lat, longitude: spot.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false} onPress={onPress}
       accessibilityLabel={`${k.label}: ${spot.label}`}>
-      <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: k.color, borderWidth: 2, borderColor: '#000' }} />
+      <View style={{ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: k.color, borderWidth: 2, borderColor: '#000' }} />
+      </View>
     </Marker>
   );
 }
 
 /** Everything for a list of preplans, sized for the zoom (`level` from markLevel(latDelta)).
- *  `detailId` = the preplan you're working: its spots keep their words a little further out. */
-export function PreplanMarks({ list, detailId, onOpen, onSpot, level = 'full' }: {
+ *  `detailId` = the preplan you're working: its spots keep their tags a little further out, and its site tag is left off
+ *  (its name is already in the panel beside the map). Tags only where there's room on screen (labelSpots) — crowded spots
+ *  become coloured dots, still tappable. `pxPerDegLat` = map height px ÷ latitude shown; `focusSpot` keeps its tag. */
+export function PreplanMarks({ list, detailId, onOpen, onSpot, level = 'full', pxPerDegLat, focusSpot }: {
   list: Preplan[]; detailId?: string | null; onOpen?: (p: Preplan) => void; onSpot?: (s: Spot, p: Preplan) => void; level?: MarkLevel;
+  pxPerDegLat?: number; focusSpot?: string | null;
 }) {
   return (
     <>
       {list.map((p) => {
-        const lv: MarkLevel = p.id === detailId && level === 'dots' ? 'full' : level;
+        const detail = p.id === detailId;
+        const lv: MarkLevel = detail && level === 'dots' ? 'full' : level;
         const open = onOpen ? () => onOpen(p) : undefined;
         if (lv === 'site') return <SiteDot key={p.id} p={p} onPress={open} />;
+        const spots = sortSpots(p.spots);
+        const tagged = lv === 'full' ? (pxPerDegLat ? labelSpots(spots, pxPerDegLat, { always: focusSpot }) : new Set(spots.map((x) => x.id))) : new Set<string>();
         return (
           <React.Fragment key={p.id}>
-            <SitePin p={p} onPress={open} />
-            {p.spots.map((s) => lv === 'full'
-              ? <SpotPin key={`${p.id}-${s.id}`} spot={s} big={p.id === detailId} onPress={onSpot ? () => onSpot(s, p) : undefined} />
-              : <SpotDot key={`${p.id}-${s.id}`} spot={s} onPress={onSpot ? () => onSpot(s, p) : undefined} />)}
+            {!detail && <SitePin p={p} onPress={open} />}
+            {spots.map((x) => tagged.has(x.id)
+              ? <SpotPin key={`${p.id}-${x.id}`} spot={x} big={detail && x.id === focusSpot} onPress={onSpot ? () => onSpot(x, p) : undefined} />
+              : <SpotDot key={`${p.id}-${x.id}`} spot={x} onPress={onSpot ? () => onSpot(x, p) : undefined} />)}
           </React.Fragment>
         );
       })}

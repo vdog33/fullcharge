@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Linking, Pressable, Text, View } from 'react-native';
-import { Btn, Muted, Notice, Pill, TabBar, st } from './ui';
+import { Btn, Muted, Pill, TabBar, st } from './ui';
 import { kindLabel, ownerName, Preplan, sizeLabel, sortSpots, Spot, spotKind, telHref } from '../lib/preplans-core';
 import { SpotPhoto } from './SpotPhoto';
 import { Icon } from './Icon';
@@ -11,21 +11,23 @@ import { C, F, S } from '../theme';
 
 type Tab = 'contacts' | 'spots' | 'notes' | 'docs';
 
-export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number, lng: number) => void }) {
+export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number, lng: number, id: string) => void }) {
   const r = useRouter();
   const [tab, setTab] = useState<Tab>(p.contacts.length ? 'contacts' : 'spots');
   const [photo, setPhoto] = useState<Spot | null>(null);
   const docs = p.docs ?? [];
   const spots = sortSpots(p.spots);
+  // Fits its own width (the command-view divider can make this side narrow), not the screen's.
+  const [w, setW] = useState(600);
+  const narrow = w < 460;
   return (
-    <View style={{ gap: S.block }}>
-      <View style={{ gap: 4 }}>
+    <View style={{ gap: narrow ? S.sm : S.block }} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}>
+      <View style={{ gap: 2 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-          <Pill label={kindLabel(p.kind)} icon="doc" />
-          {p.status === 'approved' ? <Pill tone="ok" label="Chief approved" icon="check" /> : <Pill tone="recall" label="Draft — not shown on scene" icon="warn" />}
+          <Text style={{ color: C.text, fontFamily: F.display, fontSize: narrow ? 20 : 24, flexShrink: 1 }} numberOfLines={2}>{p.name}</Text>
+          {p.status === 'approved' ? <Pill tone="ok" label="Approved" icon="check" /> : <Pill tone="recall" label="Draft" icon="warn" />}
         </View>
-        <Text style={{ color: C.text, fontFamily: F.display, fontSize: 24 }}>{p.name}</Text>
-        {!!(p.address || ownerName(p)) && <Muted>{[p.address, ownerName(p) && `Preplan by ${ownerName(p)}`].filter(Boolean).join(' · ')}</Muted>}
+        <Muted>{[kindLabel(p.kind), p.address, ownerName(p) && `by ${ownerName(p)}`].filter(Boolean).join(' · ')}</Muted>
       </View>
 
       <TabBar label="Preplan" value={tab} onChange={setTab} tabs={[
@@ -43,20 +45,30 @@ export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number,
 
       {tab === 'spots' && (spots.length ? spots.map((s) => {
         const k = spotKind(s.kind);
+        const sub = [k.label !== s.label ? k.label : '', s.note ?? ''].filter(Boolean).join(' · '); // never repeat the title
+        // With a map beside it: tap the card = show that spot on the map; the camera button = its photo.
+        const main = onSpot ? () => onSpot(s.lat, s.lng, s.id) : () => setPhoto(s);
         return (
-          <View key={s.id} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', borderWidth: 2, borderColor: C.line, borderRadius: 10, padding: 10 }}>
-            <Pressable onPress={() => setPhoto(s)} accessibilityRole="button" accessibilityLabel={`${spotKind(s.kind).label}: ${s.label}${s.note ? `, ${s.note}` : ''}${s.photo ? '. Show photo' : '. No photo'}`}
-              style={({ pressed }) => ({ flex: 1, minHeight: 56, flexDirection: 'row', gap: 10, alignItems: 'center', borderRadius: 8, backgroundColor: pressed ? C.surface2 : 'transparent' })}>
-            <View style={{ minWidth: 76, alignItems: 'center', paddingVertical: 4, borderRadius: 6, borderWidth: 2, borderColor: k.color, backgroundColor: '#000' }}>
-              <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: 15 }}>{k.short}</Text>
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[st.body, { fontWeight: '700' }]}>{s.label}</Text>
-              <Muted>{k.label}{s.note ? ` · ${s.note}` : ''}</Muted>
-            </View>
-            {!!s.photo && <Icon name="cam" size={24} />}
+          <View key={s.id} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', borderWidth: 2, borderColor: C.line, borderRadius: 10, padding: narrow ? 4 : 6 }}>
+            <Pressable onPress={main} accessibilityRole="button"
+              accessibilityLabel={`${k.label}: ${s.label}${s.note ? `, ${s.note}` : ''}. ${onSpot ? 'Show on map' : s.photo ? 'Show photo' : 'No photo'}`}
+              style={({ pressed }) => ({ flex: 1, minHeight: 52, flexDirection: 'row', gap: narrow ? 8 : 10, alignItems: 'center', borderRadius: 8, paddingHorizontal: 4, backgroundColor: pressed ? C.surface2 : 'transparent' })}>
+              <View style={{ minWidth: narrow ? 60 : 76, alignItems: 'center', paddingVertical: 3, paddingHorizontal: 4, borderRadius: 6, borderWidth: 2, borderColor: k.color, backgroundColor: '#000' }}>
+                <Text style={{ color: k.color, fontFamily: F.narrowBold, fontSize: 15 }} numberOfLines={1}>{k.short}</Text>
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={[st.body, { fontWeight: '700' }]} numberOfLines={2}>{s.label}</Text>
+                {!!sub && <Muted>{sub}</Muted>}
+              </View>
+              {!!onSpot && <Icon name="target" size={22} />}
             </Pressable>
-            {onSpot && <Btn size="sm" tone="outline" icon="target" label="Map" onPress={() => onSpot(s.lat, s.lng)} />}
+            {!!onSpot && !!s.photo && (
+              <Pressable onPress={() => setPhoto(s)} accessibilityRole="button" accessibilityLabel={`Photo of ${s.label}`}
+                style={({ pressed }) => ({ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 8, borderWidth: 1, borderColor: C.line, backgroundColor: pressed ? C.surface2 : C.surface })}>
+                <Icon name="cam" size={22} />
+              </Pressable>
+            )}
+            {!onSpot && !!s.photo && <Icon name="cam" size={22} />}
           </View>
         );
       }) : <Muted>No spots marked yet.</Muted>)}
@@ -71,7 +83,7 @@ export function PreplanPanel({ p, onSpot }: { p: Preplan; onSpot?: (lat: number,
       ))}
 
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
-      <Notice tone="warn">Department preplan — verify on scene. Updated {new Date(p.updated_at).toLocaleDateString()}.</Notice>
+      <Muted>{`Department preplan — verify on scene. Updated ${new Date(p.updated_at).toLocaleDateString()}.`}</Muted>
     </View>
   );
 }

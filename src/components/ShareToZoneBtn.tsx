@@ -25,7 +25,8 @@ export async function startIncident(vehicle = '', vehicleRef = ''): Promise<{ in
   return { incident };
 }
 
-export function ShareToZoneBtn({ vehicleRef, title }: { vehicleRef: string; title: string }) {
+/** `compact`: one line, no explanation under it (command view, where room is tight). */
+export function ShareToZoneBtn({ vehicleRef, title, compact }: { vehicleRef: string; title: string; compact?: boolean }) {
   const r = useRouter();
   const nav = useNavigation();
   const [busy, setBusy] = useState(false);
@@ -53,7 +54,7 @@ export function ShareToZoneBtn({ vehicleRef, title }: { vehicleRef: string; titl
     <>
       <Btn big tone="hazmat" icon="share" disabled={busy}
         label={busy ? 'Sending…' : mine ? 'Add to my incident' : 'Share to zone'}
-        sub={mine ? `Your incident: ${mine.vehicle || 'vehicle not set'} — opens command` : 'One tap — starts an incident, opens command'} onPress={go} />
+        sub={compact ? undefined : mine ? `Your incident: ${mine.vehicle || 'vehicle not set'} — opens command` : 'One tap — starts an incident, opens command'} onPress={go} />
       {!!err && <Muted>{err}</Muted>}
     </>
   );

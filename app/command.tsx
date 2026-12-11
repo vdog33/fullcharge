@@ -170,6 +170,7 @@ export default function Command() {
   const refPreplan = preplanIdFromRef(focus.ref);
   const [photo, setPhoto] = useState<Spot | null>(null);
   const [latDelta, setLatDelta] = useState(0.005); // map zoom → how much of each preplan to draw
+  const [focusSpot, setFocusSpot] = useState<string | null>(null); // the shut-off picked in the list keeps its map tag
   // The preplan on my scene: pull all its photos and PDFs now, while there's still signal.
   useEffect(() => { if (focus.preplan) ensureAllFor(focus.preplan).catch(() => {}); }, [focus.preplan?.id, focus.preplan?.updated_at]);
   useEffect(() => {
@@ -498,8 +499,8 @@ export default function Command() {
   const shown: Pane = pane === 'Map' ? (wide ? rightOpts[0] : 'Map') : rightOpts.includes(pane) ? pane : rightOpts[0];
   const preplanPane = focus.preplan ? (
     <View style={{ gap: S.block }}>
-      {!live && <ShareToZoneBtn vehicleRef={preplanRef(focus.preplan.id)} title={focus.preplan.name} />}
-      <PreplanPanel p={focus.preplan} onSpot={(lat, lng) => { if (!wide) setPane('Map'); setTimeout(() => mapRef.current?.goTo({ lat, lng }, 40), wide ? 0 : 350); }} />
+      {!live && <ShareToZoneBtn compact vehicleRef={preplanRef(focus.preplan.id)} title={focus.preplan.name} />}
+      <PreplanPanel p={focus.preplan} onSpot={(lat, lng, id) => { setFocusSpot(id); if (!wide) setPane('Map'); setTimeout(() => mapRef.current?.goTo({ lat, lng }, 40), wide ? 0 : 350); }} />
     </View>
   ) : null;
 
@@ -509,7 +510,8 @@ export default function Command() {
       <ZoneMap ref={mapRef} key={live?.id ?? 'mine'} fire={focus.at} you={lastFix()} mapType="satellite" height={mapH}
         plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? ZONES.plume_day_spread_deg : 0}
         plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing} onZoom={setLatDelta}>
-        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => setPhoto(sp)} level={markLevel(latDelta)} />
+        <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => { setFocusSpot(sp.id); setPhoto(sp); }} level={markLevel(latDelta)}
+          pxPerDegLat={latDelta > 0 ? mapH / latDelta : undefined} focusSpot={focusSpot} />
       </ZoneMap>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
       {/* Map buttons: move the fire (tap where it is) and jump back to the scene. */}
@@ -550,7 +552,7 @@ export default function Command() {
   const sheetH = wide ? Math.max(320, rightH) : Math.max(280, bodyH);
   const sheet = (
     <View style={{ gap: S.block }}>
-      {!live && focus.ref && <ShareToZoneBtn vehicleRef={focus.ref} title={focus.label} />}
+      {!live && focus.ref && <ShareToZoneBtn compact vehicleRef={focus.ref} title={focus.label} />}
       {focus.guides.length ? <>
         <SheetZoom key={`z${resetN}`} guides={focus.guides} height={sheetH} freeze={dragging} />
         <SheetItems guides={focus.guides} />

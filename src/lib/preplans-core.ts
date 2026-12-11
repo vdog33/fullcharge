@@ -178,3 +178,23 @@ export function byDistance<T extends Pick<Preplan, 'lat' | 'lng' | 'spots'>>(lis
 }
 /** "350 ft", "2.4 mi" */
 export const distLabel = (m: number) => (m < 300 ? `${Math.round(m * 3.28084 / 10) * 10} ft` : `${(m / 1609.34).toFixed(m < 16093 ? 1 : 0)} mi`);
+
+// ---- Which spots get a word tag on the map (the rest are coloured dots, still tappable) ----
+/** Greedy, in list order (pass sortSpots order: shut-offs first): a spot gets a tag only if no tag already placed is
+ *  closer than one tag's size on screen. `pxPerDegLat` = map height in px ÷ latitude degrees shown.
+ *  `always` = a spot that keeps its tag no matter what (the one you just tapped). Pure, so it's testable. */
+export function labelSpots<T extends { id: string; lat: number; lng: number }>(spots: T[], pxPerDegLat: number,
+  opts: { boxW?: number; boxH?: number; always?: string | null } = {}): Set<string> {
+  const { boxW = 96, boxH = 44, always } = opts;
+  const out = new Set<string>();
+  if (!(pxPerDegLat > 0)) return out;
+  const placed: { x: number; y: number }[] = [];
+  const at = (s: T) => ({ x: s.lng * pxPerDegLat * Math.cos((s.lat * Math.PI) / 180), y: -s.lat * pxPerDegLat });
+  const order = always ? [...spots.filter((s) => s.id === always), ...spots.filter((s) => s.id !== always)] : spots;
+  for (const s of order) {
+    const p = at(s);
+    if (s.id !== always && placed.some((q) => Math.abs(q.x - p.x) < boxW && Math.abs(q.y - p.y) < boxH)) continue;
+    out.add(s.id); placed.push(p);
+  }
+  return out;
+}

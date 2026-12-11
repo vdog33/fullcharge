@@ -544,3 +544,18 @@ test('every ERG guide the app can send crews to is built into the app (works on 
     assert.equal(Buffer.from(ERG_PDF_B64[g].slice(0, 8), 'base64').subarray(0, 4).toString(), '%PDF', `Guide ${g} is not a PDF`);
   }
 });
+
+test('preplan map tags: only where there is room — crowded spots become dots (no pile of tags)', async () => {
+  const { labelSpots } = await import('../src/lib/preplans-core.ts');
+  const s = (id: string, lat: number, lng: number) => ({ id, lat, lng });
+  // Three spots ~5 m apart. Zoomed out (block level, ~650 px per 0.01°): only the first gets a tag.
+  const crowd = [s('elec', 33.2000, -117.2400), s('epo', 33.20004, -117.24003), s('gas', 33.20002, -117.24005)];
+  assert.deepEqual([...labelSpots(crowd, 65_000)], ['elec']);
+  // Zoomed right in (~30 px per metre): all three have room.
+  assert.equal(labelSpots(crowd, 3_300_000).size, 3);
+  // The spot you tapped always keeps its tag, and pushes the others out.
+  assert.deepEqual([...labelSpots(crowd, 65_000, { always: 'gas' })], ['gas']);
+  // Far apart spots all keep tags; bad input → none.
+  assert.equal(labelSpots([s('a', 33.2, -117.24), s('b', 33.21, -117.24)], 65_000).size, 2);
+  assert.equal(labelSpots(crowd, 0).size, 0);
+});

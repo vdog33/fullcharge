@@ -25,6 +25,8 @@ export default function PreplanPage() {
   const map = useRef<MapView>(null);
   const [photo, setPhoto] = useState<Spot | null>(null);
   const [latDelta, setLatDelta] = useState(0.004);
+  const [mapPx, setMapPx] = useState(0); // map height on screen → which spots have room for a tag
+  const [focusSpot, setFocusSpot] = useState<string | null>(null);
 
   useFocusEffect(useCallback(() => {
     getPreplan(id).then((x) => { setP(x); if (x) canEditPreplan(x).then(setChief).catch(() => {}); });
@@ -33,12 +35,14 @@ export default function PreplanPage() {
   if (p === undefined) return <View style={{ flex: 1, backgroundColor: C.bg, padding: S.md }}><Muted>Loading…</Muted></View>;
   if (!p) return <View style={{ flex: 1, backgroundColor: C.bg, padding: S.md }}><Notice tone="info" title="Not found">This preplan was removed or isn't in your zones.</Notice></View>;
 
-  const goTo = (lat: number, lng: number) => map.current?.animateToRegion(regionFor({ lat, lng }, 40), 400);
+  const goTo = (lat: number, lng: number, id?: string) => { setFocusSpot(id ?? null); map.current?.animateToRegion(regionFor({ lat, lng }, 40), 400); };
   const mapView = (
-    <View style={{ height: wide ? undefined : Math.max(260, height * 0.38), flex: wide ? 1 : undefined, borderRadius: 10, overflow: 'hidden' }}>
+    <View style={{ height: wide ? undefined : Math.max(260, height * 0.38), flex: wide ? 1 : undefined, borderRadius: 10, overflow: 'hidden' }}
+      onLayout={(e) => setMapPx(Math.round(e.nativeEvent.layout.height))}>
       <MapView ref={map} style={{ flex: 1 }} mapType="hybrid" initialRegion={regionFor(p, 150)} rotateEnabled={false} pitchEnabled={false}
         showsPointsOfInterest={false} userInterfaceStyle="dark" showsUserLocation onRegionChangeComplete={(rg) => setLatDelta(rg.latitudeDelta)}>
-        <PreplanMarks list={[p]} detailId={p.id} level={markLevel(latDelta)} onSpot={(s) => setPhoto(s)} />
+        <PreplanMarks list={[p]} detailId={p.id} level={markLevel(latDelta)} onSpot={(s) => { setFocusSpot(s.id); setPhoto(s); }}
+          pxPerDegLat={mapPx && latDelta > 0 ? mapPx / latDelta : undefined} focusSpot={focusSpot} />
       </MapView>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
     </View>
