@@ -9,7 +9,8 @@ import { C } from '../theme';
 
 /** The DOT ERG guide page itself, shown in place (command view's ERG pane) — no "open the PDF" button.
  *  Picks the right guide for the vehicle (hydrogen 115, NiMH 171, lithium-metal 138, else 147); two guides → a switch.
- *  Saved on the device → works offline. Not saved and no signal → Guide 147 falls back to its built-in text. */
+ *  The guide pages are built into the app, so this works offline from the first open. (If one ever isn't, it
+ *  downloads with signal; no signal → Guide 147 falls back to its built-in text.) */
 export function DotErgInline({ check, height }: { check: ErgCheck; height: number }) {
   const opts = check.guides.map((g) => `Guide ${g}`);
   const [pick, setPick] = useState(opts[0]);

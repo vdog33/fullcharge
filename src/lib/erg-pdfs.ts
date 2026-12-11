@@ -1,8 +1,10 @@
 // Official ERG PDFs kept ON THE PHONE: every guide the app sends crews to, plus the full ERG 2024.
-// Downloaded once with signal (quietly at launch, or Downloads / Scene-ready setup) — then they open with no signal.
+// The guide pages are BUILT INTO the app (src/data/erg-pdfs-b64.ts) and written to the device on first open — no signal
+// needed. The full ERG 2024 book is too big for that: it downloads once with signal (quietly at launch, or Downloads).
 import * as FS from 'expo-file-system/legacy';
 import NetInfo from '@react-native-community/netinfo';
 import { ERG147 } from '../data/catalog';
+import { ERG_PDF_B64 } from '../data/erg-pdfs-b64';
 
 export type ErgDoc = { key: string; title: string; url: string };
 const guide = (n: string, t: string): ErgDoc => ({ key: n, title: `Guide ${n} — ${t}`, url: `https://cameochemicals.noaa.gov/erg_guides/en/Guide_${n}.pdf` });
@@ -22,7 +24,19 @@ const DIR = `${FS.documentDirectory}erg/`;
 export const ergFile = (key: string) => `${DIR}${key === 'full' ? 'ERG2024' : `Guide_${key}`}.pdf`;
 export const ergDoc = (key: string) => ERG_DOCS.find((d) => d.key === key) ?? guide(key, '');
 
-export async function haveErg(key: string) { return (await FS.getInfoAsync(ergFile(key)).catch(() => ({ exists: false }))).exists; }
+const onDisk = async (key: string) => (await FS.getInfoAsync(ergFile(key)).catch(() => ({ exists: false }))).exists;
+/** Copy a guide that's built into the app onto the device (no signal needed). */
+async function fromApp(key: string): Promise<boolean> {
+  const b64 = ERG_PDF_B64[key];
+  if (!b64) return false;
+  try {
+    await FS.makeDirectoryAsync(DIR, { intermediates: true }).catch(() => {});
+    await FS.writeAsStringAsync(ergFile(key), b64, { encoding: FS.EncodingType.Base64 });
+    return true;
+  } catch { return false; }
+}
+/** On the device — or built into the app, in which case it's put on the device now. */
+export async function haveErg(key: string) { return (await onDisk(key)) || (await fromApp(key)); }
 export async function ergState(): Promise<{ have: number; total: number; missing: string[] }> {
   const missing: string[] = [];
   for (const d of ERG_DOCS) if (!(await haveErg(d.key))) missing.push(d.key);
@@ -49,7 +63,7 @@ let running: Promise<{ ok: number; failed: number }> | null = null;
 export function ensureErgPdfs(onProgress?: (done: number, total: number) => void) {
   if (running) return running;
   running = (async () => {
-    const { missing } = await ergState();
+    const { missing } = await ergState(); // ergState → haveErg already puts the built-in guides on the device
     if (!missing.length) return { ok: 0, failed: 0 };
     if ((await NetInfo.fetch()).isConnected === false) return { ok: 0, failed: missing.length };
     let ok = 0, failed = 0, i = 0;

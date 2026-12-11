@@ -532,3 +532,15 @@ test('computer admin sizes preplan pins by zoom the same way as the app', async 
   const { markLevelForZoom: web } = await import('../admin-web/kinds.js');
   for (const z of [10, 13, 14, 16, 17, 20]) assert.equal(web(z), markLevelForZoom(z), `zoom ${z}`);
 });
+
+test('every ERG guide the app can send crews to is built into the app (works on a new device with no signal)', async () => {
+  const { ERG_PDF_B64 } = await import('../src/data/erg-pdfs-b64.ts');
+  // Every guide ergFor can pick, plus the others listed in src/lib/erg-pdfs.ts.
+  const picked = new Set(['147', '138', '171', '154', '115', '128', '127', '125']);
+  for (const p of [ergFor('BEV'), ergFor('FCEV'), ergFor('HEV'), ergFor('HEV', 'nimh'), ergFor('FCEV', 'nimh'), ergFor('BEV', 'lithium-metal')])
+    for (const g of p.guides) picked.add(g);
+  for (const g of picked) {
+    assert.ok(ERG_PDF_B64[g], `Guide ${g} is not built into the app — run scripts/fetch-erg-pdfs.mjs (GitHub: "ERG guides into the app")`);
+    assert.equal(Buffer.from(ERG_PDF_B64[g].slice(0, 8), 'base64').subarray(0, 4).toString(), '%PDF', `Guide ${g} is not a PDF`);
+  }
+});
