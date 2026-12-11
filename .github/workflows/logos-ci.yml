@@ -1,0 +1,37 @@
+# Brand logos without a PC: on a push to the logos-ci branch, cut each missing brand's logo from the header of its
+# own rescue sheet / guide cover (Wikimedia only when there's no usable sheet), take first picks, build them into assets/brands/, draw a contact
+# sheet, and commit all of it back to logos-ci for review. Nothing reaches main or the app until the owner approves
+# and the branch is merged. Override a pick by adding it to tools/nhtsa/logos-overrides.json and pushing again.
+name: Brand logos (review)
+on:
+  push:
+    branches: [logos-ci]
+    paths: [.github/workflows/logos-ci.yml, tools/nhtsa/logos.mjs, tools/nhtsa/logos-sheet.mjs, tools/nhtsa/logos-overrides.json]
+permissions:
+  contents: write
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: tools/nhtsa } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Crop logos where a box was marked by eye (tools/nhtsa/logos-overrides.json)
+        run: node --experimental-strip-types logos-sheet.mjs find
+      - name: Page images (with a grid) for brands still without a logo, and the contact sheet
+        run: |
+          node --experimental-strip-types logos-sheet.mjs pages
+          node ../../scripts/gen-brand-logos.mjs
+          node --experimental-strip-types logos.mjs sheet
+          rm -rf ../../review && mkdir -p ../../review && cp -r out/pages ../../review/pages
+          cp out/logos-sheet.png out/logos-sheet-picks.json ../../review/
+      - name: Commit back to logos-ci
+        working-directory: .
+        run: |
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add assets/brands src/data/brand-logos.ts review
+          git commit -m "Logos: first picks + contact sheet for review [skip ci]" || echo "nothing new"
+          git push origin HEAD:logos-ci

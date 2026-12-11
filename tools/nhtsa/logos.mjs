@@ -112,6 +112,46 @@ n();function save(){const a=document.createElement('a');a.href=URL.createObjectU
   console.log(`${ok} logos written to assets\\brands\\.${failed.length ? '\nFailed:\n  ' + failed.join('\n  ') : ''}`);
   execFileSync(process.execPath, [new URL('../../scripts/gen-brand-logos.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], { stdio: 'inherit' });
   console.log('Commit assets/brands and src/data/brand-logos.ts, then rebuild the app.');
+} else if (MODE === 'auto') {
+  // For a GitHub run with no one at the keyboard: take each brand's official Wikidata logo (else the best Commons
+  // match) as a FIRST PICK, so out/logos-approved.json exists. The owner still approves from the contact sheet
+  // (mode "sheet") before anything is merged; picks can be overridden in out/logos-overrides.json.
+  const cands = JSON.parse(readFileSync('out/logos-candidates.json', 'utf8'));
+  const over = existsSync('logos-overrides.json') ? JSON.parse(readFileSync('logos-overrides.json', 'utf8')) : {};
+  const picked = {};
+  for (const [make, cs] of Object.entries(cands)) {
+    if (over[make]) { picked[make] = over[make]; continue; }
+    const official = cs.find((c) => c.title.includes('(official logo'));
+    picked[make] = (official ?? cs[0])?.thumb ?? 'none';
+  }
+  writeFileSync('out/logos-approved.json', JSON.stringify(picked, null, 1));
+  writeFileSync('out/logos-picks.txt', Object.entries(picked).map(([m, t]) => {
+    const c = (cands[m] ?? []).find((x) => x.thumb === t);
+    return `${m}\t${t === 'none' ? 'NONE (initials)' : c?.title ?? 'override: ' + t}`;
+  }).join('\n') + '\n');
+  console.log(`First picks for ${Object.keys(picked).length} brands → out/logos-approved.json`);
+} else if (MODE === 'sheet') {
+  // Contact sheet: every brand named in out/logos-approved.json, drawn on the white circle like the app's brand grid.
+  // the review list (all brands being worked on) when there is one, else whatever logos-approved.json names
+  const makes = existsSync('logos-review-list.txt') ? readFileSync('logos-review-list.txt', 'utf8').split('\n').map((x) => x.trim()).filter(Boolean)
+    : Object.keys(JSON.parse(readFileSync('out/logos-approved.json', 'utf8')));
+  const COL = 6, CELL = 220, H = 250;
+  const tiles = [];
+  for (const [i, make] of makes.entries()) {
+    const f = new URL(`${slug(make)}.png`, ASSETS);
+    const x = (i % COL) * CELL, y = Math.floor(i / COL) * H;
+    tiles.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${CELL}" height="${H}"><circle cx="${CELL / 2}" cy="95" r="88" fill="#fff"/><text x="${CELL / 2}" y="${H - 18}" font-family="Arial" font-size="20" fill="#fff" text-anchor="middle">${make.replace(/&/g, '&amp;')}</text></svg>`), left: x, top: y });
+    if (existsSync(f)) {
+      const logo = await sharp(readFileSync(f)).resize(130, 110, { fit: 'inside' }).png().toBuffer();
+      const m = await sharp(logo).metadata();
+      tiles.push({ input: logo, left: x + Math.round((CELL - m.width) / 2), top: y + Math.round(95 - m.height / 2) });
+    } else {
+      tiles.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${CELL}" height="60"><text x="${CELL / 2}" y="40" font-family="Arial" font-size="22" fill="#c00" text-anchor="middle">NO LOGO</text></svg>`), left: x, top: y + 65 });
+    }
+  }
+  await sharp({ create: { width: COL * CELL, height: Math.ceil(makes.length / COL) * H, channels: 4, background: '#202020' } })
+    .composite(tiles).png().toFile('out/logos-sheet.png');
+  console.log(`out/logos-sheet.png — ${makes.length} brands`);
 } else {
-  console.log('Usage: npm run logos:find | npm run logos:build');
+  console.log('Usage: npm run logos:find | npm run logos:build | logos.mjs auto | logos.mjs sheet');
 }
