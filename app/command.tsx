@@ -1,12 +1,12 @@
 // Command view — the command-zone screen. iPad landscape: live map on the left (fire, zones, wind plume),
-// the cut sheet or ERG 147 on the right, scenes along the top. Moving the fire or changing the wind on a shared
+// the cut sheet or the right ERG guide on the right, scenes along the top. Moving the fire or changing the wind on a shared
 // scene updates every phone viewing it. On a phone the same parts stack with a switch.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert, Modal, PanResponder, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Btn, Bullets, Chips, Input, Label, Muted, Seg, st } from '../src/components/ui';
+import { Btn, Chips, Input, Muted, Seg, st } from '../src/components/ui';
 import { Icon } from '../src/components/Icon';
 import { ZoneMap, ZoneMapHandle } from '../src/components/ZoneMap';
 import { SheetItems } from '../src/components/SheetItems';
@@ -22,7 +22,8 @@ import { ensureAllFor } from '../src/lib/preplan-media';
 import { cachedPreplans, getPreplan, refreshPreplans } from '../src/lib/preplans';
 import { markLevel, nearbyPreplans, Preplan, preplanIdFromRef, preplanRef, Spot } from '../src/lib/preplans-core';
 import { useFacing } from '../src/lib/facing';
-import { GUIDE_147_SECTIONS } from '../src/data/content';
+import { DotErgInline } from '../src/components/DotErgInline';
+import { ergFor } from '../src/lib/chem-guide';
 import { ZONES } from '../src/data/catalog';
 import { getRecents } from '../src/lib/history';
 import { recentName } from '../src/lib/recent-nav';
@@ -36,7 +37,7 @@ import { supabase } from '../src/lib/supabase';
 import { ago, endIncident, getMyUnit, isMine, setMyUnit, Incident, liveIncidents, myGroups, OPEN_ZONE, OPEN_ZONE_ID, updateIncident, watchIncidents } from '../src/lib/zone-share';
 import { C, F, R, S } from '../src/theme';
 
-type Pane = 'Preplan' | 'Cut sheet' | 'ERG 147' | 'Map';
+type Pane = 'Preplan' | 'Cut sheet' | 'ERG' | 'Map';
 type Focus = { label: string; guides: Guide[]; at: LatLng | null; windFrom: number | null; ref?: string; incident?: Incident; preplan?: Preplan };
 
 function guidesForRef(ref: string | null | undefined): Guide[] {
@@ -280,8 +281,7 @@ export default function Command() {
           </View>
         ))}
         {!showWho && responding.length > (wide ? 6 : 3) && <Text style={{ color: C.muted }}>+{responding.length - (wide ? 6 : 3)}</Text>}
-        <Text style={{ color: C.muted, fontSize: 15 }}>(not dispatch)</Text>
-      </Pressable>
+              </Pressable>
       <Pressable onPress={() => choose(mine.status === 'responding' ? 'watching' : 'responding')} accessibilityRole="button"
         style={{ paddingHorizontal: 10, minHeight: 36, justifyContent: 'center', borderRadius: 6, borderWidth: 1, borderColor: C.line }}>
         <Text style={{ color: C.text, fontSize: 15, fontWeight: '700' }}>You: {mine.status === 'responding' ? 'Coming' : 'Just looking'} · change</Text>
@@ -392,7 +392,7 @@ export default function Command() {
     <View style={{ marginHorizontal: S.md, marginBottom: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
       {hzReqs.length > 0 && (
         <Text style={{ color: C.hazmat, fontFamily: F.display, fontSize: 15, flexShrink: 1 }}>
-          SENT TO HAZMAT · {hzReqs.map((h) => `${h.name} ${ago(h.created_at)}`).join(' · ')} (app only — not dispatch)
+          SENT TO HAZMAT · {hzReqs.map((h) => `${h.name} ${ago(h.created_at)}`).join(' · ')} (app only)
         </Text>
       )}
       <View style={{ marginLeft: hzReqs.length ? 'auto' : undefined }}>
@@ -425,9 +425,9 @@ export default function Command() {
       </View>
       {live && mine && (
         <Pressable onPress={() => setShowWho((x) => !x)} accessibilityRole="button" accessibilityState={{ expanded: showWho }}
-          accessibilityLabel={`App check-in ${responding.length}, not dispatch. Show list`}
+          accessibilityLabel={`App check-in ${responding.length}. Show list`}
           style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 8, borderRadius: 8, borderWidth: 1, borderColor: '#2F7A4D', backgroundColor: showWho ? '#0F2A1A' : 'transparent' }}>
-          <Text style={{ color: C.green, fontFamily: F.display, fontSize: 15 }} numberOfLines={1}>CHECK-IN {responding.length} · not dispatch</Text>
+          <Text style={{ color: C.green, fontFamily: F.display, fontSize: 15 }} numberOfLines={1}>CHECK-IN {responding.length}</Text>
         </Pressable>
       )}
       {live && live.status === 'active' && (
@@ -494,7 +494,7 @@ export default function Command() {
       <View style={{ marginLeft: 'auto' }}><Btn tone="hazmat" size="sm" icon="doc" label="Show preplan" onPress={() => showPreplan(offer)} /></View>
     </View>
   ) : null;
-  const rightOpts: Pane[] = [...(focus.preplan ? ['Preplan' as const] : []), ...(focus.guides.length || !focus.preplan ? ['Cut sheet' as const] : []), 'ERG 147'];
+  const rightOpts: Pane[] = [...(focus.preplan ? ['Preplan' as const] : []), ...(focus.guides.length || !focus.preplan ? ['Cut sheet' as const] : []), 'ERG'];
   const shown: Pane = pane === 'Map' ? (wide ? rightOpts[0] : 'Map') : rightOpts.includes(pane) ? pane : rightOpts[0];
   const preplanPane = focus.preplan ? (
     <View style={{ gap: S.block }}>
@@ -557,14 +557,12 @@ export default function Command() {
       </> : <Btn icon="search" label="Find the vehicle" onPress={() => r.push('/search')} />}
     </View>
   );
-  const erg = (
-    <View style={{ gap: S.block }}>
-      <Btn tone="hazmat" icon="book" label="Guide 147 PDF" sub="Official ERG page" onPress={() => r.push('/pdf?guide=147')} />
-      <Text style={{ color: C.text, fontFamily: F.display, fontSize: 24 }}>ERG Guide 147 — lithium-ion</Text>
-      {GUIDE_147_SECTIONS.slice(0, 4).map((g) => <View key={g.h} style={{ gap: 4 }}><Label>{g.h}</Label><Bullets items={g.lines} size={17} /></View>)}
-      <Btn tone="outline" icon="book" label="All of Guide 147 (text)" onPress={() => r.push('/guide147')} />
-    </View>
-  );
+  // ERG pane: the right DOT ERG guide for this vehicle (hydrogen 115, NiMH 171…), shown in place — no extra button.
+  const ergCheck = ergFor(focus.guides.find((g) => /FCEV/i.test(g.powertrain ?? ''))?.powertrain ?? focus.guides[0]?.powertrain,
+    focus.guides.find((g) => g.battery)?.battery?.chem);
+  const ergLabel = `ERG ${ergCheck.guides.join('+')}`;
+  const erg = <DotErgInline check={ergCheck} height={wide ? Math.max(320, rightH - 60) : Math.max(280, bodyH - 60)} />;
+
   // Double-tap the middle handle: half and half, map back on the fire, cut sheet fitted again.
   function recenter() {
     saveSplit(0.5);
@@ -586,11 +584,11 @@ export default function Command() {
         <Divider onDrag={dragSplit} onReset={recenter} active={dragging} />
         <View style={{ flex: 1 - split, minWidth: 0, gap: S.sm }}>
           <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <View style={{ flex: 1 }}><Seg label="Right side" options={rightOpts} value={shown} onChange={setPane} /></View>
+            <View style={{ flex: 1 }}><Seg label="Right side" options={rightOpts} value={shown} onChange={setPane} render={(o) => (o === 'ERG' ? ergLabel : o)} /></View>
             {shown === 'Cut sheet' && fullBtn}
           </View>
           <View style={{ flex: 1 }} onLayout={(e) => setRightH(Math.round(e.nativeEvent.layout.height))}>
-            <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{shown === 'ERG 147' ? erg : shown === 'Preplan' ? preplanPane : sheet}</ScrollView>
+            <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{shown === 'ERG' ? erg : shown === 'Preplan' ? preplanPane : sheet}</ScrollView>
           </View>
         </View>
       </View>
@@ -609,12 +607,12 @@ export default function Command() {
       {hazmatPicker}
       {!!err && <Text style={{ color: C.redText, paddingHorizontal: S.md }}>{err}</Text>}
       <View style={{ paddingHorizontal: S.md, paddingBottom: 6, flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-        <View style={{ flex: 1 }}><Seg label="Show" options={['Map', ...rightOpts] as Pane[]} value={shown} onChange={setPane} /></View>
+        <View style={{ flex: 1 }}><Seg label="Show" options={['Map', ...rightOpts] as Pane[]} value={shown} onChange={setPane} render={(o) => (o === 'ERG' ? ergLabel : o)} /></View>
         {shown === 'Cut sheet' && fullBtn}
       </View>
       <View style={{ flex: 1, paddingHorizontal: S.md, paddingBottom: Math.max(8, insets.bottom) }} onLayout={(e) => setBodyH(Math.round(e.nativeEvent.layout.height) - Math.max(8, insets.bottom))}>
         {shown === 'Map' ? map : (
-          <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{shown === 'ERG 147' ? erg : shown === 'Preplan' ? preplanPane : sheet}</ScrollView>
+          <ScrollView contentContainerStyle={{ paddingBottom: 24, gap: S.block }}>{shown === 'ERG' ? erg : shown === 'Preplan' ? preplanPane : sheet}</ScrollView>
         )}
       </View>
     </View>
