@@ -9,6 +9,7 @@ import { useNetInfo } from '@react-native-community/netinfo';
 import { Btn, H2, Icon, Input, Label, Muted, Notice, Screen, Seg, st, useJump } from '../src/components/ui';
 import { ZoneDiagram } from '../src/components/ZoneDiagram';
 import { ZoneMap, ZoneMapHandle } from '../src/components/ZoneMap';
+import { DayNightSwitch, useDayNight } from '../src/components/DayNightSwitch';
 import { chemFamily, getBess, getVehicle, ZONES } from '../src/data/catalog';
 import { angleDiff, bearingDeg, circularMean, Compass, distanceM, LatLng, M_TO_FT, offsetM, plumeHeading, toCompass } from '../src/lib/geo';
 import { getScene, setScene } from '../src/lib/scene';
@@ -37,7 +38,6 @@ export default function Zones() {
 
   // Environment — shared with the Hazmat ERG 147 map snapshot.
   const sc0 = getScene();
-  const [night, setNight] = useState(sc0.night);
   const [windFrom, setWindFrom] = useState<Compass>(sc0.windFrom);
   const [windMph, setWindMph] = useState(sc0.windMph);
   const [windDeg, setWindDeg] = useState<number | null>(sc0.windDeg); // set by "Face the wind" → Mark
@@ -47,7 +47,7 @@ export default function Zones() {
   const [markMsg, setMarkMsg] = useState('');
   const [windSource, setWindSource] = useState<WindSource>(sc0.windSource);
   const [wx, setWx] = useState<Weather | null>(null);
-  useEffect(() => { setScene({ night, windFrom, windDeg, windMph, windSource }); }, [night, windFrom, windDeg, windMph, windSource]);
+  useEffect(() => { setScene({ windFrom, windDeg, windMph, windSource }); }, [windFrom, windDeg, windMph, windSource]);
 
   // Location
   const fix0 = lastFix();
@@ -60,6 +60,9 @@ export default function Zones() {
   const [fire, setFire] = useState<LatLng>(fix0 ? { lat: fix0.lat, lng: fix0.lng } : VIRTUAL_ORIGIN);
   const [placed, setPlaced] = useState(!!fix0); // fire is on a real point (GPS or address)
   const fireReal = placed;
+  // Day / night plume: from sunset at the fire (or you), until the crew slides it by hand.
+  const dn = useDayNight(fireReal ? fire : you);
+  const night = dn.night;
   const [nudge, setNudge] = useState(false);
   const atAddrRef = useRef<string | null>(null);
   atAddrRef.current = atAddr;
@@ -246,11 +249,14 @@ export default function Zones() {
                 <View style={s.padRow}><View style={s.padGap} /><Nudge l="S" onPress={() => step(0, -25)} /><View style={s.padGap} /></View>
               </View>
             )}
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+            <DayNightSwitch night={dn.night} auto={dn.auto} onFlip={dn.flip} />
             <Pressable onPress={() => setNudge((x) => !x)} accessibilityRole="button" accessibilityState={{ expanded: nudge }}
               accessibilityLabel={nudge ? 'Done moving the fire' : 'Move the fire marker'} style={[s.moveBtn, nudge && { backgroundColor: '#FFF' }]}>
               <Icon name={nudge ? 'check' : 'pin'} size={16} color={nudge ? C.hazmatText : '#FFF'} />
               <Text style={[s.zoomText, nudge && { color: C.hazmatText }]}>{nudge ? 'Done' : 'Move fire'}</Text>
             </Pressable>
+            </View>
           </View>
           <View style={s.zoom} accessibilityRole="radiogroup" accessibilityLabel="Zoom map to">
             {(['Hot', 'Warm', 'Cold'] as Zoom[]).map((z) => {
@@ -334,14 +340,12 @@ export default function Zones() {
         </View>
         {windMph >= 15 && <Notice tone="warn">{ZONES.fire_marker.wind.strong_wind_note}</Notice>}
 
-        <Seg label="Light" options={['Day', 'Night'] as const} value={night ? 'Night' : 'Day'} onChange={(v) => setNight(v === 'Night')} />
-
         <View style={{ gap: 9, paddingHorizontal: 4 }} accessibilityLabel="Legend">
           <Legend kind="line" color={C.hot} b={`Hot ${ZONES.hot_ft} ft (${ZONES.hot_m} m)`} d="isolate, all directions" />
           <Legend kind="dash" color={C.gold} b={`Quarantine ${ZONES.quarantine_ft} ft`} d="structures + combustibles out" />
           <Legend kind="line" color={C.warm} b={`Warm ${ZONES.warm_ft} ft (${ZONES.warm_m} m)`} d="decon / staging at edge" />
           <Legend kind="line" color={C.cold} b={`Cold ${ZONES.cold_label} (${ZONES.cold_m} m)`} d="command, apparatus, public beyond" />
-          <Legend kind="fill" color={C.plume} b={`Plume ${night ? 'night 1,000 ft (305 m) ±16°' : 'day 330 ft (100 m) ±32°'}`} d={ZONES.plume_gases.join(', ')} />
+          <Legend kind="fill" color={C.plume} b={`Plume ${night ? 'night 1,000 ft (305 m) ±16°' : 'day 330 ft (100 m) ±32°'}${dn.auto ? ' · auto from sunset' : ' · set by hand'}`} d={ZONES.plume_gases.join(', ')} />
           <Legend kind="dot" color={C.you} b="YOU" />
         </View>
 

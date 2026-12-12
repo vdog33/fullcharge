@@ -4,6 +4,7 @@ import { Text, View, useWindowDimensions } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Btn, Card, Chips, H1, Muted, Notice, Screen, st } from '../../src/components/ui';
 import { ZoneMap } from '../../src/components/ZoneMap';
+import { DayNightSwitch, useDayNight } from '../../src/components/DayNightSwitch';
 import { useAuth } from '../../src/lib/auth';
 import { ago, Incident, OPEN_ZONE_ID, updateIncident, watchIncidents } from '../../src/lib/zone-share';
 import { supabase } from '../../src/lib/supabase';
@@ -22,6 +23,8 @@ export default function IncidentView() {
     supabase?.from('zone_incidents').select('*').eq('id', id).single().then(({ data, error }: { data: Incident; error: { message: string } | null }) => (error ? setErr(error.message) : setI(data)));
     return watchIncidents((x) => { if (x.id === id) setI(x); });
   }, [id]);
+  // Day / night plume from sunset at the scene (hook runs before the loading return).
+  const dn = useDayNight(i && i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : null);
   if (!i) return <Screen>{err ? <Notice tone="warn">{err}</Notice> : <Muted>Loading…</Muted>}</Screen>;
   const mine = i.group_id === OPEN_ZONE_ID || (!!user && user.id === i.created_by); // open test zone: anyone can update
   const wind = i.wind_from_deg != null ? toCompass(i.wind_from_deg) : null;
@@ -37,9 +40,14 @@ export default function IncidentView() {
       {i.status === 'cleared' && <Notice tone="ok">Cleared by the unit that shared it.</Notice>}
       <Notice tone="info">Info only — no approach instructions. The incident commander on scene decides.</Notice>
       {i.lat != null && i.lng != null && (
+        <View>
         <ZoneMap fire={{ lat: i.lat, lng: i.lng }} you={null} mapType="satellite" height={Math.min(420, height * 0.45)}
-          plumeHeading={((i.wind_from_deg ?? 0) + 180) % 360} plumeHalfDeg={i.wind_from_deg != null ? ZONES.plume_day_spread_deg : 0}
-          plumeLenM={i.wind_from_deg != null ? ZONES.plume_day_m : 0} onMoveFire={() => {}} />
+          plumeHeading={((i.wind_from_deg ?? 0) + 180) % 360} plumeHalfDeg={i.wind_from_deg != null ? (dn.night ? ZONES.plume_night_spread_deg : ZONES.plume_day_spread_deg) : 0}
+          plumeLenM={i.wind_from_deg != null ? (dn.night ? ZONES.plume_night_m : ZONES.plume_day_m) : 0} onMoveFire={() => {}} />
+        <View style={{ position: 'absolute', left: 8, bottom: 8 }} pointerEvents="box-none">
+          <DayNightSwitch night={dn.night} auto={dn.auto} onFlip={dn.flip} />
+        </View>
+        </View>
       )}
       <Card>
         <Text style={st.label}>Wind</Text>

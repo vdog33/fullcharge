@@ -6,7 +6,7 @@ import { C } from '../theme';
 export type IconName =
   | 'chev' | 'back' | 'cam' | 'img' | 'search' | 'batt' | 'warn' | 'cloud' | 'signal' | 'dl' | 'book' | 'pin'
   | 'clock' | 'id' | 'gear' | 'x' | 'loc' | 'nav' | 'arrow' | 'ext' | 'check' | 'expand' | 'bolt' | 'phone' | 'menu' | 'flask'
-  | 'cut' | 'truck' | 'fire' | 'power' | 'eye' | 'doc' | 'share' | 'users' | 'plus' | 'target' | 'mic' | 'water' | 'chock';
+  | 'cut' | 'truck' | 'fire' | 'power' | 'eye' | 'doc' | 'share' | 'users' | 'plus' | 'target' | 'mic' | 'water' | 'chock' | 'sun' | 'moon';
 
 export function Icon({ name, size = 24, color = C.text }: { name: IconName; size?: number; color?: string }) {
   const s = { stroke: color, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -17,6 +17,8 @@ export function Icon({ name, size = 24, color = C.text }: { name: IconName; size
       case 'cam': return <><Path d="M4 8h3l2-3h6l2 3h3v11H4z" {...s} strokeWidth={2.2} /><Circle cx={12} cy={13} r={3.6} {...s} strokeWidth={2.2} /></>;
       case 'img': return <><Rect x={3} y={4} width={18} height={16} rx={2} {...s} strokeWidth={2.2} /><Circle cx={9} cy={9.5} r={1.8} fill={color} /><Path d="M4 18l5.5-5.5 4 4 2.5-2.5L21 19" {...s} strokeWidth={2.2} /></>;
       case 'chock': return <><Circle cx={9} cy={11.5} r={6.5} {...s} strokeWidth={2.2} /><Circle cx={9} cy={11.5} r={2} {...s} strokeWidth={2} /><Path d="M15 20l6-6v6zM2 20h20" {...s} strokeWidth={2.2} /></>;
+      case 'sun': return <><Circle cx={12} cy={12} r={4.2} {...s} strokeWidth={2.4} /><Path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" {...s} strokeWidth={2.4} /></>;
+      case 'moon': return <Path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" {...s} strokeWidth={2.4} />;
       case 'water': return <Path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z" {...s} strokeWidth={2.4} />;
       case 'mic': return <><Path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" {...s} strokeWidth={2.4} /><Path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" {...s} strokeWidth={2.4} /></>;
       case 'search': return <><Circle cx={10.5} cy={10.5} r={6.5} {...s} strokeWidth={2.4} /><Path d="M15.5 15.5L21 21" {...s} strokeWidth={2.6} /></>;

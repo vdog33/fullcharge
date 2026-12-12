@@ -579,3 +579,23 @@ test('preplan site details: NFPA group order, blanks and unknown keys left out',
   assert.deepEqual(detailRows(null), []);
   assert.deepEqual(DETAIL_GROUPS.map((g) => g.key), ['site', 'occupants', 'water', 'hazards', 'bess']);
 });
+
+test('day / night from the sun at the scene (offline)', async () => {
+  const { isNightAt, sunElevationDeg, flipNight } = await import('../src/lib/sun-core.ts');
+  const vista = { lat: 33.2, lng: -117.24 }; // Vista, CA — sunset 12 Dec ≈ 4:43 pm PST, 1 Jul ≈ 8:01 pm PDT
+  const at = (iso: string) => isNightAt(vista.lat, vista.lng, new Date(iso));
+  assert.equal(at('2026-12-12T12:00:00-08:00'), false); // noon
+  assert.equal(at('2026-12-12T16:30:00-08:00'), false); // just before sunset
+  assert.equal(at('2026-12-12T17:00:00-08:00'), true);  // just after sunset
+  assert.equal(at('2026-12-12T23:00:00-08:00'), true);
+  assert.equal(at('2026-12-13T06:30:00-08:00'), true);  // before sunrise (≈6:44 am)
+  assert.equal(at('2026-12-13T07:15:00-08:00'), false);
+  assert.equal(at('2026-07-01T19:45:00-07:00'), false); // summer evening, still light
+  assert.equal(at('2026-07-01T20:20:00-07:00'), true);
+  // noon sun height in Vista on the winter solstice ≈ 90 − 33.2 − 23.44 ≈ 33.4°
+  assert.ok(Math.abs(sunElevationDeg(vista.lat, vista.lng, new Date('2026-12-21T11:50:00-08:00')) - 33.4) < 1);
+  // Flipping to what the sun says goes back to Auto; flipping against it is by hand.
+  assert.deepEqual(flipNight(true, false), { night: true, source: 'manual' });
+  assert.deepEqual(flipNight(false, false), { night: false, source: 'auto' });
+  assert.deepEqual(flipNight(true, null), { night: true, source: 'manual' }); // no location yet
+});

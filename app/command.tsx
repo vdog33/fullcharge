@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Btn, Chips, Input, Muted, Seg, st } from '../src/components/ui';
 import { Icon } from '../src/components/Icon';
 import { ZoneMap, ZoneMapHandle } from '../src/components/ZoneMap';
+import { DayNightSwitch, useDayNight } from '../src/components/DayNightSwitch';
 import { SheetItems } from '../src/components/SheetItems';
 import { SheetZoom } from '../src/components/SheetZoom';
 import { getWeather, Weather } from '../src/lib/weather';
@@ -222,6 +223,8 @@ export default function Command() {
   // What the tiles and plume use: the scene's wind, else the weather's (view-only screens too).
   const windDeg = focus.windFrom ?? wx?.windFromDeg ?? null;
   const windFromWx = focus.windFrom == null && windDeg != null;
+  // Day / night plume from sunset at the scene; everyone viewing works it out the same way.
+  const dn = useDayNight(focus.at);
 
   // Hazmat: requested teams on this shared scene, and the picker to request one.
   const [hzReqs, setHzReqs] = useState<HazmatRequest[]>([]);
@@ -508,14 +511,14 @@ export default function Command() {
   const map = focus.at ? (
     <View style={{ height: mapH }}>
       <ZoneMap ref={mapRef} key={live?.id ?? 'mine'} fire={focus.at} you={lastFix()} mapType="satellite" height={mapH}
-        plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? ZONES.plume_day_spread_deg : 0}
-        plumeLenM={windDeg != null ? ZONES.plume_day_m : 0} onMoveFire={moveFire} tapToPlace={placing} onZoom={setLatDelta}>
+        plumeHeading={((windDeg ?? 0) + 180) % 360} plumeHalfDeg={windDeg != null ? (dn.night ? ZONES.plume_night_spread_deg : ZONES.plume_day_spread_deg) : 0}
+        plumeLenM={windDeg != null ? (dn.night ? ZONES.plume_night_m : ZONES.plume_day_m) : 0} onMoveFire={moveFire} tapToPlace={placing} onZoom={setLatDelta}>
         <PreplanMarks list={onMap} detailId={focus.preplan?.id} onOpen={showPreplan} onSpot={(sp) => { setFocusSpot(sp.id); setPhoto(sp); }} level={markLevel(latDelta)}
           pxPerDegLat={latDelta > 0 ? mapH / latDelta : undefined} focusSpot={focusSpot} close={closeUp(latDelta)} />
       </ZoneMap>
       <SpotPhoto spot={photo} onClose={() => setPhoto(null)} />
       {/* Map buttons: move the fire (tap where it is) and jump back to the scene. */}
-      <View style={{ position: 'absolute', left: 8, bottom: 8, flexDirection: 'row', gap: 8 }} pointerEvents="box-none">
+      <View style={{ position: 'absolute', left: 8, bottom: 8, right: 8, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 8 }} pointerEvents="box-none">
         {(!live || canEdit) && (
           <Pressable onPress={() => setPlacing((x) => !x)} accessibilityRole="button" accessibilityState={{ selected: placing }}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 12, borderRadius: 8, backgroundColor: placing ? '#FFF' : 'rgba(0,0,0,0.8)', borderWidth: 2, borderColor: placing ? '#FFF' : C.hazmat }}>
@@ -528,6 +531,7 @@ export default function Command() {
           <Icon name="target" size={18} />
           <Text style={{ color: C.text, fontWeight: '700', fontSize: 17 }}>Back to scene</Text>
         </Pressable>
+        <DayNightSwitch night={dn.night} auto={dn.auto} onFlip={dn.flip} />
       </View>
       {placing && (
         <View pointerEvents="none" style={{ position: 'absolute', top: 8, left: 8, right: 8, alignItems: 'center' }}>
