@@ -73,6 +73,8 @@ const secs = existsSync('out/sections.json') ? JSON.parse(readFileSync('out/sect
 const secsOk = existsSync('out/sections-approved.json') ? JSON.parse(readFileSync('out/sections-approved.json', 'utf8')) : {};
 let nSec = 0;
 for (const g of m.guides) {
+  // Rescue-sheet crops published from GitHub (sheet-crops-publish) stay unless this PC has its own result for that sheet.
+  if (g.docType === 'rescue_sheet' && !secs[g.key]) continue;
   delete g.sections;
   const d = secs[g.key], keep = secsOk[g.key];
   if (!d?.sections || d.src !== g.sha256 || !keep) continue;

@@ -1,0 +1,50 @@
+# Rescue-sheet tabs, cropped: every NHTSA rescue sheet is split into its ISO sections (Identification, Stabilize,
+# Disable, Cut = "Access to the occupants", Fire, Water, Battery, Tow), each cropped from its coloured heading bar down
+# to the next bar. Standard headings only: no Gemini, no AI, costs nothing. NOTHING IS PUBLISHED here.
+#  - Full results (review page + every crop) -> artifact "sheet-crops-review".
+#  - Small results (counts, CHECK list, the 20 test vehicles + a random sample of crops) -> branch sheet-crops-results.
+# Publishing is a separate, by-hand workflow (sheet-crops-publish.yml) after the owner approves.
+name: Rescue sheet crops (review)
+on:
+  push:
+    branches: [sheet-crops]
+    paths: [.github/workflows/sheet-crops.yml, tools/nhtsa/sections-scan.mjs, tools/nhtsa/sections-ci-report.mjs]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    defaults: { run: { working-directory: tools/nhtsa } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ghostscript
+      - run: npm ci
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
+      - name: Split every rescue sheet into its sections (ISO headings + heading bars, no AI)
+        env: { GEMINI_API_KEY: '' }
+        run: node --experimental-strip-types sections-scan.mjs --free --sheets | tee scan.log
+      - name: Results summary + the test vehicles + a random sample
+        env:
+          ALWAYS: 'Model Y|Model 3|Cybertruck|IONIQ 5|Equinox EV|Bolt|Mach-E|Lightning|Prologue|Lyriq|R1S|R1T|\bRZ\b|EV6|EV9|Leaf|Prius|Mirai|\biX\b|ID\.4'
+        run: node sections-ci-report.mjs 60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sheet-crops-review
+          path: |
+            tools/nhtsa/out/sections.json
+            tools/nhtsa/out/sections-failed.txt
+            tools/nhtsa/out/sections-review.html
+            tools/nhtsa/out/img/sec-*
+          retention-days: 30
+      - name: Commit small results to branch sheet-crops-results
+        run: |
+          cp scan.log out/ci/scan.log
+          cd out/ci
+          git init -q -b sheet-crops-results
+          git config user.name "fullcharge-ci"; git config user.email "ci@users.noreply.github.com"
+          git add -A && git commit -q -m "Sheet crop results (run ${{ github.run_id }}, ${{ github.sha }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sheet-crops-results

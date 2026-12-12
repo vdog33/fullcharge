@@ -20,6 +20,7 @@ const lines = [
   `Guides sorted: ${rows.length} (${rows.filter(([, d]) => d.method === 'headings').length} by ISO headings, ${rows.filter(([, d]) => d.method === 'gemini').length} by Gemini)`,
   `Left over (no standard headings, or failed): ${failed.length}`,
   ...ORDER.map((s) => `  ${s}: ${rows.filter(([, d]) => d.sections?.[s]).length}`),
+  `Needs a look (CHECK: a section's bars and headings didn't line up, whole page shown): ${withSecs.filter(([, d]) => Object.values(d.sections).some((x) => x.ok?.includes(false))).length}`,
   `Guides with fewer than 4 tabs found: ${withSecs.filter(([, d]) => Object.keys(d.sections).length < 4).length}`,
 ];
 writeFileSync('out/ci/summary.txt', lines.join('\n') + '\n');
@@ -31,14 +32,17 @@ writeFileSync('out/ci/sections.json', JSON.stringify(Object.fromEntries(rows.map
 // Random sample (fixed seed per run so the commit is reproducible from the log).
 let seed = 20261202;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
-const pick = [...withSecs].sort(() => rnd() - 0.5).slice(0, N);
+// ALWAYS=regex: labels that are always in the sample (the owner's test vehicles), then a random fill up to N.
+const ALWAYS = process.env.ALWAYS ? new RegExp(process.env.ALWAYS, 'i') : null;
+const must = ALWAYS ? withSecs.filter(([, d]) => ALWAYS.test(d.label)) : [];
+const pick = [...must, ...[...withSecs].filter((x) => !must.includes(x)).sort(() => rnd() - 0.5).slice(0, Math.max(0, N - must.length))];
 const sample = [];
 for (const [k, d] of pick) {
   const entry = { key: k, label: d.label, sections: {} };
   for (const s of ORDER) {
     const sec = d.sections[s];
     if (!sec) continue;
-    entry.sections[s] = { pages: sec.pages, files: [] };
+    entry.sections[s] = { pages: sec.pages, ok: sec.ok, whole: !!sec.whole, files: [] };
     for (const p of sec.sets['200'].pages) {
       const dest = `sample/${p.file.replace(/^img\//, '')}`;
       mkdirSync(`out/ci/${dest.split('/').slice(0, -1).join('/')}`, { recursive: true });

@@ -30,8 +30,9 @@ const FREE = process.argv.includes('--free');
 // --redo: re-sort the matching guides even if already done (after a heading fix). Their old approvals are set aside
 // (out\\sections-approved.backup.json) so the review page shows them fresh.
 const REDO = process.argv.includes('--redo');
-// --sheets: sort the RESCUE SHEETS (ISO 17840-1/-2) instead of the full guides. Each tab gets the whole sheet page its
-// section is on (never a cut-out piece). Cut = page 1 (the drawing) + the legend page (10. Explanation of pictograms).
+// --sheets: sort the RESCUE SHEETS (ISO 17840-1/-2) instead of the full guides. Each tab gets just its own section of the
+// sheet, cropped from its coloured heading bar down to the next bar (whole page + CHECK flag when the bars don't line up).
+// Cut = section 4 "Access to the occupants" on newer sheets; the drawing (page 1) on older one-drawing sheets; + the legend.
 const SHEETS = process.argv.includes('--sheets');
 const KEY = FREE ? '' : process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
@@ -136,9 +137,11 @@ function byHeadings(pages, sheet = false) {
   };
   const out = {};
   for (const s of SECTIONS) { const r = range(s); if (r.length) out[s] = r; }
-  if (sheet) { // Cut = the drawing (page 1) + the page with the legend
+  if (sheet) {
+    // Cut: newer sheets (ISO 17840-1:2022, sections on coloured bars) → section "4. Access to the occupants" itself.
+    // Older one-drawing sheets (no such heading) → the drawing (page 1). Either way + the legend (pictogram key).
     const leg = pages.find((p) => (p.lines ?? []).some((l) => LEGEND.test(l)))?.page;
-    out.cut = [...new Set([1, leg].filter(Boolean))];
+    out.cut = [...new Set([out.cut?.[0] ?? 1, leg].filter(Boolean))];
   }
   return out;
 }
@@ -224,7 +227,8 @@ async function render(pdf, id, sec, pages, tmp, crops = {}) {
     for (const [dpi, scale] of [[300, 1], [200, 2 / 3]]) {
       const w = Math.round(meta.width * scale), h = Math.round((ext ? ext.height : meta.height) * scale);
       const buf = await (ext ? sharp(png).extract(ext) : sharp(png)).resize(w, h).flatten({ background: '#ffffff' }).webp({ quality: 80, effort: 6 }).toBuffer();
-      const file = `img/${id}/${sec}/${dpi}/p${n}.webp`;
+      // Crops get their band in the name: uploads are write-once (1-year cache), so a crop must never reuse a whole-page path.
+      const file = `img/${id}/${sec}/${dpi}/p${n}${c ? `-c${Math.round(c[0] * 1000)}-${Math.round(c[1] * 1000)}` : ''}.webp`;
       mkdirSync(`out/img/${id}/${sec}/${dpi}`, { recursive: true });
       writeFileSync(`out/${file}`, buf);
       sets[dpi].pages.push({ file, w, h, bytes: buf.length });
@@ -258,16 +262,21 @@ for (const g of todo) {
     for (const [s, ps] of Object.entries(found)) {
       // Rescue sheets: each tab shows just its section (heading bar down to the next bar). Cut stays whole pages.
       const crops = {}; let cropMiss = false;
-      if (SHEETS && s !== 'cut') {
+      if (SHEETS) {
         for (const n of ps) {
+          // Which band on this page: the section's own; for Cut, its own band or the legend's; none = whole page
+          // (older one-drawing sheets: the drawing IS the cut picture, so whole is right there).
+          const here = headingsOn(linesOf[n] ?? []);
+          const want = s !== 'cut' ? s : here.includes('cut') ? 'cut' : here.includes('legend') ? 'legend' : null;
+          if (!want) continue;
           const png = `${tmp}/hi${n}.png`;
           if (!existsSync(png)) gs(['-sDEVICE=png16m', '-r300', `-dFirstPage=${n}`, `-dLastPage=${n}`, '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4', `-sOutputFile=${png}`, pdf]);
-          const c = existsSync(png) ? await cropFor(png, linesOf[n] ?? [], s) : null;
+          const c = existsSync(png) ? await cropFor(png, linesOf[n] ?? [], want) : null;
           if (c) crops[n] = c; else cropMiss = true;
         }
       }
       const sets = await render(pdf, id, s, ps, tmp, crops);
-      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => okOn(s, n) && !(SHEETS && s !== 'cut' && !crops[n])), ...(cropMiss ? { whole: true } : {}) };
+      if (sets['200'].pages.length) sections[s] = { pages: ps, sets, ok: ps.map((n) => okOn(s, n) && !(SHEETS && !crops[n] && (s !== 'cut' || headingsOn(linesOf[n] ?? []).some((k) => k === 'cut' || k === 'legend')))), ...(cropMiss ? { whole: true } : {}) };
     }
     done[g.key] = { src: g.sha256, label, method, total: pages.length, sections, doc: SHEETS ? 'sheet' : 'guide' };
     console.log(`  ${label}: ${method} · ${SECTIONS.filter((s) => sections[s]).map((s) => `${s} p.${sections[s].pages.join('-')}`).join(' · ') || 'nothing found'}`);
@@ -282,7 +291,7 @@ writeFileSync(OUT, JSON.stringify(done, null, 1));
 
 // ---- review page: per guide, each section's page(s); click to drop a wrong one ----
 const approved = existsSync('out/sections-approved.json') ? JSON.parse(readFileSync('out/sections-approved.json', 'utf8')) : null;
-const NAME = { stabilize: 'Stabilize', disable: 'Disable', cut: SHEETS ? 'Cut (drawing + legend)' : 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
+const NAME = { stabilize: 'Stabilize', disable: 'Disable', cut: SHEETS ? 'Cut (access to occupants / drawing + legend)' : 'Cut (access)', fire: 'Fire', water: 'Water', battery: 'Battery', tow: 'Tow', identify: 'ID check' };
 const ORDER = ['stabilize', 'disable', 'cut', 'fire', 'water', 'battery', 'tow', 'identify'];
 const flagged = (d) => Object.values(d.sections ?? {}).some((x) => x.ok?.includes(false)) || d.method === 'gemini';
 const rows = Object.entries(done).filter(([, d]) => Object.keys(d.sections ?? {}).length && (d.doc === 'sheet') === SHEETS)
@@ -294,7 +303,9 @@ writeFileSync('out/sections-review.html', `<!doctype html><meta charset="utf-8">
 .pg img{height:190px;display:block}.q{color:#999;font-size:13px}#bar{position:sticky;top:0;background:#111;padding:10px 0;z-index:2}button{font:15px system-ui;padding:6px 12px}</style>
 <div id="bar"><button onclick="save()">Save approvals</button> Green = shown on that tab. Yellow dashed = the section's words weren't found on that page: look closely. Guides marked CHECK are at the top. Click a page that isn't that section to drop it. Move sections-approved.json into out\\, then npm run publish:extras.</div><div id="l"></div>
 <script>const R=${JSON.stringify(rows)},N=${JSON.stringify(NAME)};
-const A0=${JSON.stringify(approved)}||{};const A={...A0,...Object.fromEntries(R.map(([k,d])=>[k,A0[k]??Object.fromEntries(d.secs.map(([s,p])=>[s,p.slice()]))]))};// guides not yet approved start all greenconst l=document.getElementById('l');
+const A0=${JSON.stringify(approved)}||{};const A={...A0,...Object.fromEntries(R.map(([k,d])=>[k,A0[k]??Object.fromEntries(d.secs.map(([s,p])=>[s,p.slice()]))]))};
+// guides not yet approved start all green
+const l=document.getElementById('l');
 for(const [k,d] of R){const h=document.createElement('h2');h.textContent=d.label;l.appendChild(h);const q=document.createElement('div');q.className='q';q.textContent=(d.flag?'CHECK — ':'')+(d.method==='headings'?'found by ISO headings':'sorted by Gemini');if(d.flag)q.style.color='#ffd60a';l.appendChild(q);
 for(const [s,pages,files,ok] of d.secs){const box=document.createElement('div');box.className='s';box.innerHTML='<b>'+N[s]+'</b>';
 pages.forEach((p,i)=>{const e=document.createElement('div');const on=(A[k]?.[s]||[]).includes(p);e.className='pg'+(on?'':' off');if(ok[i]===false)e.style.borderStyle='dashed';e.title='page '+p+(ok[i]===false?' — section words not found on this page, check it':'');e.innerHTML='<img loading=lazy src="'+files[i]+'">';

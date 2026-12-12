@@ -27,6 +27,7 @@ export default function GuidePage() {
   const [dl, setDl] = useState<{ done: number; total: number } | null>(null);
   const [dlMsg, setDlMsg] = useState('');
   const [tab, setTab] = useState<TabKey>('Cut'); // opens on the rescue sheet (Cut = first tab)
+  const [wholeSheet, setWholeSheet] = useState(false); // Cut tab: just the cut section (default) or the whole sheet
   useEffect(() => { loadPacks().then(force); return subscribe(force); }, []);
   const guides = keys.split(',').filter(Boolean).map(getGuide).filter((g): g is NonNullable<typeof g> => !!g)
     .sort((a, b) => Number(b.docType === 'rescue_sheet') - Number(a.docType === 'rescue_sheet') || (b.yearFrom ?? 0) - (a.yearFrom ?? 0));
@@ -108,7 +109,11 @@ export default function GuidePage() {
       {/* The sheet itself, right here: pinch to zoom — no need to open it first. No picture on the phone → tap-to-open card. */}
       {guides.length > 0 && (guides.some((g) => g.images)
         ? (guides.some((g) => g.docType === 'rescue_sheet' && g.sections?.cut)
-          ? <SectionPanel guides={guides} sec="cut" height={Math.round(winH * 0.7)} /> // drawing + legend pages of the rescue sheet
+          ? <>
+            {/* Just the cut section ("Access to the occupants", or the drawing on older sheets) + legend; whole sheet one tap away. */}
+            {wholeSheet ? <SheetZoom guides={guides} height={Math.round(winH * 0.7)} /> : <SectionPanel guides={guides} sec="cut" height={Math.round(winH * 0.7)} />}
+            <Btn size="sm" tone="outline" icon={wholeSheet ? 'cut' : 'doc'} label={wholeSheet ? 'Back to the cut section' : 'Show the whole rescue sheet'} onPress={() => setWholeSheet((x) => !x)} />
+          </>
           : <SheetZoom guides={guides} height={Math.round(winH * 0.7)} />)
         : (() => {
           // No cut sheet pulled out yet: the cut info is inside the maker's full guide — one tap to it, never a blank page.

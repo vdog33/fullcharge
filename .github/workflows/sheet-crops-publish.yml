@@ -1,0 +1,36 @@
+# Publish approved rescue-sheet crops to the app — run BY HAND only, after the owner has approved the crops.
+# Uses the crops from one "Rescue sheet crops (review)" run and the approvals file committed to the branch you run it on.
+# Touches only the `sections` of rescue sheets that are in the approvals file; everything else in the list stays as is.
+name: Rescue sheet crops (publish)
+on:
+  workflow_dispatch:
+    inputs:
+      scan_run_id:
+        description: 'Run ID of the "Rescue sheet crops (review)" run whose crops were approved'
+        required: true
+      approvals:
+        description: Approvals file in the repo
+        default: tools/nhtsa/sheet-crops-approved.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults: { run: { working-directory: tools/nhtsa } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with:
+          name: sheet-crops-review
+          run-id: ${{ inputs.scan_run_id }}
+          github-token: ${{ github.token }}
+          path: tools/nhtsa/out
+      - name: Upload the approved crops, then the list
+        env:
+          SUPABASE_URL: https://luuqzmvcoguuqcnhiaze.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node --experimental-strip-types publish-sheet-sections.mjs "../../${{ inputs.approvals }}"
